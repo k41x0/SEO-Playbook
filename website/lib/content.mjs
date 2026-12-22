@@ -338,6 +338,34 @@ if(r.id==='topic:06.6'){
  }
 }
 
+// Preserve Chapter 06.7 historic H2/H3 fragments after its SP-026 substantive rewrite.
+// Raw Markdown HTML anchors are discarded by the renderer; inject aliases in HTML.
+if(r.id==='topic:06.7'){
+ const aliases={
+  "1-what-news-search-features-are": "1. What Are News Search Features?",
+  "2-top-stories": "2. What Is Google Top Stories?",
+  "21-common-presentation-patterns": "2.1 Google Top Stories Anatomy",
+  "22-source-diversity-and-preferred-sources": "7. How Favorites Affect Google Top Stories",
+  "3-news-tab-in-google-search": "3. Google Top Stories vs. Google News vs. the News Tab",
+  "4-news-result-cards-and-visible-information": "4. News Article Cards and Story Grouping",
+  "41-publication-time-and-freshness-labels": "6.1 Publication Dates vs. Modification Dates vs. Event Dates",
+  "5-news-story-grouping-and-broader-context": "4.2 Related Stories and Full Coverage",
+  "6-live-and-developing-news-coverage": "6.3 Live and Developing News Coverage",
+  "7-google-news-is-not-the-same-as-news-in-google-search": "3.1 Google Search and Google News Are Different Surfaces",
+  "8-eligibility-publisher-transparency-and-structured-data": "8. How to Appear in Google Top Stories",
+  "81-article-structured-data-is-optional-for-top-stories-eligibility": "9. Is Article Structured Data Required for Top Stories?",
+  "9-ranking-context-what-the-visible-feature-does-not-reveal": "5. How Does Google Select News Results?",
+  "10-observing-and-auditing-news-serp-features": "11. How to Observe and Audit News SERP Features",
+  "11-canonical-ownership-boundaries": "12.2 News Visibility vs. Measured Performance",
+  "key-takeaways": "Summary",
+ };
+ for(const [legacy,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+legacy+'"]').length)throw Error('Chapter 06.7 compatibility anchor mismatch: '+legacy);
+  heading.before('<span id="'+legacy+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Preserve pre-SP-026 Chapter 05.8 H2/H3 inbound fragments after the editorial rewrite.
 // Markdown raw HTML anchors are discarded by the current renderer; inject aliases in generated HTML.
 if(r.id==='topic:05.8'){
