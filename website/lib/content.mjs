@@ -366,6 +366,35 @@ if(r.id==='topic:06.7'){
  }
 }
 
+// Preserve pre-rewrite Chapter 06.8 H2/H3 inbound fragments after SP-026 editorial restructuring.
+// Raw Markdown anchors are discarded by remark-rehype; inject aliases in generated HTML.
+if(r.id==='topic:06.8'){
+ const aliases={
+   "1-image-search-features": "2. What Is Google Images and What Does an Image Result Show?",
+   "11-google-images-and-image-results": "2.1 Anatomy of a Google Images Result",
+   "12-image-modules-in-general-web-results": "4. How Do Images Appear in Regular Google Search Results?",
+   "13-image-result-context-and-attribution": "2.1 Anatomy of a Google Images Result",
+   "2-visual-search-and-google-lens": "3. Google Images vs. Google Lens: What's the Difference?",
+   "3-video-search-features": "5. What Are Google Video Results and Video Mode?",
+   "31-video-results-across-google-surfaces": "5.1 Anatomy of a Video Result",
+   "32-video-thumbnails-and-previews": "6. Video Thumbnails, Moving Previews, and Watch Pages: What's the Difference?",
+   "33-key-moments-and-video-chapters": "7.1 Key Moments and Video Chapters",
+   "34-live-badges": "7.2 LIVE Badges and Their Limits",
+   "4-image-and-video-result-presentation-what-to-observe": "11. How to Observe and Audit Visual Search Features",
+   "5-eligibility-and-display-are-not-the-same-thing": "8. What Makes Images and Videos Eligible for Search Features?",
+   "6-structured-data-a-presentation-connection-not-this-topics-owner": "9. Does Structured Data Guarantee Image or Video Features?",
+   "7-google-images-video-mode-discover-and-lens-are-different-surfaces": "1.1 Search Surfaces vs. Result Elements",
+   "8-observing-and-auditing-image--video-features": "11. How to Observe and Audit Visual Search Features",
+   "9-canonical-ownership-boundaries": "12. What Do Image and Video Search Features Mean for SEO?",
+   "key-takeaways": "Summary"
+ };
+ for(const [legacy,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+legacy+'"]').length)throw Error('Chapter 06.8 compatibility anchor mismatch: '+legacy);
+  heading.before('<span id="'+legacy+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Preserve pre-SP-026 Chapter 05.8 H2/H3 inbound fragments after the editorial rewrite.
 // Markdown raw HTML anchors are discarded by the current renderer; inject aliases in generated HTML.
 if(r.id==='topic:05.8'){
