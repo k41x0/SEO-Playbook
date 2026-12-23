@@ -71,6 +71,8 @@ try{
     if(width===390){
      if(!await sidebar.evaluate(el=>el.hidden))add(r.id,'sidebar-mobile-initial-visible',width);
      await button.click();
+     if(await sidebar.evaluate(el=>el.hidden)||!await sidebar.isVisible()||await button.getAttribute('aria-expanded')!=='true')add(r.id,'sidebar-mobile-open',width);
+     await button.click();
     }else{
      await button.click();
     }
