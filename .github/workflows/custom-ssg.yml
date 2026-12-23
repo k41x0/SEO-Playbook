@@ -13,7 +13,6 @@ jobs:
   security:
     uses: ./.github/workflows/dependency-security.yml
   live-baseline:
-    needs: security
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     defaults:
@@ -38,7 +37,6 @@ jobs:
           path: website/evidence/
           retention-days: 30
   proof:
-    needs: security
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     defaults:

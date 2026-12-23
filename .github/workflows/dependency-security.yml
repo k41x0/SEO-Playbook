@@ -6,6 +6,10 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        scope: [website, lighthouse]
     timeout-minutes: 20
     defaults:
       run:
@@ -21,11 +25,11 @@ jobs:
           cache-dependency-path: |
             website/package-lock.json
             website/tools/lighthouse/package-lock.json
-      - run: bash scripts/audit-dependencies.sh
+      - run: bash scripts/audit-dependencies.sh ${{ matrix.scope }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: dependency-security
+          name: dependency-security-${{ matrix.scope }}
           path: website/evidence/security/
           if-no-files-found: error
           retention-days: 30

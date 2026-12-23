@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   pull_request:
     branches: [main]
-    paths: ['website/**', '**.md', '.github/workflows/website-deploy.yml', '.github/dependabot.yml']
+    paths: ['website/**', '**.md', '.github/workflows/website-deploy.yml', '.github/dependabot.yml', '.github/workflows/dependency-security.yml']
 permissions:
   contents: read
 concurrency:
@@ -18,7 +18,6 @@ jobs:
   security:
     uses: ./.github/workflows/dependency-security.yml
   preflight:
-    needs: security
     if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -38,7 +37,6 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm test
   build:
-    needs: preflight
     if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -114,7 +112,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
   package:
-    needs: [preflight, quality]
+    needs: [security, preflight, build, quality]
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:

@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   pull_request:
     branches: [main]
-    paths: ['website/**', '**.md', '.github/workflows/performance-assurance.yml']
+    paths: ['website/**', '**.md', '.github/workflows/performance-assurance.yml', '.github/workflows/dependency-security.yml']
 permissions:
   contents: read
 env:
@@ -13,7 +13,6 @@ jobs:
   security:
     uses: ./.github/workflows/dependency-security.yml
   build:
-    needs: security
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
@@ -95,7 +94,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
   evidence:
-    needs: measure
+    needs: [security, measure]
     if: ${{ always() && !cancelled() }}
     runs-on: ubuntu-24.04
     steps:
@@ -122,18 +121,20 @@ jobs:
           if [ -d evidence/lighthouse/lighthouse-evidence ]; then cp -r evidence/lighthouse/lighthouse-evidence evidence/; fi
       - name: Validate measurement evidence
         id: evidence-check
-        if: needs.measure.result == 'success'
+        if: needs.security.result == 'success' && needs.measure.result == 'success'
         run: node website/scripts/verify-performance-evidence.mjs evidence
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: ${{ needs.measure.result == 'success' && steps.evidence-check.outcome == 'success' && 'performance-assurance' || 'performance-diagnostics' }}
+          name: ${{ needs.security.result == 'success' && needs.measure.result == 'success' && steps.evidence-check.outcome == 'success' && 'performance-assurance' || 'performance-diagnostics' }}
           path: evidence/
           retention-days: 30
       - name: Require complete successful measurement
         env:
           MEASURE_RESULT: ${{ needs.measure.result }}
+          SECURITY_RESULT: ${{ needs.security.result }}
         run: |
+          test "$SECURITY_RESULT" = success
           test "$MEASURE_RESULT" = success
           test -s evidence/performance-assurance.json
           test -d evidence/lighthouse-evidence
