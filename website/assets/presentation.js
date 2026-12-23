@@ -8,6 +8,13 @@
  const searches=[...document.querySelectorAll('form.top-search,form.hero-search')];
  for(const search of searches)search.addEventListener('submit',event=>{event.preventDefault();const query=search.querySelector('input').value.trim();if(query)location.assign(search.action+'#q='+encodeURIComponent(query))});
  if(document.body.classList.contains('page-root'))document.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();(document.querySelector('#home-search input')||searches[0]?.querySelector('input'))?.focus()}});
+ const repoStats=[...document.querySelectorAll('.repo-stat-count[data-repo-metric]')];
+ if(repoStats.length){
+  fetch('https://api.github.com/repos/k41x0/SEO-Playbook',{headers:{Accept:'application/vnd.github+json'}})
+   .then(response=>{if(!response.ok)throw Error('GitHub API unavailable');return response.json()})
+   .then(data=>{for(const counter of repoStats){const value=data[counter.dataset.repoMetric];if(Number.isSafeInteger(value)&&value>=0){counter.textContent=new Intl.NumberFormat().format(value);counter.title='Current GitHub count'}}})
+   .catch(()=>{for(const counter of repoStats)counter.title='Last verified count; live update unavailable'});
+ }
  const clock=document.querySelector('.local-clock');
  if(clock){const formatter=new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit',second:'2-digit'});const tick=()=>{const now=new Date();clock.textContent=formatter.format(now);clock.dateTime=now.toISOString();clock.hidden=false};tick();setInterval(tick,1000)}
  const links=[...document.querySelectorAll('nav.toc a[href^="#"]')];

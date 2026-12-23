@@ -68,7 +68,7 @@ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='do
   assert.equal($('header .site-brand').text(),'k41');
   assert.equal($('header .site-brand').attr('href'),url(rows[0]));
   assert.equal($('header .site-brand').attr('aria-label'),'k41 — SEO Playbook home');
-  assert.equal($('header a').length,r.type==='root'?2:1);
+  assert.equal($('header a').length,r.type==='root'?5:1);
   assert.equal($('[data-generated-search-link] a').length,0);
   assert.equal($('header .top-search').length,1);
   assert.equal($('header .local-clock').length,1);
@@ -86,6 +86,14 @@ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='do
   const authored=$('.knowledge-content [data-authored-navigation="1"]');
   if(r.type==='root'){
    assert.equal($('header .home-repository').attr('href'),'https://github.com/k41x0/SEO-Playbook');
+   assert.equal($('.home-brand-row > .site-brand').length,1);
+   assert.deepEqual($('.repo-stat-label').map((_,el)=>$(el).text()).get(),['Watch','Fork','Star']);
+   assert.deepEqual($('.repo-stat-count').map((_,el)=>$(el).attr('data-repo-metric')).get(),['subscribers_count','forks_count','stargazers_count']);
+   assert.deepEqual($('.repo-stat-count').map((_,el)=>$(el).text()).get(),['0','0','0']);
+   assert.deepEqual($('.repo-stat').map((_,el)=>$(el).attr('href')).get(),['https://github.com/k41x0/SEO-Playbook/watchers','https://github.com/k41x0/SEO-Playbook/forks','https://github.com/k41x0/SEO-Playbook/stargazers']);
+   assert.equal($('.footer-coffee').next('.footer-contribute').length,1);
+   assert.equal($('.footer-coffee .support-coffee').length,1);
+   assert.equal($('.footer-contribute .support-coffee').length,0);
    assert.equal($('header .search-shortcut').text(),'Ctrl K');
    assert.equal($('nav.toc').length,0);
    assert.equal(authored.length,1);
@@ -97,7 +105,7 @@ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='do
    assert.equal(heroSearch.attr('action'),url(rows[0])+'search/');
    assert.equal(heroSearch.attr('aria-label'),'Search the Playbook');
    assert.equal(heroSearch.prev('h2').text(),'Understand Search. Question the Noise.');
-   assert.equal($('.footer-contribute .support-coffee').text().trim(),'☕ Support k41 for some coffee');
+   assert.equal($('.footer-coffee .support-coffee').text().trim(),'☕ Support k41 for some coffee');
    assert.equal($('footer .footer-copyright').text(),'k41 © 2026');
    assert.equal($('head title').text(),'SEO Playbook: Probably Not Another SEO Guru Guide by k41');
    assert.equal($('main h1').text(),'SEO Playbook: Probably Not Another SEO Guru Guide by k41');
