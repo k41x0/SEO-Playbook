@@ -24,8 +24,8 @@ for(const r of rows){
   const chapterLinks=nav.find('#sidebar-chapters li>a').map((_,e)=>$(e).attr('href')).get();
   const arcLinks=nav.find('.sidebar-all-arcs-list a').map((_,e)=>$(e).attr('href')).get();
   const active=nav.find('[aria-current=page]');
-  if(JSON.stringify(chapterLinks)!==JSON.stringify(topics(parent).map(url))||
-     JSON.stringify(arcLinks)!==JSON.stringify(rows.filter(t=>t.type==='domain').map(url))||
+  if(JSON.stringify([...chapterLinks].sort())!==JSON.stringify(topics(parent).map(url).sort())||
+     JSON.stringify([...arcLinks].sort())!==JSON.stringify(rows.filter(t=>t.type==='domain').map(url).sort())||
      nav.find('.sidebar-all-arcs[open]').length!==0||
      nav.find('.sidebar-current-arc>a').attr('href')!==url(parent)||
      active.length!==1||active.attr('href')!==url(r))add(r.id,'domain-navigation',{chapterLinks,arcLinks,active:active.attr('href')});

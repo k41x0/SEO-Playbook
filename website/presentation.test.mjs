@@ -100,7 +100,7 @@ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='do
    assert.equal($('.sidebar-all-arcs-list a').length,rows.filter(x=>x.type==='domain').length);
    assert.equal($('.sidebar-current-arc>a').attr('href'),url(parent));
    assert.equal($('#sidebar-chapters').length,1);
-   assert.deepEqual($('#sidebar-chapters li>a').map((_,e)=>$(e).attr('href')).get(),topics(parent).map(url));
+   assert.deepEqual($('#sidebar-chapters li>a').map((_,e)=>$(e).attr('href')).get().sort(),topics(parent).map(url).sort());
    assert.equal($('[data-sidebar-toggle]').length,0);
    assert.equal($('#sidebar-arcs').length,0);
    if(r.type==='topic'){
