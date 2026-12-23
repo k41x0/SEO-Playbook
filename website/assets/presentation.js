@@ -7,6 +7,7 @@
  if(toggle){const chapters=document.getElementById('sidebar-chapters'),arcs=document.getElementById('sidebar-arcs'),summary=toggle.closest('details').querySelector('summary');toggle.addEventListener('click',event=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;event.preventDefault();const show=arcs.hidden;arcs.hidden=!show;chapters.hidden=show;toggle.textContent=show?'Browse this arc':'All arcs';toggle.setAttribute('aria-expanded',String(show));summary.textContent=show?'Browse arcs':'Browse this arc'})}
  const search=document.querySelector('.top-search');
  if(search)search.addEventListener('submit',event=>{event.preventDefault();const query=search.querySelector('input').value.trim();if(query)location.assign(search.action+'#q='+encodeURIComponent(query))});
+ if(search&&document.body.classList.contains('page-root'))document.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();search.querySelector('input').focus()}});
  const clock=document.querySelector('.local-clock');
  if(clock){const formatter=new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit',second:'2-digit'});const tick=()=>{const now=new Date();clock.textContent=formatter.format(now);clock.dateTime=now.toISOString();clock.hidden=false};tick();setInterval(tick,1000)}
  const links=[...document.querySelectorAll('nav.toc a[href^="#"]')];

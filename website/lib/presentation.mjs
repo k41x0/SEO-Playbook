@@ -5,8 +5,8 @@ const authoredChapterEnds=new Map([['domain:01','how-the-fundamentals-connect'],
 const sort=(a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true});
 const domains=()=>rows.filter(r=>r.type==='domain').sort(sort);
 export const topics=domain=>rows.filter(r=>r.type==='topic'&&r.parent===domain.route).sort(sort);
-export function siteHeader(){
- return '<a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="header-inner"><a class="site-brand" href="'+esc(url(rows[0]))+'" aria-label="k41 — SEO Playbook home">k41</a>'+'<form class="top-search" action="'+esc(base+'/search/')+'" role="search"><input type="search" aria-label="Search knowledge" placeholder="Search knowledge…" required><button type="submit">Search</button></form><time class="local-clock" aria-label="Local time" hidden></time>'+'</div></header>';
+export function siteHeader(home=false){
+ return '<a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="header-inner"><a class="site-brand" href="'+esc(url(rows[0]))+'" aria-label="k41 — SEO Playbook home">k41</a>'+(home?'<a class="home-repository" href="https://github.com/k41x0/SEO-Playbook">GitHub</a>':'')+'<form class="top-search" action="'+esc(base+'/search/')+'" role="search"><input type="search" aria-label="Search knowledge" placeholder="Search knowledge…" required>'+ (home?'<kbd class="search-shortcut" aria-hidden="true">Ctrl K</kbd>':'')+'<button type="submit">Search</button></form><time class="local-clock" aria-label="Local time" hidden></time>'+'</div></header>';
 }
 export const footerPages=[
  {

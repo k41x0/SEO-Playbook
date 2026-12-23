@@ -139,3 +139,23 @@ input,button{font:inherit}input[type=search]{max-width:100%;padding:.5rem .65rem
 .page-root .site-footer{background:var(--canvas)}
 .page-root .skip{background:var(--surface);color:var(--text)}
 @media(max-width:600px){.page-root .domain-discovery>ul{grid-template-columns:1fr}.page-root .page-frame{padding:1.25rem 1rem}}
+
+/* Documentation landing page: prominent search and editorial introduction. */
+.page-root .site-header .header-inner{grid-template-columns:1fr auto auto;gap:1rem}
+.page-root .site-brand{font-size:1.2rem}
+.page-root .home-repository{grid-column:2;grid-row:1;text-decoration:none;font-size:.875rem}
+.page-root .local-clock{grid-column:3;grid-row:1;color:var(--muted)}
+.page-root .top-search{grid-column:1/-1;grid-row:2;max-width:48rem;position:relative;margin:1.5rem auto 2rem;gap:.6rem}
+.page-root .top-search input{padding:.85rem 4.5rem .85rem 1rem;font-size:1rem}
+.page-root .search-shortcut{position:absolute;right:6.1rem;top:50%;transform:translateY(-50%);font-size:.75rem;color:var(--muted);border:1px solid var(--border);border-radius:4px;padding:.1rem .35rem;pointer-events:none}
+.page-root main>h1{max-width:36ch;margin-inline:auto;text-align:center}
+.page-root .knowledge-content>:not(.knowledge-discovery){margin-inline:auto}
+.page-root .knowledge-content>h2:first-child{text-align:center;border:0;margin-top:1rem}
+.page-root .domain-discovery{margin-top:3rem}
+.page-root .domain-discovery h2{font-size:1.65rem}
+.page-root .domain-discovery>p{max-width:72ch}
+.page-root .domain-discovery a.arc-card-link{padding:1.25rem 1.25rem .65rem}
+.page-root .arc-preview{padding:0 1.25rem 1.25rem}
+.page-root .arc-title{font-size:1.15rem}
+.page-root .arc-card:hover .arc-title{text-decoration:underline}
+@media(max-width:600px){.page-root .site-header .header-inner{grid-template-columns:1fr auto}.page-root .local-clock{display:none}.page-root .top-search{margin:.75rem 0 1rem}.page-root .search-shortcut{display:none}.page-root .top-search input{padding:.7rem}.page-root main>h1{text-align:left}.page-root .knowledge-content>h2:first-child{text-align:left}}
