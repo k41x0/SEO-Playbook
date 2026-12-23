@@ -124,6 +124,40 @@ if(r.id?.startsWith('topic:06.')){
  }
 }
 
+// Preserve Chapter 06.9 pre-rewrite headings and Summary fragments after SP-026 restructuring.
+// The Markdown renderer drops raw HTML anchor tags; emit compatibility aliases in generated HTML.
+if(r.id==='topic:06.9'){
+ const aliases={
+   "1-product-oriented-search-experiences": "1. What Are Google Shopping and Product Search Results?",
+   "11-product-results-within-general-search": "2.1 Product Results in General Search",
+   "12-google-shopping": "2.2 Google Shopping Is a Distinct Surface",
+   "13-product-grids-cards-and-grouped-offers": "2.3 Anatomy of a Product Card",
+   "2-product-snippets-and-merchant-listings": "3. Product Snippets vs. Merchant Listings: What's the Difference?",
+   "21-product-snippets": "3.1 Product Snippets: Enhanced Text Results",
+   "22-merchant-listings": "3.2 Merchant Listings: Purchase-Oriented Experiences",
+   "3-free-product-listings-and-paid-shopping-ads": "4. Free Product Listings vs. Shopping Ads",
+   "31-free-listings": "4.1 Free Listings: Unpaid Does Not Mean Guaranteed",
+   "32-shopping-ads-and-sponsored-placements": "4.2 Shopping Ads and Sponsored Labels",
+   "33-why-the-distinction-matters": "4.3 Do Not Force a Paid/Unpaid Answer From Incomplete Evidence",
+   "4-product-information-and-visible-attributes": "5. What Product Information Can Appear in Search Results?",
+   "41-price-and-currency": "5.1 Price, Currency, and Sale Information",
+   "42-availability-and-stock": "5.2 Availability and Stock",
+   "43-ratings-and-reviews": "5.3 Ratings and Reviews",
+   "44-merchant-shipping-and-returns": "5.4 Merchants, Delivery, and Returns",
+   "5-product-variants-and-offer-grouping": "6. How Do Product Variants and Grouped Offers Work?",
+   "6-product-search-across-google-surfaces": "7. Where Can Google Show Shopping and Product Results?",
+   "7-eligibility-data-sources-and-display-limits": "9. Eligibility vs. Actual Search Appearance",
+   "8-observing-and-auditing-shopping--product-features": "10. How Should You Read and Audit a Shopping Result?",
+   "9-canonical-ownership-boundaries": "11. What Can Publishers Control, Influence, and Measure?",
+   "key-takeaways": "Summary"
+ };
+ for(const [legacy,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+legacy+'"]').length)throw Error('Chapter 06.9 compatibility anchor mismatch: '+legacy);
+  heading.before('<span id="'+legacy+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Preserve Chapter 06.1 pre-rewrite H2/H3 fragments through descriptive restructuring.
 // Raw Markdown anchors are not emitted by remark-rehype; keep them in generated HTML.
 if(r.id==='topic:06.1'){
