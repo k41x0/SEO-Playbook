@@ -3,15 +3,26 @@
  const media=matchMedia(d.dataset.desktopOpen==='toc'?'(min-width: 1200px)':'(min-width: 960px)');
  const update=()=>{d.open=media.matches};update();media.addEventListener('change',update);
  }
- const toggle=document.querySelector('[data-sidebar-toggle]');
- if(toggle){const chapters=document.getElementById('sidebar-chapters'),arcs=document.getElementById('sidebar-arcs'),summary=toggle.closest('details').querySelector('summary');toggle.addEventListener('click',event=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;event.preventDefault();const show=arcs.hidden;arcs.hidden=!show;chapters.hidden=show;toggle.textContent=show?'Browse this arc':'All arcs';toggle.setAttribute('aria-expanded',String(show));summary.textContent=show?'Browse arcs':'Browse this arc'})}
 
  const navToggle=document.querySelector('[data-layout-sidebar-toggle]');
  const navPanel=document.getElementById('global-arc-sidebar');
  const crumbBar=document.querySelector('.nav-crumb-bar');
  if(navToggle&&navPanel&&crumbBar){
   const mobile=matchMedia('(max-width:959px)');
-  const panelDetails=navPanel.querySelector('details');
+  const panelDetails=navPanel.querySelector(':scope>details');
+  // Scroll only the navigation rail, not the whole document. The active item
+  // may be far below the fold in an Arc with many Chapters.
+  const revealActiveChapter=()=>{
+   const active=navPanel.querySelector('#sidebar-chapters a[aria-current="page"]');
+   if(!active||navPanel.hidden)return;
+   const scroller=mobile.matches?navPanel:panelDetails;
+   if(!scroller)return;
+   const bounds=scroller.getBoundingClientRect();
+   const item=active.getBoundingClientRect();
+   const inset=24;
+   if(item.top<bounds.top+inset)scroller.scrollTop-=bounds.top+inset-item.top;
+   else if(item.bottom>bounds.bottom-inset)scroller.scrollTop+=item.bottom-(bounds.bottom-inset);
+  };
   const measure=()=>{
    const headerHeight=document.querySelector('.site-header')?.getBoundingClientRect().height||0;
    const crumbHeight=crumbBar.getBoundingClientRect().height;
@@ -37,6 +48,7 @@
    navToggle.setAttribute('aria-label',label);
    navToggle.title=label;
    if(panelDetails)panelDetails.open=opened;
+   if(opened)requestAnimationFrame(revealActiveChapter);
    if(focusToggle)navToggle.focus();
   };
   document.body.classList.add('docs-sidebar-enhanced');

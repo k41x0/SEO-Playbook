@@ -18,10 +18,17 @@ for(const r of rows){
  const authored=main.find('[data-authored-navigation="1"]');
  const discovery=generated.add(authored).find('a[href]').map((_,e)=>$(e).attr('href')).get(),expected=r.type==='root'?rows.filter(t=>t.type==='domain').map(url):r.type==='domain'?topics(r).map(url):[];
  if(JSON.stringify([...discovery].sort())!==JSON.stringify([...expected].sort()))add(r.id,'discovery-coverage',discovery);
- if(r.type==='topic'){
-  const domain=rows.find(t=>t.type==='domain'&&t.route===r.parent),nav=$('nav.domain-sidebar');
-  const siblingLinks=nav.find('#sidebar-chapters li a').map((_,e)=>$(e).attr('href')).get();
-  if(JSON.stringify([...siblingLinks].sort())!==JSON.stringify(topics(domain).map(url).sort())||nav.find('[aria-current=page]').attr('href')!==url(r))add(r.id,'domain-navigation',siblingLinks);
+ if(r.type==='domain'||r.type==='topic'){
+  const parent=r.type==='domain'?r:rows.find(t=>t.type==='domain'&&t.route===r.parent);
+  const nav=$('nav.domain-sidebar');
+  const chapterLinks=nav.find('#sidebar-chapters li>a').map((_,e)=>$(e).attr('href')).get();
+  const arcLinks=nav.find('.sidebar-all-arcs-list a').map((_,e)=>$(e).attr('href')).get();
+  const active=nav.find('[aria-current=page]');
+  if(JSON.stringify(chapterLinks)!==JSON.stringify(topics(parent).map(url))||
+     JSON.stringify(arcLinks)!==JSON.stringify(rows.filter(t=>t.type==='domain').map(url))||
+     nav.find('.sidebar-all-arcs[open]').length!==0||
+     nav.find('.sidebar-current-arc>a').attr('href')!==url(parent)||
+     active.length!==1||active.attr('href')!==url(r))add(r.id,'domain-navigation',{chapterLinks,arcLinks,active:active.attr('href')});
  }
  restoreAuthoredContent($,main);
  const actual=main.html();if(main.length!==1||actual!==original)add(r.id,'authored-content-fidelity',{expected:sha(original),actual:sha(actual||'')});
@@ -131,6 +138,15 @@ try{
     if(await sidebar.evaluate(el=>el.hidden)||!await sidebar.isVisible()||await button.getAttribute('aria-expanded')!=='true')add(r.id,'sidebar-restore',width);
    }
   }
+  if(r.type==='domain'||r.type==='topic'){
+   await p.setViewportSize({width:1440,height:900});await p.goto(origin+url(r));
+   const all=p.locator('.sidebar-all-arcs'),chapters=p.locator('#sidebar-chapters li>a');
+   if(await all.evaluate(e=>e.open)||!await chapters.first().isVisible())add(r.id,'sidebar-contextual-list-initial',1440);
+   await all.locator('summary').click();
+   if(!await all.evaluate(e=>e.open)||!await chapters.first().isVisible())add(r.id,'sidebar-all-arcs-displaces-chapters',1440);
+   await all.locator('summary').click();
+   if(await all.evaluate(e=>e.open)||!await chapters.first().isVisible())add(r.id,'sidebar-all-arcs-restoration',1440);
+  }
   if(r.type==='topic'){
    const details=p.locator('.toc details');if(await details.count()){await details.locator('summary').click();if(!await details.evaluate(e=>e.open))add(r.id,'toc-toggle',390);const link=details.locator('a').first(),href=await link.getAttribute('href');await link.click();if(new URL(p.url()).hash!==href)add(r.id,'toc-fragment',href)}
   }
@@ -155,7 +171,12 @@ try{
   await context.close();
   const nojs=await browser.newContext({viewport:{width:390,height:844},javaScriptEnabled:false}),n=await nojs.newPage();await n.goto(origin+url(r));if(!(await n.locator('.knowledge-content').textContent())?.trim())add(r.id,'nojs-content',390);
   if(['domain:01','domain:02','domain:03','domain:04','domain:05','domain:06','domain:07'].includes(r.id)){const cards=n.locator('.chapter-card');if(await cards.count()!==topics(r).length||!await cards.first().locator('p').first().isVisible())add(r.id,'nojs-chapter-discovery',390)}
-  if(r.type==='topic'){const d=n.locator('.domain-sidebar details');await d.locator('summary').click();if(!await d.evaluate(e=>e.open)||!await d.locator('a').first().isVisible())add(r.id,'nojs-navigation',390)}
+  if(r.type==='domain'||r.type==='topic'){
+   const d=n.locator('.domain-sidebar>details');await d.locator('summary').click();
+   if(!await d.evaluate(e=>e.open)||!await n.locator('#sidebar-chapters li>a').first().isVisible())add(r.id,'nojs-navigation',390);
+   const all=n.locator('.sidebar-all-arcs');await all.locator('summary').click();
+   if(!await all.evaluate(e=>e.open)||!await all.locator('a').first().isVisible()||!await n.locator('#sidebar-chapters li>a').first().isVisible())add(r.id,'nojs-all-arcs',390);
+  }
   await nojs.close();
  }
  for(const route of ['search/',...footerPages.map(p=>p.route),'404.html']){

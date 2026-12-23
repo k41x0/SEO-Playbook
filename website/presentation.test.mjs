@@ -91,12 +91,25 @@ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='do
    assert.equal($('.layout-sidebar-toggle').attr('aria-label'),'Hide sidebar');
    assert.equal($('#global-arc-sidebar').length,1);
   }
-  if(r.type!=='root')assert.equal($('.sidebar-content .nav-home a').attr('href'),url(rows[0]));
-  if(r.type==='topic'){
-   assert.equal($('nav.domain-sidebar a[aria-current=page]').attr('href'),url(r));
-   assert.equal($('[data-sidebar-toggle]').text(),'All arcs');
-   assert.equal($('#sidebar-arcs[hidden]').length,1);
+  if(r.type!=='root'){
+   const parent=r.type==='topic'?rows.find(x=>x.type==='domain'&&x.route===r.parent):r;
+   assert.equal($('.sidebar-content .nav-home a').attr('href'),url(rows[0]));
+   assert.equal($('.domain-sidebar>details>summary').text(),'Knowledge navigation');
+   assert.equal($('.sidebar-all-arcs>summary').text(),'All Arcs');
+   assert.equal($('.sidebar-all-arcs[open]').length,0);
+   assert.equal($('.sidebar-all-arcs-list a').length,rows.filter(x=>x.type==='domain').length);
+   assert.equal($('.sidebar-current-arc>a').attr('href'),url(parent));
    assert.equal($('#sidebar-chapters').length,1);
+   assert.deepEqual($('#sidebar-chapters li>a').map((_,e)=>$(e).attr('href')).get(),topics(parent).map(url));
+   assert.equal($('[data-sidebar-toggle]').length,0);
+   assert.equal($('#sidebar-arcs').length,0);
+   if(r.type==='topic'){
+    assert.equal($('.sidebar-current-arc a[aria-current="page"]').length,0);
+    assert.equal($('#sidebar-chapters a[aria-current="page"]').attr('href'),url(r));
+   }else{
+    assert.equal($('.sidebar-current-arc a[aria-current="page"]').attr('href'),url(r));
+    assert.equal($('#sidebar-chapters a[aria-current="page"]').length,0);
+   }
   }
   const expectedFooter=[...footerPages].sort((a,b)=>a.title.localeCompare(b.title,'en'));
   assert.deepEqual($('footer nav a[href]').map((_,e)=>$(e).text()).get(),expectedFooter.map(p=>p.title));
@@ -359,4 +372,27 @@ test('Arc hubs never render On this page while Chapters preserve their in-page T
  assert.equal(arcHtml('#knowledge-discovery').length,1);
  assert.equal(chapterHtml('main>nav.toc').length,1);
  assert.equal(chapterHtml('main>nav.toc a[href^="#"]').length>0,true);
+});
+
+
+test('Arc and Chapter sidebar keeps current Arc chapters beside independent native All Arcs',async()=>{
+ const {metadata}=loadMetadata(rows);
+ for(const id of ['domain:01','domain:07','domain:08','topic:07.5']){
+  const r=rows.find(x=>x.id===id),parent=r.type==='topic'?rows.find(x=>x.type==='domain'&&x.route===r.parent):r;
+  const $=load(page(r,await renderContent(r),metadata[r.id].description,metadata[r.id].title));
+  assert.equal($('nav.domain-sidebar').length,1);
+  assert.equal($('.sidebar-all-arcs>summary').text(),'All Arcs');
+  assert.equal($('.sidebar-all-arcs[open]').length,0);
+  assert.equal($('#sidebar-chapters li>a').length,topics(parent).length);
+  assert.equal($('.sidebar-all-arcs-list a').length,rows.filter(x=>x.type==='domain').length);
+  assert.equal($('.sidebar-current-arc>a').attr('href'),url(parent));
+  assert.equal($('nav.toc').length,r.type==='domain'?0:1);
+ }
+ const js=fs.readFileSync(new URL('./assets/presentation.js',import.meta.url),'utf8');
+ const css=fs.readFileSync(new URL('./assets/site.css',import.meta.url),'utf8');
+ assert.doesNotMatch(js,/querySelector\\('\\[data-sidebar-toggle\\]'\\)/);
+ assert.match(js,/requestAnimationFrame\\(revealActiveChapter\\)/);
+ assert.match(css,/\\.sidebar-all-arcs>summary/);
+ assert.match(css,/\\.sidebar-current-arc a\\[aria-current="page"\\]/);
+ assert.match(css,/\\.sidebar-chapter-links li a\\[aria-current="page"\\]/);
 });

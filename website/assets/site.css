@@ -1488,3 +1488,137 @@ html{scroll-padding-top:var(--docs-scroll-offset,1rem)}
   margin-block:.25rem 1.4rem;
  }
 }
+
+
+/* Current-Arc-first sidebar: contextual Chapters stay visible on Arc and Chapter pages. */
+:is(.page-domain,.page-topic) .sidebar-content{
+ min-width:0;
+}
+:is(.page-domain,.page-topic) .sidebar-all-arcs{
+ display:block;
+ padding:0;
+ margin:0 0 .85rem;
+ min-width:0;
+ border:0;
+ border-bottom:1px solid var(--border);
+ border-radius:0;
+ background:transparent;
+}
+:is(.page-domain,.page-topic) .sidebar-all-arcs>summary{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:.6rem;
+ min-height:2.6rem;
+ padding:.65rem .7rem;
+ margin:0 0 .55rem;
+ border:0;
+ border-radius:6px;
+ background:transparent;
+ color:var(--muted);
+ font-size:.8125rem;
+ font-weight:600;
+ text-transform:none;
+ letter-spacing:0;
+ cursor:pointer;
+}
+:is(.page-domain,.page-topic) .sidebar-all-arcs>summary::before{
+ content:"";
+ display:inline-block;
+ flex:none;
+ width:.55rem;
+ height:.55rem;
+ margin-inline-end:.25rem;
+ border-inline-end:1.5px solid currentColor;
+ border-block-end:1.5px solid currentColor;
+ transform:rotate(-45deg);
+}
+:is(.page-domain,.page-topic) .sidebar-all-arcs[open]>summary::before{
+ transform:rotate(45deg);
+}
+:is(.page-domain,.page-topic) .sidebar-all-arcs>summary::after{
+ margin-inline-start:auto;
+}
+:is(.page-domain,.page-topic) .sidebar-all-arcs>summary:hover,
+:is(.page-domain,.page-topic) .sidebar-all-arcs[open]>summary{
+ color:var(--ink);
+ background:var(--selected);
+}
+:is(.page-domain,.page-topic) .sidebar-all-arcs-list{
+ padding:.15rem .15rem 1rem .5rem;
+}
+:is(.page-domain,.page-topic) .sidebar-current-section{
+ min-width:0;
+ padding:.2rem .05rem .7rem;
+}
+:is(.page-domain,.page-topic) .sidebar-current-arc{
+ margin:0 0 .55rem;
+ padding:0;
+}
+:is(.page-domain,.page-topic) .sidebar-current-arc a{
+ display:flex;
+ align-items:center;
+ width:100%;
+ min-width:0;
+ padding:.65rem .6rem;
+ border-radius:6px;
+ border-inline-start:3px solid transparent;
+ background:transparent;
+ color:var(--ink);
+ font-weight:700;
+ font-size:.875rem;
+ line-height:1.5;
+ overflow-wrap:anywhere;
+ text-decoration:none;
+}
+:is(.page-domain,.page-topic) .sidebar-current-arc a:hover{
+ background:var(--selected);
+ color:var(--ink);
+}
+:is(.page-domain,.page-topic) .sidebar-current-arc a[aria-current="page"]{
+ background:var(--selected);
+ border-inline-start-color:var(--blue);
+ color:var(--ink);
+}
+:is(.page-domain,.page-topic) .sidebar-chapter-links{
+ padding-inline-start:.45rem;
+ border-inline-start:1px solid var(--border);
+ margin-inline-start:.85rem;
+}
+:is(.page-domain,.page-topic) .sidebar-chapter-links>ul,
+:is(.page-domain,.page-topic) .sidebar-chapter-links .nav-group{
+ margin-inline-start:0;
+}
+:is(.page-domain,.page-topic) .sidebar-chapter-links li a{
+ padding:.5rem .6rem .5rem .85rem;
+ border-inline-start:3px solid transparent;
+ border-radius:5px;
+ line-height:1.45;
+}
+:is(.page-domain,.page-topic) .sidebar-chapter-links li a[aria-current="page"]{
+ border-inline-start-color:var(--blue);
+ background:var(--selected);
+ color:var(--ink);
+ font-weight:650;
+}
+:is(.page-domain,.page-topic) .sidebar-chapter-links .nav-group{
+ padding-inline-start:.65rem;
+ margin-block:.9rem .4rem;
+}
+/* All Arcs is native and independently collapsible; current chapters never
+   disappear when it is opened or closed. */
+:is(.page-domain,.page-topic) .sidebar-all-arcs-list a[aria-current="page"]{
+ border-inline-start-color:transparent;
+ background:transparent;
+ font-weight:450;
+ color:var(--muted);
+}
+@media(max-width:959px){
+ :is(.page-domain,.page-topic) .sidebar-content{
+  max-height:none;
+  overflow:visible;
+ }
+ :is(.page-domain,.page-topic) .sidebar-current-section{
+  padding-block-end:1rem;
+ }
+}
