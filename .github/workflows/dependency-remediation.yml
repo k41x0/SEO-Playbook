@@ -24,13 +24,20 @@ jobs:
           npm view cheerio@latest dependencies --json > remediation/cheerio-dependencies.json
           npm view domutils versions --json > remediation/domutils-versions.json
           npm view parse5 versions --json > remediation/parse5-versions.json
-          npm install --save-exact cheerio@1 --ignore-scripts --no-audit --no-fund
+          npm view domutils@4.1.2 dependencies engines --json
+          npm view parse5@8.1.1 dependencies engines --json
+          npm pkg set 'overrides.cheerio.domutils=4.1.2' 'overrides.cheerio.parse5=8.1.1'
+          npm install --ignore-scripts --no-audit --no-fund
+          npm ls domutils parse5 cheerio --all > remediation/dependency-tree.txt
           node -e 'const p=require("./package.json");console.log("Resolved Cheerio:",p.dependencies.cheerio);if(p.dependencies.cheerio.split(".")[0]!=="1")throw Error("Cheerio major change requires review")'
       - name: Verify resolved candidate
         run: |
           npm ci --no-audit --no-fund
-          bash scripts/audit-dependencies.sh
-          npm test
+          status=0
+          bash scripts/audit-dependencies.sh || status=1
+          npm test || status=1
+          npm run build || status=1
+          exit "$status"
       - name: Save candidate and diagnostics
         if: always()
         run: |
