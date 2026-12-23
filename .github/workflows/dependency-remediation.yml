@@ -6,7 +6,11 @@ permissions:
 jobs:
   resolve:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        candidate: [minimum-patched, coordinated, coordinated-minimum]
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: website
@@ -26,9 +30,22 @@ jobs:
           npm view parse5 versions --json > remediation/parse5-versions.json
           npm view domutils@4.1.2 dependencies engines --json
           npm view parse5@8.1.1 dependencies engines --json
-          npm pkg set 'overrides.cheerio.domutils=4.1.2' 'overrides.cheerio.parse5=8.1.1'
+          for pkg in cheerio-select css-select htmlparser2 domutils domhandler dom-serializer parse5 parse5-htmlparser2-tree-adapter parse5-parser-stream; do
+            npm view "$pkg@latest" version dependencies engines --json > "remediation/$pkg-latest.json"
+          done
+          case "${{ matrix.candidate }}" in
+            minimum-patched|coordinated-minimum) domutils=4.0.3 ;;
+            coordinated) domutils=4.1.2 ;;
+          esac
+          npm pkg set "overrides.cheerio.domutils=$domutils" 'overrides.cheerio.parse5=8.1.1'
+          if [ "${{ matrix.candidate }}" != minimum-patched ]; then
+            for pkg in css-select htmlparser2 domhandler dom-serializer parse5-htmlparser2-tree-adapter parse5-parser-stream; do
+              version=$(npm view "$pkg@latest" version)
+              npm pkg set "overrides.cheerio.$pkg=$version"
+            done
+          fi
           npm install --ignore-scripts --no-audit --no-fund
-          npm ls domutils parse5 cheerio --all > remediation/dependency-tree.txt
+          npm ls --all > remediation/dependency-tree.txt
           node -e 'const p=require("./package.json");console.log("Resolved Cheerio:",p.dependencies.cheerio);if(p.dependencies.cheerio.split(".")[0]!=="1")throw Error("Cheerio major change requires review")'
       - name: Verify resolved candidate
         run: |
@@ -36,7 +53,7 @@ jobs:
           status=0
           bash scripts/audit-dependencies.sh || status=1
           npm test || status=1
-          npm run build || status=1
+          npm run build && npm run validate || status=1
           exit "$status"
       - name: Save candidate and diagnostics
         if: always()
@@ -48,6 +65,6 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
-          name: dependency-remediation-candidate
+          name: dependency-remediation-${{ matrix.candidate }}
           path: website/remediation/
           if-no-files-found: error
