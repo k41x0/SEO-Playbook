@@ -117,3 +117,25 @@ input,button{font:inherit}input[type=search]{max-width:100%;padding:.5rem .65rem
 .sidebar-content [hidden]{display:none!important}.sidebar-content .nav-home,.sidebar-content .nav-back{margin:.35rem 0 .65rem}.sidebar-content .nav-home a,.sidebar-content .nav-back a{display:block;padding:.45rem .6rem;border:1px solid var(--border);border-radius:var(--radius);font-weight:600}.sidebar-content .nav-home a:hover,.sidebar-content .nav-back a:hover{background:var(--selected)}
 
 .search-workspace{max-width:52rem;margin-inline:auto}.search-workspace form{display:grid;gap:.65rem;margin-block:1.5rem}.search-input-row{display:flex;gap:.5rem}.search-input-row input{flex:1;min-width:0}.search-workspace select{max-width:100%;font:inherit;padding:.55rem}.search-workspace #results{list-style:none;padding:0;display:grid;gap:.8rem}.search-workspace #results li{border:1px solid var(--border);border-radius:.75rem;padding:1rem}.search-workspace #results small{display:block;color:var(--muted)}.search-workspace #results a{display:block;font-size:1.1rem;font-weight:600;margin:.3rem 0}.search-workspace #results p{margin:.4rem 0;line-height:1.6}.search-workspace [hidden]{display:none!important}
+
+/* Homepage documentation theme — isolated from Arc, Chapter and utility pages. */
+.page-root{color-scheme:dark;--canvas:#0d1117;--surface:#161b22;--border:#30363d;--ink:#e6edf3;--text:#e6edf3;--muted:#a8b3c0;--accent:#0969da;--blue:#58a6ff;--selected:#21262d;--shell:80rem;--radius:8px}
+.page-root .site-header{background:var(--canvas);border-bottom:1px solid var(--border);color:var(--text)}
+.page-root .site-header a{color:var(--text)}
+.page-root .top-search input{background:var(--surface);color:var(--text);border-color:var(--border)}
+.page-root .top-search input::placeholder{color:var(--muted)}
+.page-root button{background:var(--accent);border-color:var(--accent);color:#fff}
+.page-root .page-frame{padding-block:clamp(1.5rem,4vw,3.5rem)}
+.page-root main{max-width:100%}
+.page-root main>h1{font-size:clamp(2rem,4vw,3rem);max-width:24ch;margin-bottom:1.5rem}
+.page-root .knowledge-content h2{border-color:var(--border)}
+.page-root .domain-discovery>ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}
+.page-root .arc-card{background:var(--surface);border-radius:var(--radius);box-shadow:none;transition:none}
+.page-root .arc-card:hover,.page-root .arc-card:focus-within{border-color:var(--blue);box-shadow:none}
+.page-root .arc-card-link:focus-visible{outline-offset:-4px}
+.page-root .arc-preview{color:var(--muted)}
+.page-root .toc details,.page-root pre,.page-root blockquote,.page-root th,.page-root :not(pre)>code{background:var(--surface);color:var(--text)}
+.page-root td,.page-root th{border-color:var(--border)}
+.page-root .site-footer{background:var(--canvas)}
+.page-root .skip{background:var(--surface);color:var(--text)}
+@media(max-width:600px){.page-root .domain-discovery>ul{grid-template-columns:1fr}.page-root .page-frame{padding:1.25rem 1rem}}
