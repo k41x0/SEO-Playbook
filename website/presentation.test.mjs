@@ -320,13 +320,17 @@ test('desktop Arc and Chapter main content sits close to the navigation rail',()
 });
 
 
-test('Arc and Chapter pages share one decorative linework contract',()=>{
+test('Arc and Chapter document canvases use a real responsive square background grid',()=>{
  const css=fs.readFileSync(new URL('./assets/site.css',import.meta.url),'utf8');
- assert.match(css,/Arc & Chapter shared linework system — presentation only/);
- assert.match(css,/:is\(\.page-domain,\.page-topic\)\{\s*--docs-rule:var\(--border\);/);
- assert.match(css,/:is\(\.page-domain,\.page-topic\) \.knowledge-content>h2:first-of-type\{/);
- assert.match(css,/:is\(\.page-domain,\.page-topic\) \.knowledge-content>h2:first-of-type::before\{\s*content:none/);
- assert.match(css,/\.page-domain \.topic-discovery\[data-authored-navigation\] \.chapter-card::before,\s*\.page-domain \.topic-discovery\[data-generated-navigation\] li>a::before/);
- assert.match(css,/\.page-domain \.knowledge-content>\.topic-discovery::before/);
- assert.match(css,/@media\(max-width:700px\)\{\s*:is\(\.page-domain,\.page-topic\)\{--docs-rule-grid:56px\}/);
+ const grid=css.slice(css.indexOf('/* GitHub Docs-inspired background GRID'));
+ assert.ok(grid.startsWith('/* GitHub Docs-inspired background GRID'));
+ assert.match(grid,/:is\(\.page-domain,\.page-topic\) \.page-frame>main::before\{/);
+ assert.match(grid,/:is\(\.page-domain,\.page-topic\) \.page-frame>main::after\{/);
+ assert.equal((grid.match(/linear-gradient\(to right,var\(--docs-grid-stroke\) 1px,transparent 1px\)/g)||[]).length,2);
+ assert.equal((grid.match(/linear-gradient\(to bottom,var\(--docs-grid-stroke\) 1px,transparent 1px\)/g)||[]).length,2);
+ assert.match(grid,/background-size:var\(--docs-grid-cell\) var\(--docs-grid-cell\)/);
+ assert.match(grid,/mask-image:radial-gradient\(ellipse at 84% 14%/);
+ assert.match(grid,/@media\(max-width:959px\)/);
+ assert.match(grid,/--docs-grid-cell:56px/);
+ assert.match(grid,/\.page-frame>main::after\{\s*display:none;/);
 });
