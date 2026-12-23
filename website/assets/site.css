@@ -914,3 +914,105 @@ html{scroll-padding-top:var(--docs-scroll-offset,1rem)}
  }
  .page-domain .knowledge-content>h2:first-child{font-size:1.45rem}
 }
+
+/* Mobile top bar: brand, search, overflow. Desktop controls remain unchanged. */
+.mobile-search-control,.mobile-more-control{display:none}
+@media(max-width:700px){
+ :is(body,.page-root) .site-header .header-inner{
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr) 2.5rem 2.5rem;
+  align-items:center;column-gap:.4rem;row-gap:0;min-height:3.75rem;padding:.55rem 1rem;
+ }
+ :is(body,.page-root) .home-brand-row{display:block;grid-column:1;grid-row:1;min-width:0}
+ :is(body,.page-root) .home-brand-row .site-brand{display:inline-flex;grid-column:auto;grid-row:auto;font-size:1.15rem}
+ :is(body,.page-root) .home-brand-row .repo-stats,
+ :is(body,.page-root) .top-search,
+ :is(body,.page-root) .home-repository,
+ :is(body,.page-root) .local-clock{display:none}
+ :is(body,.page-root) .mobile-search-control,:is(body,.page-root) .mobile-more-control{
+  display:block;grid-row:1;min-width:0;position:static;z-index:1;
+ }
+ :is(body,.page-root) .mobile-search-control{grid-column:2}
+ :is(body,.page-root) .mobile-more-control{grid-column:3}
+ :is(body,.page-root) .mobile-search-control>summary,:is(body,.page-root) .mobile-more-control>summary{
+  display:flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;
+  padding:0;margin:0;list-style:none;color:var(--text);background:transparent;
+  border:1px solid transparent;border-radius:6px;cursor:pointer;
+ }
+ :is(body,.page-root) .mobile-search-control>summary::-webkit-details-marker,
+ :is(body,.page-root) .mobile-more-control>summary::-webkit-details-marker{display:none}
+ :is(body,.page-root) .mobile-search-control>summary::marker,
+ :is(body,.page-root) .mobile-more-control>summary::marker{content:""}
+ :is(body,.page-root) .mobile-search-control>summary:hover,
+ :is(body,.page-root) .mobile-more-control>summary:hover,
+ :is(body,.page-root) .mobile-search-control[open]>summary,
+ :is(body,.page-root) .mobile-more-control[open]>summary{border-color:var(--border);background:var(--selected)}
+ :is(body,.page-root) .mobile-search-control>summary:focus-visible,
+ :is(body,.page-root) .mobile-more-control>summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+ :is(body,.page-root) .mobile-search-panel,:is(body,.page-root) .mobile-more-panel{
+  position:absolute;top:100%;inset-inline:0;z-index:20;padding:1rem;
+  background:var(--surface);border-bottom:1px solid var(--border);box-shadow:0 12px 24px #0008;
+ }
+ :is(body,.page-root) .mobile-search-form{display:flex;align-items:stretch;gap:.5rem;min-width:0}
+ :is(body,.page-root) .mobile-search-form input{
+  width:100%;flex:1;min-width:0;padding:.65rem .75rem;
+  border:1px solid var(--border);border-radius:6px;background:var(--canvas);color:var(--text);font-size:1rem;
+ }
+ :is(body,.page-root) .mobile-search-form input::placeholder{color:var(--muted)}
+ :is(body,.page-root) .mobile-search-form button{flex:none;padding:.55rem .85rem;border-radius:6px}
+ :is(body,.page-root) .mobile-more-panel{display:grid;gap:1rem}
+ :is(body,.page-root) .mobile-repository{
+  display:flex;align-items:center;gap:.7rem;padding:.35rem .25rem;
+  color:var(--text);font-weight:650;text-decoration:none;
+ }
+ :is(body,.page-root) .mobile-repository svg{flex:none}
+ :is(body,.page-root) .mobile-repository:hover{color:var(--blue)}
+ :is(body,.page-root) .mobile-more-panel .repo-stats{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;
+ }
+ :is(body,.page-root) .mobile-more-panel .repo-stat{
+  display:flex;flex-direction:column;gap:.4rem;min-width:0;min-height:5rem;
+  padding:.7rem .35rem;text-align:center;background:var(--canvas);
+ }
+ :is(body,.page-root) .mobile-more-panel .repo-stat svg{width:19px;height:19px}
+ :is(body,.page-root) .mobile-more-panel .repo-stat-label{
+  position:static;width:auto;height:auto;margin:0;padding:0;overflow:visible;clip:auto;
+  white-space:normal;border:0;font-size:.77rem;color:var(--text);font-weight:600;
+ }
+ :is(body,.page-root) .mobile-more-panel .repo-stat-count{position:static;top:auto;font-size:.8rem}
+ :is(body,.page-root) .mobile-menu-clock{
+  display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+  padding:.7rem .25rem 0;border-top:1px solid var(--border);color:var(--muted);font-size:.8rem;
+ }
+ :is(body,.page-root) .mobile-menu-clock time{font-variant-numeric:tabular-nums;color:var(--text)}
+}
+@media(max-width:959px){
+ /* Compact footer: separated sections, clear contribution action and two-column supporting links. */
+ :is(body,.page-root) .site-footer{margin-top:2rem}
+ :is(body,.page-root) .footer-inner.home-footer{
+  display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:0;
+  padding:1.2rem clamp(1rem,3vw,2rem) 1rem;
+ }
+ :is(body,.page-root) .home-footer .footer-coffee,
+ :is(body,.page-root) .home-footer .footer-contribute,
+ :is(body,.page-root) .home-footer nav{
+  display:block;min-width:0;border:0;padding:1.15rem 0;margin:0;
+ }
+ :is(body,.page-root) .home-footer .footer-coffee{padding-top:0;border-bottom:1px solid var(--border)}
+ :is(body,.page-root) .home-footer .footer-contribute{border-bottom:1px solid var(--border)}
+ :is(body,.page-root) .home-footer .footer-contribute h2{margin-bottom:.6rem;font-size:1.1rem;line-height:1.35}
+ :is(body,.page-root) .home-footer .footer-contribute p{line-height:1.65;max-width:55ch}
+ :is(body,.page-root) .home-footer .footer-pr-button{
+  display:flex;width:100%;max-width:22rem;min-height:2.75rem;margin-top:1rem;
+ }
+ :is(body,.page-root) .home-footer nav{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;gap:.55rem 1rem;padding-bottom:.3rem;
+ }
+ :is(body,.page-root) .home-footer nav h2{grid-column:1/-1;margin:0 0 .2rem}
+ :is(body,.page-root) .home-footer nav a{display:block;min-width:0;font-size:.86rem;line-height:1.4}
+ :is(body,.page-root) .footer-copyright{padding:1rem;text-align:center;font-size:.78rem}
+}
+@media(max-width:340px){
+ :is(body,.page-root) .mobile-search-panel,:is(body,.page-root) .mobile-more-panel{padding:.75rem}
+ :is(body,.page-root) .mobile-more-panel .repo-stats{gap:.3rem}
+}

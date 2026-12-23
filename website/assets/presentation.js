@@ -50,9 +50,32 @@
    if(mobile.matches&&document.body.classList.contains('docs-sidebar-open')&&!navPanel.contains(event.target)&&!navToggle.contains(event.target))setOpen(false);
   });
  }
- const searches=[...document.querySelectorAll('form.top-search,form.hero-search')];
+ const mobileSearch=document.querySelector('.mobile-search-control');
+ const mobileMore=document.querySelector('.mobile-more-control');
+ const mobileMenus=[mobileSearch,mobileMore].filter(Boolean);
+ for(const menu of mobileMenus)menu.addEventListener('toggle',()=>{
+  if(!menu.open)return;
+  for(const other of mobileMenus)if(other!==menu)other.open=false;
+  if(menu===mobileSearch)menu.querySelector('input')?.focus();
+ });
+ if(mobileMenus.length){
+  document.addEventListener('click',event=>{
+   for(const menu of mobileMenus)if(menu.open&&!menu.contains(event.target))menu.open=false;
+  });
+  document.addEventListener('keydown',event=>{
+   if(event.key!=='Escape')return;
+   const opened=mobileMenus.find(menu=>menu.open);
+   if(opened){opened.open=false;opened.querySelector('summary')?.focus()}
+  });
+ }
+ const searches=[...document.querySelectorAll('form.top-search,form.hero-search,form.mobile-search-form')];
  for(const search of searches)search.addEventListener('submit',event=>{event.preventDefault();const query=search.querySelector('input').value.trim();if(query)location.assign(search.action+'#q='+encodeURIComponent(query))});
- document.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();(document.querySelector('#home-search input')||searches[0]?.querySelector('input'))?.focus()}});
+ document.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){
+  event.preventDefault();
+  if(matchMedia('(max-width:700px)').matches&&mobileSearch){
+   mobileSearch.open=true;mobileSearch.querySelector('input')?.focus();
+  }else (document.querySelector('#home-search input')||searches[0]?.querySelector('input'))?.focus();
+ }});
  const repoStats=[...document.querySelectorAll('.repo-stat-count[data-repo-metric]')];
  if(repoStats.length){
   fetch('https://api.github.com/repos/k41x0/SEO-Playbook',{headers:{Accept:'application/vnd.github+json'}})
@@ -60,8 +83,12 @@
    .then(data=>{for(const counter of repoStats){const value=data[counter.dataset.repoMetric];if(Number.isSafeInteger(value)&&value>=0){counter.textContent=new Intl.NumberFormat().format(value);counter.title='Current GitHub count'}}})
    .catch(()=>{for(const counter of repoStats)counter.title='Last verified count; live update unavailable'});
  }
- const clock=document.querySelector('.local-clock');
- if(clock){const formatter=new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit',second:'2-digit'});const tick=()=>{const now=new Date();clock.textContent=formatter.format(now);clock.dateTime=now.toISOString();clock.hidden=false};tick();setInterval(tick,1000)}
+ const clocks=[...document.querySelectorAll('.local-clock,.mobile-local-clock')];
+ if(clocks.length){
+  const formatter=new Intl.DateTimeFormat(undefined,{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const tick=()=>{const now=new Date(),text=formatter.format(now),iso=now.toISOString();for(const clock of clocks){clock.textContent=text;clock.dateTime=iso;clock.hidden=false}};
+  tick();setInterval(tick,1000);
+ }
  const links=[...document.querySelectorAll('nav.toc a[href^="#"]')];
  const pairs=links.map(a=>[a,document.getElementById(decodeURIComponent(a.hash.slice(1)))]).filter(([,h])=>h);
  if(!pairs.length)return;

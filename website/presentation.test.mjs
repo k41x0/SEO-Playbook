@@ -68,7 +68,7 @@ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='do
   assert.equal($('header .site-brand').text(),'k41');
   assert.equal($('header .site-brand').attr('href'),url(rows[0]));
   assert.equal($('header .site-brand').attr('aria-label'),'k41 — SEO Playbook home');
-  assert.equal($('header a').length,5);
+  assert.equal($('header a').length,9);
   assert.equal($('[data-generated-search-link] a').length,0);
   assert.equal($('header .top-search').length,1);
   assert.equal($('header .local-clock').length,1);
@@ -102,8 +102,14 @@ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='do
   assert.deepEqual($('footer nav a[href]').map((_,e)=>$(e).text()).get(),expectedFooter.map(p=>p.title));
   assert.deepEqual($('footer nav a[href]').map((_,e)=>$(e).attr('href')).get(),expectedFooter.map(p=>url(rows[0])+p.route));
   assert.equal($('.home-brand-row > .site-brand').length,1);
-  assert.equal($('.repo-stat-label').length,3);
-  assert.deepEqual($('.repo-stat-count').map((_,el)=>$(el).attr('data-repo-metric')).get(),['subscribers_count','forks_count','stargazers_count']);
+  assert.equal($('.repo-stat-label').length,6);
+  assert.equal($('header .mobile-search-control summary[aria-label="Open search"]').length,1);
+  assert.equal($('header .mobile-search-form[role="search"]').length,1);
+  assert.equal($('header .mobile-more-control summary[aria-label="Open more options"]').length,1);
+  assert.equal($('header .mobile-repository').attr('href'),'https://github.com/k41x0/SEO-Playbook');
+  assert.equal($('header .mobile-local-clock').length,1);
+  assert.deepEqual($('.mobile-more-control .repo-stat-label').map((_,el)=>$(el).text()).get(),['Watch','Fork','Star']);
+  assert.deepEqual($('.repo-stat-count').map((_,el)=>$(el).attr('data-repo-metric')).get(),['subscribers_count','forks_count','stargazers_count','subscribers_count','forks_count','stargazers_count']);
   assert.equal($('header .home-repository').attr('href'),'https://github.com/k41x0/SEO-Playbook');
   assert.equal($('header .top-search').attr('aria-label'),'Search from navigation');
   assert.equal($('.footer-coffee').next('.footer-contribute').length,1);
@@ -116,10 +122,10 @@ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='do
   if(r.type==='root'){
    assert.equal($('header .home-repository').attr('href'),'https://github.com/k41x0/SEO-Playbook');
    assert.equal($('.home-brand-row > .site-brand').length,1);
-   assert.deepEqual($('.repo-stat-label').map((_,el)=>$(el).text()).get(),['Watch','Fork','Star']);
-   assert.deepEqual($('.repo-stat-count').map((_,el)=>$(el).attr('data-repo-metric')).get(),['subscribers_count','forks_count','stargazers_count']);
-   assert.deepEqual($('.repo-stat-count').map((_,el)=>$(el).text()).get(),['0','0','0']);
-   assert.deepEqual($('.repo-stat').map((_,el)=>$(el).attr('href')).get(),['https://github.com/k41x0/SEO-Playbook/watchers','https://github.com/k41x0/SEO-Playbook/forks','https://github.com/k41x0/SEO-Playbook/stargazers']);
+   assert.deepEqual($('.repo-stat-label').map((_,el)=>$(el).text()).get(),['Watch','Fork','Star','Watch','Fork','Star']);
+   assert.deepEqual($('.repo-stat-count').map((_,el)=>$(el).attr('data-repo-metric')).get(),['subscribers_count','forks_count','stargazers_count','subscribers_count','forks_count','stargazers_count']);
+   assert.deepEqual($('.repo-stat-count').map((_,el)=>$(el).text()).get(),['0','0','0','0','0','0']);
+   assert.deepEqual($('.repo-stat').map((_,el)=>$(el).attr('href')).get(),['https://github.com/k41x0/SEO-Playbook/watchers','https://github.com/k41x0/SEO-Playbook/forks','https://github.com/k41x0/SEO-Playbook/stargazers','https://github.com/k41x0/SEO-Playbook/watchers','https://github.com/k41x0/SEO-Playbook/forks','https://github.com/k41x0/SEO-Playbook/stargazers']);
    assert.equal($('.footer-coffee').next('.footer-contribute').length,1);
    assert.equal($('.footer-coffee .support-coffee').length,1);
    assert.equal($('.footer-contribute .support-coffee').length,0);
@@ -255,7 +261,7 @@ test('utility pages share the global header and footer',()=>{
  const $=load(utilityBody('<h1>Example</h1>'));
  assert.equal($('header .top-search').attr('action'),url(rows[0])+'search/');
  assert.equal($('header .local-clock').length,1);
- assert.equal($('.repo-stat-count').length,3);
+ assert.equal($('.repo-stat-count').length,6);
  assert.equal($('.home-repository').length,1);
  assert.equal($('.footer-pr-button').length,1);
  assert.equal($('.footer-contribute h2').text(),'No sacred claims. Better evidence.');
@@ -280,4 +286,11 @@ test('global topbar and documentation linework are scoped to presentation CSS',(
  assert.match(css,/\.page-domain \.topic-discovery\[data-authored-navigation\] \.chapter-card::before/);
  assert.match(css,/:is\(\.page-domain,\.page-topic\) \.page-frame>main::before/);
  assert.match(css,/:is\(\.page-domain,\.page-topic\) \.knowledge-content>h2/);
+});
+
+test('mobile topbar menus and footer presentation are scoped to responsive CSS',()=>{
+ const css=fs.readFileSync(new URL('./assets/site.css',import.meta.url),'utf8');
+ assert.match(css,/\.mobile-search-control,\.mobile-more-control\{display:none\}/);
+ assert.match(css,/:is\(body,\.page-root\) \.mobile-more-panel \.repo-stats/);
+ assert.match(css,/:is\(body,\.page-root\) \.home-footer nav\{/);
 });
