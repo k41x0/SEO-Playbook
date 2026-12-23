@@ -26,17 +26,26 @@
    observer.observe(crumbBar);
   }else addEventListener('resize',measure,{passive:true});
   const setOpen=(opened,focusToggle=false)=>{
+   // Hidden removes the navigation from layout and the accessibility tree:
+   // translating it off-canvas alone can leave a rail or focusable links behind.
+   if(!opened&&navPanel.contains(document.activeElement))navToggle.focus();
+   navPanel.hidden=!opened;
    document.body.classList.toggle('docs-sidebar-open',mobile.matches&&opened);
-   document.body.classList.toggle('docs-sidebar-hidden',!mobile.matches&&!opened);
+   document.body.classList.toggle('docs-sidebar-hidden',!opened);
    navToggle.setAttribute('aria-expanded',String(opened));
    const label=opened?'Hide sidebar':'Show sidebar';
    navToggle.setAttribute('aria-label',label);
    navToggle.title=label;
-   if(mobile.matches&&panelDetails)panelDetails.open=opened;
+   if(panelDetails)panelDetails.open=opened;
    if(focusToggle)navToggle.focus();
   };
   document.body.classList.add('docs-sidebar-enhanced');
   setOpen(!mobile.matches);
+  // The native details summary should collapse the entire navigation,
+  // not leave an empty left rail. Without JS the native fallback remains.
+  panelDetails?.querySelector('summary')?.addEventListener('click',event=>{
+   event.preventDefault();setOpen(false,true);
+  });
   navToggle.addEventListener('click',()=>{
    const open=navToggle.getAttribute('aria-expanded')==='true';
    setOpen(!open);

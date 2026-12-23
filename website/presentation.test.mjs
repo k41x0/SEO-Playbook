@@ -294,3 +294,19 @@ test('mobile topbar menus and footer presentation are scoped to responsive CSS',
  assert.match(css,/:is\(body,\.page-root\) \.mobile-more-panel \.repo-stats/);
  assert.match(css,/:is\(body,\.page-root\) \.home-footer nav\{/);
 });
+
+test('collapse mechanics fully remove the sidebar rail and restore it on toggle',()=>{
+ const js=fs.readFileSync(new URL('./assets/presentation.js',import.meta.url),'utf8');
+ const css=fs.readFileSync(new URL('./assets/site.css',import.meta.url),'utf8');
+ assert.match(js,/navPanel\.hidden=!opened/);
+ assert.match(js,/if\(panelDetails\)panelDetails\.open=opened/);
+ assert.match(css,/#global-arc-sidebar\[hidden\]\{display:none!important\}/);
+ assert.match(css,/\.docs-sidebar-hidden\{\s*grid-template-columns:minmax\(0,1fr\)/);
+ assert.match(css,/\.docs-sidebar-hidden \.page-frame>main/);
+});
+test('mobile GitHub stats retain visible labels and equal-width three-card grid',()=>{
+ const css=fs.readFileSync(new URL('./assets/site.css',import.meta.url),'utf8');
+ assert.match(css,/\.mobile-more-panel \.repo-stats\{\s*display:grid;\s*grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+ assert.match(css,/\.mobile-more-panel \.repo-stat-label\{[\s\S]*?clip-path:none;/);
+ assert.match(css,/\.mobile-more-panel \.mobile-repository\{/);
+});

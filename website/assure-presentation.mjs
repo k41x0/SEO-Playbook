@@ -48,7 +48,9 @@ try{
    if(geo.overflow||!geo.h1Visible||geo.mainWidth<=0||geo.contentWidth<=0)add(r.id,'viewport-geometry',{width,...geo});
    if(r.type!=='root'&&geo.sidebar!==(width>=960))add(r.id,'responsive-sidebar',{width,...geo});
    if(geo.toc!==null&&geo.toc!==(width>=1200))add(r.id,'responsive-toc',{width,...geo});
-   if(!await p.locator('.top-search').isVisible()||!await p.locator('.local-clock').isVisible())add(r.id,'global-header-visible',width);
+   if(width<=700){
+    if(!await p.locator('.mobile-search-control summary').isVisible()||!await p.locator('.mobile-more-control summary').isVisible())add(r.id,'mobile-header-visible',width);
+   }else if(!await p.locator('.top-search').isVisible()||!await p.locator('.local-clock').isVisible())add(r.id,'global-header-visible',width);
    const axe=await new AxeBuilder({page:p}).analyze(),blocking=axe.violations.filter(v=>['critical','serious'].includes(v.impact)).map(v=>v.id);
    if(blocking.length)add(r.id,'accessibility',{width,blocking});
    if([1440,390].includes(width)){
@@ -62,10 +64,36 @@ try{
    const cards=p.locator('.chapter-card');if(await cards.count()!==topics(r).length)add(r.id,'chapter-card-count',390);
    for(const card of await cards.all())if(!await card.locator('p').first().isVisible())add(r.id,'chapter-description-hidden',390);
   }
+  if(r.id==='domain:07'||r.id==='topic:07.5'){
+   for(const width of [390,1440]){
+    await p.setViewportSize({width,height:844});await p.goto(origin+url(r));
+    const sidebar=p.locator('#global-arc-sidebar'),button=p.locator('[data-layout-sidebar-toggle]');
+    if(width===390){
+     if(!await sidebar.evaluate(el=>el.hidden))add(r.id,'sidebar-mobile-initial-visible',width);
+     await button.click();
+    }else{
+     await button.click();
+    }
+    if(!await sidebar.evaluate(el=>el.hidden)||await sidebar.isVisible()||await button.getAttribute('aria-expanded')!=='false')add(r.id,'sidebar-collapse-not-full',width);
+    if(width===1440){
+     const cols=await p.evaluate(()=>getComputedStyle(document.body).gridTemplateColumns.trim().split(/\s+/).length);
+     if(cols!==1)add(r.id,'sidebar-collapsed-rail-remains',cols);
+    }
+    await button.click();
+    if(await sidebar.evaluate(el=>el.hidden)||!await sidebar.isVisible()||await button.getAttribute('aria-expanded')!=='true')add(r.id,'sidebar-restore',width);
+   }
+  }
   if(r.type==='topic'){
    const details=p.locator('.toc details');if(await details.count()){await details.locator('summary').click();if(!await details.evaluate(e=>e.open))add(r.id,'toc-toggle',390);const link=details.locator('a').first(),href=await link.getAttribute('href');await link.click();if(new URL(p.url()).hash!==href)add(r.id,'toc-fragment',href)}
   }
   if(r.type==='root'){
+   await p.setViewportSize({width:390,height:844});await p.goto(origin+url(r));
+   await p.locator('.mobile-more-control summary').click();
+   const cards=p.locator('.mobile-more-panel .repo-stat');
+   const cardGeometry=await cards.evaluateAll(nodes=>nodes.map(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height,labelVisible:!!el.querySelector('.repo-stat-label')?.getClientRects().length})));
+   if(cardGeometry.length!==3||cardGeometry.some(v=>v.width<60||!v.labelVisible)||Math.max(...cardGeometry.map(v=>v.width))-Math.min(...cardGeometry.map(v=>v.width))>2)add(r.id,'mobile-github-card-geometry',cardGeometry);
+   if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))add(r.id,'mobile-menu-overflow',390);
+   await p.locator('.mobile-more-control summary').click();
    await p.setViewportSize({width:1280,height:800});await p.goto(origin+url(r));
    const card=p.locator('.arc-card').first(),link=card.locator('a'),preview=card.locator('.arc-preview');
    if(!await preview.isVisible())add(r.id,'arc-summary-visible',1280);
@@ -83,7 +111,7 @@ try{
   await nojs.close();
  }
  for(const route of ['search/',...footerPages.map(p=>p.route),'404.html']){
-  const p=await browser.newPage({viewport:{width:390,height:844}});await p.goto(origin+base+'/'+route);if(!await p.locator('.top-search').isVisible()||!await p.locator('.local-clock').isVisible())add(route,'global-header-visible',390);if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))add(route,'utility-overflow',390);await p.screenshot({path:'evidence/presentation/'+route.replace('/','').replace('.html','')+'-390.png',animations:'disabled'});await p.close();
+  const p=await browser.newPage({viewport:{width:390,height:844}});await p.goto(origin+base+'/'+route);if(!await p.locator('.mobile-search-control summary').isVisible()||!await p.locator('.mobile-more-control summary').isVisible())add(route,'mobile-header-visible',390);if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))add(route,'utility-overflow',390);await p.screenshot({path:'evidence/presentation/'+route.replace('/','').replace('.html','')+'-390.png',animations:'disabled'});await p.close();
  }
 }finally{await browser?.close();server.close()}
 const report={scope:'generated authored-document fidelity and representative presentation/browser checks; no manual design certification',resources:records.length,preserved:records.filter(r=>r.preserved).length,groupedDomains:[...groupMap].filter(([,g])=>g[0]?.label).map(([id])=>id),screens,records,issues};
