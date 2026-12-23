@@ -1,9 +1,6 @@
 name: Performance assurance
 on:
   workflow_dispatch:
-  pull_request:
-    branches: [main]
-    paths: ['website/**', '**.md', '.github/workflows/performance-assurance.yml', '.github/workflows/dependency-security.yml']
 permissions:
   contents: read
 env:

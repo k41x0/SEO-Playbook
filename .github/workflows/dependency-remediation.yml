@@ -51,7 +51,7 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           status=0
-          bash scripts/audit-dependencies.sh || status=1
+          SECURITY_POLICY=strict bash scripts/audit-dependencies.sh || status=1
           npm test || status=1
           npm run build && npm run validate || status=1
           exit "$status"

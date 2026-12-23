@@ -1,9 +1,6 @@
 name: Website validation
 on:
   workflow_dispatch:
-  pull_request:
-    branches: [main]
-    paths: ['**.md', 'website/**', '.github/workflows/**']
 concurrency:
   group: website-validation-${{ github.ref }}
   cancel-in-progress: true

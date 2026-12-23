@@ -1,0 +1,3 @@
+# Production security policy
+
+Production releases block vulnerabilities affecting deployed browser assets or server-side runtime, and unclassified findings. Known build-only parser advisories are reported but do not block production releases. Classification is limited to the advisory IDs and dependency chain in scripts/evaluate-production-audit.mjs; new findings require exposure review. Audit errors fail closed. Lighthouse audit remains strict. Build workflows are manually dispatched, with read-only permissions and separate deployment credentials. Never infer production exposure from npm severity alone. Reassess classification whenever build output or parser usage changes. For strict dependency remediation use SECURITY_POLICY=strict.
