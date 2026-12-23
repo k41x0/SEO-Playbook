@@ -50,11 +50,14 @@ test('Chapter 02.11 and 02.12 related navigation preserves labels and legacy fra
 });
 test('public groups cover actual domain inventory exactly, ambiguous mappings fall back',async()=>{
  const groups=groupTopics(await renderContent(domain),children);
- assert.equal(groups.length,3);assert.deepEqual(groups.flatMap(g=>g.items.map(t=>t.id)).sort(),children.map(t=>t.id).sort());
+ assert.equal(groups.length,1);assert.equal(groups[0].label,null);assert.deepEqual(groups[0].items.map(t=>t.id),children.map(t=>t.id));
+ const grouped=load([children.slice(0,2),children.slice(2,8),children.slice(8)].map((items,i)=>'<h3>Group '+String.fromCharCode(65+i)+' — Example</h3><ul>'+items.map(t=>'<li><a href="'+url(t)+'">'+t.id+'</a></li>').join('')+'</ul>').join(''),null,false);
+ const explicit=groupTopics(grouped,children);
+ assert.equal(explicit.length,3);assert.deepEqual(explicit.flatMap(g=>g.items.map(t=>t.id)),children.map(t=>t.id));
  const incomplete=load('<h3>Group A — Example</h3><p><a href="'+url(children[0])+'">Only one</a></p>',null,false);
  assert.equal(groupTopics(incomplete,children)[0].label,null);assert.equal(groupTopics(incomplete,children)[0].items.length,children.length);
 });
-for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='domain:02'),rows.find(t=>t.id==='domain:03'),rows.find(t=>t.id==='domain:04'),rows.find(t=>t.id==='domain:05'),rows.find(t=>t.id==='domain:06'),rows.find(t=>t.id==='topic:01.1'),rows.find(t=>t.id==='topic:01.2'),rows.find(t=>t.id==='topic:01.3'),...rows.filter(t=>t.id.startsWith('topic:06.')),domain,children.find(t=>t.id==='topic:07.5')]){
+for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='domain:02'),rows.find(t=>t.id==='domain:03'),rows.find(t=>t.id==='domain:04'),rows.find(t=>t.id==='domain:05'),rows.find(t=>t.id==='domain:06'),rows.find(t=>t.id==='topic:01.1'),rows.find(t=>t.id==='topic:01.2'),rows.find(t=>t.id==='topic:01.3'),...rows.filter(t=>t.id.startsWith('topic:06.')),domain,...children]){
  test('presentation preserves authored nodes, anchors and metadata: '+r.id,async()=>{
   const {metadata}=loadMetadata(rows),groups=new Map([[domain.id,groupTopics(await renderContent(domain),children)]]);
   const content=await renderContent(r),original=content.html(),$=load(page(r,content,metadata[r.id].description,metadata[r.id].title,groups));

@@ -69,6 +69,17 @@
     "topic:06.8": "06.8 — Image & Video Search Features",
     "topic:06.9": "06.9 — Shopping & Product Search Features",
     "topic:06.10": "06.10 — Interactive SERP & Query Refinement Features",
-    "topic:06.11": "06.11 — AI-Powered SERP Features & Search Experiences"
+    "topic:06.11": "06.11 — AI-Powered SERP Features & Search Experiences",
+    "domain:07": "Arc 07 — On-Page SEO",
+    "topic:07.1": "07.1 — Introduction to On-Page SEO",
+    "topic:07.2": "07.2 — Page-Level Relevance & Optimization Principles",
+    "topic:07.3": "07.3 — Title Tags & Page Title Optimization",
+    "topic:07.4": "07.4 — Meta Descriptions & Snippet Optimization",
+    "topic:07.5": "07.5 — Heading Structure & Hierarchy Optimization",
+    "topic:07.6": "07.6 — URL Structure & Page-Level URL Optimization",
+    "topic:07.7": "07.7 — Image SEO & Image Element Optimization",
+    "topic:07.8": "07.8 — HTML Semantics & Page Element Optimization",
+    "topic:07.9": "07.9 — On-Page Optimization Workflow & Implementation",
+    "topic:07.10": "07.10 — On-Page SEO Auditing & Quality Assessment"
   }
 }

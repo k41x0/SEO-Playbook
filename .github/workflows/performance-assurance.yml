@@ -32,7 +32,7 @@ jobs:
       - run: npm run toolchain:evidence
       - run: |
           node lib/release-contract.mjs create
-          tar -cf performance-candidate.tar dist inventory.json release-manifest.json toolchain-evidence.json
+          tar -cf performance-candidate.tar dist inventory.json sitemap-inventory.json sitemap-evidence.json release-manifest.json toolchain-evidence.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: performance-candidate
