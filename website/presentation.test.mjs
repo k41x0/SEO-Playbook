@@ -95,12 +95,12 @@ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='do
     assert.equal($('#'+a.attr('aria-describedby')).text(),metadata[arc.id].description);
    }
   }
-  if(['domain:01','domain:02','domain:03','domain:04','domain:05','domain:06'].includes(r.id)){
-   const isArc01=r.id==='domain:01',isArc02=r.id==='domain:02',isArc04=r.id==='domain:04',isArc05=r.id==='domain:05',isArc06=r.id==='domain:06',count=isArc01?5:isArc05?9:isArc06?11:r.id==='domain:03'?13:12;
+  if(['domain:01','domain:02','domain:03','domain:04','domain:05','domain:06','domain:07'].includes(r.id)){
+   const isArc01=r.id==='domain:01',isArc02=r.id==='domain:02',isArc04=r.id==='domain:04',isArc05=r.id==='domain:05',isArc06=r.id==='domain:06',isArc07=r.id==='domain:07',count=isArc01?5:isArc05?9:isArc06?11:isArc07?10:r.id==='domain:03'?13:12;
    assert.equal($('main h1').text(),metadata[r.id].title);
-   assert.equal(r.title,isArc01?'Arc 01 — SEO Fundamentals':isArc02?'Arc 02 — Search Engine Fundamentals':isArc04?'Arc 04 — Information Retrieval':isArc05?'Arc 05 — Keyword & Search Intent':isArc06?'Arc 06 — SERP & Search Features':'Arc 03 — Search Engine Algorithms');
+   assert.equal(r.title,isArc01?'Arc 01 — SEO Fundamentals':isArc02?'Arc 02 — Search Engine Fundamentals':isArc04?'Arc 04 — Information Retrieval':isArc05?'Arc 05 — Keyword & Search Intent':isArc06?'Arc 06 — SERP & Search Features':isArc07?'Arc 07 — On-Page SEO':'Arc 03 — Search Engine Algorithms');
    assert.equal($('nav.breadcrumbs [aria-current=page]').text(),r.title);
-   assert.equal($('head title').text(),isArc01?'SEO Fundamentals: Understand Before You Optimize | k41':isArc02?'Search Engine Fundamentals: How Search Works | k41':isArc04?'Information Retrieval: How Information Is Found | k41':isArc05?'Keyword Research & Search Intent: Beyond Search Volume | k41':isArc06?'SERP Features: Beyond the Ten Blue Links | k41':'Search Engine Algorithms: How Search Ranking Works | k41');
+   assert.equal($('head title').text(),isArc01?'SEO Fundamentals: Understand Before You Optimize | k41':isArc02?'Search Engine Fundamentals: How Search Works | k41':isArc04?'Information Retrieval: How Information Is Found | k41':isArc05?'Keyword Research & Search Intent: Beyond Search Volume | k41':isArc06?'SERP Features: Beyond the Ten Blue Links | k41':isArc07?'On-Page SEO: Beyond the Keyword Checklist | k41':'Search Engine Algorithms: How Search Ranking Works | k41');
    assert.equal(authored.length,1);
    assert.equal($('[data-generated-navigation="1"]').length,0);
    assert.equal(authored.attr('id'),'knowledge-discovery');
@@ -123,6 +123,10 @@ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='do
     assert.equal($('.knowledge-content h2').map((_,e)=>$(e).text()).get().join('|'),'Understand What People Search For—and Why|Knowledge Architecture|How Keyword Research Connects|Beyond Keyword Research');
     for(const card of authored.find('.chapter-card').toArray())assert.equal($(card).children('h3').length,1);
     for(const id of ['domain-purpose','scope-and-ownership','domain-structure','research-principles','development-status','related-domains'])assert.equal($('[id="'+id+'"][data-legacy-anchor="1"]').length,1);
+   }else if(isArc07){
+    assert.equal($('.knowledge-content h2').map((_,e)=>$(e).text()).get().join('|'),'Understand the Page Before You Optimize It|Knowledge Architecture|How On-Page SEO Connects|Beyond On-Page SEO');
+    for(const card of authored.find('.chapter-card').toArray())assert.equal($(card).children('h3').length,1);
+    for(const id of ['language-and-canonical-versions','domain-purpose','scope-and-ownership','domain-structure','cross-domain-integration','research-and-documentation-principles','development-status','related-domains','references'])assert.equal($('[id="'+id+'"][data-legacy-anchor="1"]').length,1);
    }else if(isArc06){
      assert.equal($('.knowledge-content h2').map((_,e)=>$(e).text()).get().join('|'),'Understand What Search Engines Actually Show You|Knowledge Architecture|How SERP Features Connect|Beyond SERP Features');
      for(const card of authored.find('.chapter-card').toArray())assert.equal($(card).children('h3').length,1);
@@ -174,7 +178,7 @@ test('generated discovery ID collision fails closed',()=>{
 });
 
 test('reviewed Arc Chapter discovery fails closed for missing or reordered inventory',async()=>{
- for(const id of ['domain:01','domain:02','domain:03','domain:04','domain:05','domain:06']){
+ for(const id of ['domain:01','domain:02','domain:03','domain:04','domain:05','domain:06','domain:07']){
   const r=rows.find(t=>t.id===id),$=await renderContent(r);
   $('h3 a').first().attr('href',url(topics(r)[1]));
   assert.throws(()=>presentContent(r,$,new Map()),/inventory mismatch/);

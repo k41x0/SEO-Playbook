@@ -77,6 +77,17 @@ if(r.id==='domain:05'){
  }
 }
 
+// Keep historic Arc 07 fragments when moving to authored Chapter cards.
+// The Markdown renderer discards raw HTML anchors, so inject aliases into generated HTML.
+if(r.id==='domain:07'){
+ const aliases={"language-and-canonical-versions":"_opening_","domain-purpose":"_opening_","scope-and-ownership":"beyond-on-page-seo","what-domain-07-owns":"beyond-on-page-seo","what-domain-07-does-not-own":"beyond-on-page-seo","canonical-boundary-rules":"beyond-on-page-seo","domain-structure":"knowledge-architecture","group-a--foundations":"knowledge-architecture","group-b--core-on-page-elements":"knowledge-architecture","group-c--implementation--quality-control":"knowledge-architecture","cross-domain-integration":"how-on-page-seo-connects","research-and-documentation-principles":"how-on-page-seo-connects","development-status":"beyond-on-page-seo","related-domains":"beyond-on-page-seo","references":"beyond-on-page-seo"};
+ for(const [alias,target] of Object.entries(aliases)){
+  const heading=target==='_opening_'?$('h2').first():$('h2[id="'+target+'"]');
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Arc 07 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Preserve pre-SP-026 Arc 06 and Chapter 06 fragments in rendered HTML.
 // Raw Markdown anchor tags are not emitted by remark-rehype.
 if(r.id==='domain:06'){
