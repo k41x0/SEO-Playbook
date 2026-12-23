@@ -164,11 +164,7 @@ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='do
    assert.equal($('[data-generated-navigation="1"]').length,0);
    assert.equal(authored.attr('id'),'knowledge-discovery');
    assert.equal(authored.find('.chapter-card').length,count);
-   assert.equal($('nav.toc').length,1);
-   assert.deepEqual(
-    $('nav.toc a[href]').map((_,e)=>$(e).attr('href')).get(),
-    $('.knowledge-content h2[id],.knowledge-content h3[id]').filter((_,e)=>!$(e).closest('nav').length).map((_,e)=>'#'+$(e).attr('id')).get()
-   );
+   assert.equal($('nav.toc').length,0);
    assert.deepEqual(authored.find('h3 a').map((_,e)=>$(e).attr('href')).get(),topics(r).map(url));
    for(const chapter of topics(r))assert.equal(authored.find('a[href="'+url(chapter)+'"]').length,1,r.id+': discovery link '+chapter.id);
    assert.equal(authored.find('.chapter-card p').length>=count*2,true);
@@ -198,7 +194,10 @@ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='do
     assert.equal($('.knowledge-content h2').map((_,e)=>$(e).text()).get().join('|'),'How Do Search Engines Rank Results?|Knowledge Architecture|How Ranking Systems Connect|Beyond Search Engine Algorithms');
     for(const card of authored.find('.chapter-card').toArray())assert.equal($(card).children('h3').length,1);
    }
-  }else if(r.type==='domain')assert.equal($('[data-generated-navigation="1"]').length,1);
+  }else if(r.type==='domain'){
+   assert.equal($('[data-generated-navigation="1"]').length,1);
+   assert.equal($('nav.toc').length,0);
+  }
   if(r.id.startsWith('topic:06.')){
    assert.match(r.title,/^06\.\d+ — /);
    assert.notEqual(r.h1,r.title);
@@ -349,4 +348,15 @@ test('Arc and Chapter TOC respects original headings while using the three-rail 
  assert.match(css,/\.toc li a\[aria-current="location"\]/);
  assert.match(css,/\.page-frame>#global-arc-sidebar::before/);
  assert.match(js,/getPropertyValue\('--docs-scroll-offset'\)/);
+});
+
+test('Arc hubs never render On this page while Chapters preserve their in-page TOC',async()=>{
+ const {metadata}=loadMetadata(rows);
+ const arc=rows.find(r=>r.id==='domain:07'),chapter=rows.find(r=>r.id==='topic:07.5');
+ const arcHtml=load(page(arc,await renderContent(arc),metadata[arc.id].description,metadata[arc.id].title));
+ const chapterHtml=load(page(chapter,await renderContent(chapter),metadata[chapter.id].description,metadata[chapter.id].title));
+ assert.equal(arcHtml('main>nav.toc').length,0);
+ assert.equal(arcHtml('#knowledge-discovery').length,1);
+ assert.equal(chapterHtml('main>nav.toc').length,1);
+ assert.equal(chapterHtml('main>nav.toc a[href^="#"]').length>0,true);
 });

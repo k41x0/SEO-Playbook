@@ -46,7 +46,8 @@ try{
    await p.setViewportSize({width,height});await p.goto(origin+url(r));await p.evaluate(()=>document.fonts.ready);
    const geo=await p.evaluate(()=>{const m=document.querySelector('main'),content=document.querySelector('.knowledge-content'),h=document.querySelector('h1');return {overflow:document.documentElement.scrollWidth>innerWidth,mainWidth:m.getBoundingClientRect().width,contentWidth:content.getBoundingClientRect().width,h1Visible:h.getBoundingClientRect().width>0,sidebar:document.querySelector('.domain-sidebar details')?.open??null,toc:document.querySelector('.toc details')?.open??null,columns:getComputedStyle(m).gridTemplateColumns}});
    if(geo.overflow||!geo.h1Visible||geo.mainWidth<=0||geo.contentWidth<=0)add(r.id,'viewport-geometry',{width,...geo});
-   if(r.type!=='root'&&width>=1200){
+   if(r.type==='domain'&&geo.toc!==null)add(r.id,'unexpected-arc-toc',width);
+   if(r.type==='topic'&&width>=1200){
     const rail=await p.evaluate(()=>{
      const main=document.querySelector('main'),toc=main?.querySelector(':scope>nav.toc');
      if(!toc)return null;
