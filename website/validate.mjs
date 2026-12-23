@@ -19,7 +19,13 @@ const {metadata}=loadMetadata(rows);
 const issues=[], checks={}, pages=new Map(), linkRecords=[], elementRecords=[], socialRecords=[], add=(type,source,target)=>issues.push({type,source,target});
 const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(x=>x.isDirectory()?walk(path.join(d,x.name)):[path.join(d,x.name)]);
 const files=walk('dist');
-const footerContract=$=>JSON.stringify($('footer a[href]').map((_,e)=>[$(e).attr('href'),$(e).text()]).get())===JSON.stringify(footerPages.map(p=>[base+'/'+p.route,p.title]).flat());
+const footerContract=($,home=false)=>{
+ const expected=home?[...footerPages].sort((a,b)=>a.title.localeCompare(b.title,'en')):footerPages;
+ const actual=$('footer nav a[href]').map((_,e)=>[$(e).attr('href'),$(e).text()]).get();
+ if(JSON.stringify(actual)!==JSON.stringify(expected.map(p=>[base+'/'+p.route,p.title]).flat()))return false;
+ const extra=$('footer a[href]').not('footer nav a[href]');
+ return home?extra.length===1&&extra.is('.footer-contribute a')&&extra.attr('href')==='https://github.com/k41x0/SEO-Playbook/pulls'&&extra.text()==='Submit a pull request.':extra.length===0;
+};
 const supporting=indexableSupportingPages(origin);
 const allowed=new Set([...rows.map(r=>'dist/'+r.route+'index.html'),'dist/search/index.html',...footerPages.map(p=>'dist/'+p.route+'index.html'),'dist/assets/search.js','dist/assets/search-engine.mjs','dist/assets/presentation.js','dist/assets/search-index.json','dist/assets/search-index.bin',...[...rows,...supporting].map(r=>'dist/'+cardPath(r))]);if((process.env.O4_PRODUCTION==='1'||process.env.O4_CANDIDATE==='1')&&origin==='https://k41x0.github.io'&&base==='/SEO-Playbook')for(const name of ['measurement-config.json','measurement-contract.mjs','measurement-browser.mjs','measurement-entry.mjs'])allowed.add('dist/assets/'+name);
 for(const f of files)if(!allowed.has(f)&&!/^dist\/(?:assets\/(?:site\.css|katex\/(?:katex\.min\.css|fonts\/[\w.-]+\.woff2))|sitemap(?:-[a-z0-9-]+)?\.xml|404\.html|\.nojekyll|robots\.txt)$/.test(f))add('publication-allowlist',f);
@@ -36,7 +42,7 @@ for(const [url,r] of urls){
  let asset=null;try{asset=inspectCard(fs.readFileSync('dist/'+model.cardPath))}catch(e){add('social-card-asset',url,String(e))}
  socialRecords.push({id:r.id,canonical:origin+url,metadata:head.observed,assetPath:model.cardPath,asset,failures:head.failures});
  const links=$('a[href]').map((i,e)=>$(e).attr('href')).get();
- if(!footerContract($))add('footer-navigation-contract',url);
+ if(!footerContract($,r.type==='root'))add('footer-navigation-contract',url);
  if(r.type==='root'){
   const cards=$('.domain-discovery .arc-card'),arcs=rows.filter(t=>t.type==='domain');
   if(cards.length!==arcs.length)add('arc-card-count',url);
