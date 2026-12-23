@@ -68,7 +68,7 @@ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='do
   assert.equal($('header .site-brand').text(),'k41');
   assert.equal($('header .site-brand').attr('href'),url(rows[0]));
   assert.equal($('header .site-brand').attr('aria-label'),'k41 — SEO Playbook home');
-  assert.equal($('header a').length,r.type==='root'?5:1);
+  assert.equal($('header a').length,5);
   assert.equal($('[data-generated-search-link] a').length,0);
   assert.equal($('header .top-search').length,1);
   assert.equal($('header .local-clock').length,1);
@@ -80,9 +80,20 @@ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='do
    assert.equal($('#sidebar-arcs[hidden]').length,1);
    assert.equal($('#sidebar-chapters').length,1);
   }
-  const expectedFooter=r.type==='root'?[...footerPages].sort((a,b)=>a.title.localeCompare(b.title,'en')):footerPages;
+  const expectedFooter=[...footerPages].sort((a,b)=>a.title.localeCompare(b.title,'en'));
   assert.deepEqual($('footer nav a[href]').map((_,e)=>$(e).text()).get(),expectedFooter.map(p=>p.title));
   assert.deepEqual($('footer nav a[href]').map((_,e)=>$(e).attr('href')).get(),expectedFooter.map(p=>url(rows[0])+p.route));
+  assert.equal($('.home-brand-row > .site-brand').length,1);
+  assert.equal($('.repo-stat-label').length,3);
+  assert.deepEqual($('.repo-stat-count').map((_,el)=>$(el).attr('data-repo-metric')).get(),['subscribers_count','forks_count','stargazers_count']);
+  assert.equal($('header .home-repository').attr('href'),'https://github.com/k41x0/SEO-Playbook');
+  assert.equal($('header .top-search').attr('aria-label'),'Search from navigation');
+  assert.equal($('.footer-coffee').next('.footer-contribute').length,1);
+  assert.equal($('.footer-contribute h2').text(),'No sacred claims. Better evidence.');
+  assert.match($('.footer-contribute p').text(),/Bring evidence, propose a correction/);
+  assert.equal($('.footer-contribute a.footer-pr-button').text(),'Submit a pull request');
+  assert.equal($('.footer-contribute a.footer-pr-button').attr('href'),'https://github.com/k41x0/SEO-Playbook/pulls');
+  assert.equal($('footer .footer-copyright').text(),'k41 © 2026');
   const authored=$('.knowledge-content [data-authored-navigation="1"]');
   if(r.type==='root'){
    assert.equal($('header .home-repository').attr('href'),'https://github.com/k41x0/SEO-Playbook');
@@ -222,7 +233,18 @@ test('contextual chapter links outside discovery preserve authored content witho
  assert.throws(()=>presentContent(r,duplicate,new Map()),/inventory mismatch/);
 });
 
-test('utility pages share the global header and footer',()=>{const $=load(utilityBody('<h1>Example</h1>'));assert.equal($('header .top-search').attr('action'),url(rows[0])+'search/');assert.equal($('header .local-clock').length,1);assert.equal($('footer a[href="'+url(rows[0])+'about/"]').text(),'About');assert.equal($('script[src="'+url(rows[0])+'assets/presentation.js"]').length,1);});
+test('utility pages share the global header and footer',()=>{
+ const $=load(utilityBody('<h1>Example</h1>'));
+ assert.equal($('header .top-search').attr('action'),url(rows[0])+'search/');
+ assert.equal($('header .local-clock').length,1);
+ assert.equal($('.repo-stat-count').length,3);
+ assert.equal($('.home-repository').length,1);
+ assert.equal($('.footer-pr-button').length,1);
+ assert.equal($('.footer-contribute h2').text(),'No sacred claims. Better evidence.');
+ assert.deepEqual($('footer nav a').map((_,e)=>$(e).text()).get(),[...footerPages].sort((a,b)=>a.title.localeCompare(b.title,'en')).map(p=>p.title));
+ assert.equal($('footer a[href="'+url(rows[0])+'about/"]').text(),'About');
+ assert.equal($('script[src="'+url(rows[0])+'assets/presentation.js"]').length,1);
+});
 
 // Match the production build's supporting-page input shape (no inventory id).
 test('all supporting Markdown pages render without a knowledge inventory id',async()=>{

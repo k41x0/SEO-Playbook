@@ -7,7 +7,7 @@
  if(toggle){const chapters=document.getElementById('sidebar-chapters'),arcs=document.getElementById('sidebar-arcs'),summary=toggle.closest('details').querySelector('summary');toggle.addEventListener('click',event=>{if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button!==0)return;event.preventDefault();const show=arcs.hidden;arcs.hidden=!show;chapters.hidden=show;toggle.textContent=show?'Browse this arc':'All arcs';toggle.setAttribute('aria-expanded',String(show));summary.textContent=show?'Browse arcs':'Browse this arc'})}
  const searches=[...document.querySelectorAll('form.top-search,form.hero-search')];
  for(const search of searches)search.addEventListener('submit',event=>{event.preventDefault();const query=search.querySelector('input').value.trim();if(query)location.assign(search.action+'#q='+encodeURIComponent(query))});
- if(document.body.classList.contains('page-root'))document.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();(document.querySelector('#home-search input')||searches[0]?.querySelector('input'))?.focus()}});
+ document.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){event.preventDefault();(document.querySelector('#home-search input')||searches[0]?.querySelector('input'))?.focus()}});
  const repoStats=[...document.querySelectorAll('.repo-stat-count[data-repo-metric]')];
  if(repoStats.length){
   fetch('https://api.github.com/repos/k41x0/SEO-Playbook',{headers:{Accept:'application/vnd.github+json'}})
