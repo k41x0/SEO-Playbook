@@ -396,3 +396,234 @@ blockquote{border-inline-start:3px solid var(--border)}
  :is(body,.page-root) .home-footer{grid-template-columns:1fr;gap:1.5rem}
  :is(body,.page-root) .home-footer .footer-coffee,:is(body,.page-root) .home-footer .footer-contribute,:is(body,.page-root) .home-footer nav{padding-inline-start:1rem}
 }
+
+
+/* GitHub Docs-inspired Arc and Chapter breadcrumbs + sidebar navigation. */
+/* Presentation-only: authored headings, text, links, hierarchy and fragments are untouched. */
+:is(.page-domain,.page-topic) .breadcrumbs{
+ width:100%;
+ padding:.3rem 0 1.05rem;
+ margin:0 0 clamp(1.35rem,2.7vw,2.3rem);
+ border-bottom:1px solid var(--border);
+}
+:is(.page-domain,.page-topic) .breadcrumbs ol{
+ display:flex;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:.4rem .7rem;
+ padding:0;
+ margin:0;
+ font-size:.8125rem;
+ line-height:1.5;
+ letter-spacing:0;
+ color:var(--muted);
+}
+:is(.page-domain,.page-topic) .breadcrumbs li{
+ display:inline-flex;
+ align-items:center;
+ margin:0;
+ min-width:0;
+}
+:is(.page-domain,.page-topic) .breadcrumbs li+li::before{
+ content:"/";
+ display:inline-block;
+ margin-inline-end:.7rem;
+ color:#6e7681;
+ font-weight:400;
+}
+:is(.page-domain,.page-topic) .breadcrumbs a{
+ color:var(--muted);
+ font-weight:500;
+ text-decoration:none;
+ text-underline-offset:.2em;
+}
+:is(.page-domain,.page-topic) .breadcrumbs a:hover{
+ color:var(--blue);
+ text-decoration:underline;
+}
+:is(.page-domain,.page-topic) .breadcrumbs [aria-current="page"]{
+ color:var(--ink);
+ font-weight:600;
+}
+:is(.page-domain,.page-topic) .domain-sidebar{
+ min-width:0;
+ font-size:.875rem;
+ line-height:1.5;
+}
+:is(.page-domain,.page-topic) .domain-sidebar details{
+ background:transparent;
+ border:0;
+ border-radius:0;
+}
+:is(.page-domain,.page-topic) .domain-sidebar summary{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:.5rem;
+ padding:.6rem .75rem .85rem;
+ margin:0 0 .5rem;
+ color:var(--muted);
+ background:transparent;
+ border-bottom:1px solid var(--border);
+ border-radius:0;
+ list-style:none;
+ font-size:.75rem;
+ font-weight:700;
+ text-transform:uppercase;
+ letter-spacing:.07em;
+ cursor:pointer;
+}
+:is(.page-domain,.page-topic) .domain-sidebar summary::-webkit-details-marker{display:none}
+:is(.page-domain,.page-topic) .domain-sidebar summary::after{
+ content:"";
+ display:block;
+ flex:none;
+ width:.42rem;
+ height:.42rem;
+ margin-inline:.25rem;
+ border-right:1.5px solid currentColor;
+ border-bottom:1.5px solid currentColor;
+ transform:rotate(45deg);
+ transition:transform .15s ease;
+}
+:is(.page-domain,.page-topic) .domain-sidebar details[open]>summary::after{transform:rotate(225deg)}
+:is(.page-domain,.page-topic) .domain-sidebar summary:hover{color:var(--ink)}
+:is(.page-domain,.page-topic) .sidebar-content{
+ padding:.05rem .2rem .7rem;
+}
+:is(.page-domain,.page-topic) .sidebar-content .nav-home,
+:is(.page-domain,.page-topic) .sidebar-content .nav-back{
+ margin:0 0 .65rem;
+}
+:is(.page-domain,.page-topic) .sidebar-content .nav-home a,
+:is(.page-domain,.page-topic) .sidebar-content .nav-back a{
+ display:flex;
+ align-items:center;
+ gap:.5rem;
+ padding:.55rem .65rem;
+ border:0;
+ border-radius:6px;
+ background:transparent;
+ color:var(--muted);
+ font-size:.8125rem;
+ font-weight:550;
+ text-decoration:none;
+}
+:is(.page-domain,.page-topic) .sidebar-content .nav-home a::before{
+ content:"←";
+ font-size:1rem;
+ line-height:1;
+}
+:is(.page-domain,.page-topic) .sidebar-content .nav-home a:hover,
+:is(.page-domain,.page-topic) .sidebar-content .nav-back a:hover{
+ background:var(--selected);
+ color:var(--ink);
+ text-decoration:none;
+}
+:is(.page-domain,.page-topic) .sidebar-content .nav-parent{
+ margin:.75rem .5rem .65rem;
+ padding:.3rem .1rem .65rem;
+ border-bottom:1px solid var(--border);
+ line-height:1.4;
+}
+:is(.page-domain,.page-topic) .sidebar-content .nav-parent a{
+ color:var(--ink);
+ font-weight:650;
+ text-decoration:none;
+}
+:is(.page-domain,.page-topic) .sidebar-content .nav-parent a:hover{
+ color:var(--blue);
+ text-decoration:underline;
+}
+:is(.page-domain,.page-topic) .domain-sidebar .nav-group{
+ margin:1rem .6rem .35rem;
+ font-size:.68rem;
+ font-weight:700;
+ letter-spacing:.075em;
+ text-transform:uppercase;
+ color:var(--muted);
+}
+:is(.page-domain,.page-topic) .domain-sidebar ul{
+ display:grid;
+ gap:.1rem;
+ padding:0;
+ margin:0;
+ list-style:none;
+}
+:is(.page-domain,.page-topic) .domain-sidebar li{margin:0}
+:is(.page-domain,.page-topic) .domain-sidebar li a{
+ display:block;
+ padding:.51rem .65rem;
+ line-height:1.45;
+ border:0;
+ border-inline-start:3px solid transparent;
+ border-radius:5px;
+ background:transparent;
+ color:var(--muted);
+ font-weight:450;
+ text-decoration:none;
+ overflow-wrap:anywhere;
+}
+:is(.page-domain,.page-topic) .domain-sidebar li a:hover{
+ color:var(--ink);
+ background:var(--selected);
+ text-decoration:none;
+}
+:is(.page-domain,.page-topic) .domain-sidebar li a[aria-current="page"]{
+ background:var(--selected);
+ color:var(--ink);
+ border-inline-start-color:var(--blue);
+ font-weight:650;
+}
+:is(.page-domain,.page-topic) .domain-sidebar :focus-visible{
+ outline:2px solid var(--blue);
+ outline-offset:2px;
+}
+@media(min-width:960px){
+ :is(.page-domain,.page-topic) .domain-sidebar{
+  position:sticky;
+  top:var(--header-offset);
+  align-self:start;
+  max-height:calc(100vh - var(--header-offset) - .8rem);
+  min-height:min(65vh,35rem);
+  overflow-y:auto;
+  overflow-x:hidden;
+  scrollbar-gutter:stable;
+  border-inline-end:1px solid var(--border);
+  padding-inline-end:.85rem;
+  padding-block:.4rem 1.5rem;
+ }
+}
+@media(max-width:959px){
+ :is(.page-domain,.page-topic) .domain-sidebar{
+  position:static;
+  min-height:0;
+  max-height:none;
+  overflow:visible;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:0;
+  background:var(--surface);
+ }
+ :is(.page-domain,.page-topic) .domain-sidebar summary{
+  padding:.85rem 1rem;
+  margin:0;
+  border-bottom:0;
+ }
+ :is(.page-domain,.page-topic) .domain-sidebar details[open]>summary{
+  border-bottom:1px solid var(--border);
+  margin-bottom:.4rem;
+ }
+ :is(.page-domain,.page-topic) .sidebar-content{
+  padding:.25rem .65rem .85rem;
+  max-height:55vh;
+  overflow-y:auto;
+ }
+ :is(.page-domain,.page-topic) .breadcrumbs{
+  padding-top:.2rem;
+  margin-bottom:1.35rem;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ :is(.page-domain,.page-topic) .domain-sidebar summary::after{transition:none}
+}
