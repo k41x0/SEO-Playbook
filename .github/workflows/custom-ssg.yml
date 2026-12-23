@@ -10,6 +10,30 @@ concurrency:
 permissions:
   contents: read
 jobs:
+  live-baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: website/.node-version
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run audit:live
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: live-baseline-evidence
+          path: website/evidence/
+          retention-days: 30
   proof:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -17,7 +41,7 @@ jobs:
       run:
         working-directory: website
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -45,9 +69,6 @@ jobs:
           npm audit --prefix tools/lighthouse --audit-level=low --json > evidence/lighthouse-audit.json
           npm audit --audit-level=low --json > evidence/audit.json
         
-      - name: Audit current production baseline
-        run: |
-          npm run audit:live
       - run: npm run browser:install:all
       - run: npm run toolchain:evidence
       - run: cp toolchain-evidence.json evidence/
@@ -81,26 +102,18 @@ jobs:
           done
           test "$schema_status" -eq 0
           node --input-type=module -e 'import fs from "node:fs";const r=["pages","portable","repeat"].map(v=>JSON.parse(fs.readFileSync("evidence/"+v+".json")));if(r.some(x=>Object.keys(x.counts).length)||r[0].checks.semanticDigest!==r[2].checks.semanticDigest||JSON.stringify(r[0].checks.graph)!==JSON.stringify(r[2].checks.graph)||JSON.stringify(r[0].checks.sitemapDocument)!==JSON.stringify(r[2].checks.sitemapDocument)||r[0].checks.socialHead.summary.assetDigest!==r[2].checks.socialHead.summary.assetDigest||r[0].checks.socialHead.summary.assetDigest!==r[1].checks.socialHead.summary.assetDigest)process.exit(1)'
-      - name: O4 candidate browser assurance
+      - name: O4 paired local lab comparison and candidate browser assurance
         env:
-          O4_CANDIDATE: '1'
-          BASE: /SEO-Playbook
-          ORIGIN: https://k41x0.github.io
-        run: |
-          npm run build
-          npm run assure:measurement
-          cp measurement-assurance.json evidence/
-      - name: O4 paired local lab comparison (inactive transport)
-        env:
-          O4_COMPARE: '1'
           BASE: /SEO-Playbook
           ORIGIN: https://k41x0.github.io
         run: |
           O4_CANDIDATE=0 npm run build
-          npm run assure:performance
+          O4_COMPARE=1 npm run assure:performance
           cp performance-assurance.json evidence/o4-before.json
           O4_CANDIDATE=1 npm run build
-          npm run assure:performance
+          O4_CANDIDATE=1 npm run assure:measurement
+          cp measurement-assurance.json evidence/
+          O4_COMPARE=1 npm run assure:performance
           cp performance-assurance.json evidence/o4-after.json
           node compare-measurement-performance.mjs
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

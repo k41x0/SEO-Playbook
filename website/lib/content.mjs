@@ -19,8 +19,10 @@ export async function renderContent(r){
  const $=load(processor.stringify(await processor.run(tree)),null,false);
  $('table').each((i,e)=>{
   $(e).find('thead th').attr('scope','col');
-  const rowHeaders=new Set(['Retrieval status','Opportunity potential','Discovery power']);
-  if(rowHeaders.has($(e).find('thead th').first().text().trim())){
+  const matrixHeaders={'topic:04.12':'Retrieval status','topic:05.8':'Opportunity potential','topic:16.8':'Discovery power'};
+  if(matrixHeaders[r.id]&&matrixHeaders[r.id]===$(e).find('thead th').first().text().trim()){
+    const axis=$(e).find('thead th').eq(1).text().trim();
+    $(e).attr('data-qa-matrix',r.id==='topic:05.8'?(axis==='Lower effort'?'impact-effort':axis==='Higher confidence'?'opportunity-confidence':'unknown'):r.id==='topic:04.12'?'retrieval-confusion':'discovery-scenarios');
     $(e).find('tbody tr').each((_,tr)=>{
       const cell=$(tr).children('td').first();
       if(cell.length)cell.replaceWith($('<th scope="row"></th>').html(cell.html()));

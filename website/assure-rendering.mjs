@@ -19,7 +19,7 @@ const server=(await import('node:http')).createServer((request,response)=>{
   if(!f.startsWith(root+path.sep)&&f!==root){response.writeHead(404).end();return;}
   if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');
   if(!fs.existsSync(f)||!fs.statSync(f).isFile()){response.writeHead(404).end();return;}
-  const ext=path.extname(f);response.setHeader('Content-Type',({'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.woff2':'font/woff2'})[ext]??'application/octet-stream');response.end(fs.readFileSync(f));
+  const ext=path.extname(f);response.setHeader('Content-Type',({'.html':'text/html','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.woff2':'font/woff2'})[ext]??'application/octet-stream');response.end(fs.readFileSync(f));
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 let browser;
@@ -70,9 +70,9 @@ try {
    }
  }
  // Representative cross-engine accessibility and interaction evidence.
- const matrixLabels=['Retrieval status','Opportunity potential','Discovery power'];
- const matrixRows=rows.filter(r=>matrixLabels.some(label=>fs.readFileSync(path.join(root,r.route,'index.html'),'utf8').includes('>'+label+'</th>')));
- if(matrixRows.length!==3)add('matrix-coverage','all',String(matrixRows.length));
+ const matrices={'topic:04.12':['retrieval-confusion'],'topic:05.8':['impact-effort','opportunity-confidence'],'topic:16.8':['discovery-scenarios']};
+ const matrixRows=rows.filter(r=>Object.hasOwn(matrices,r.id));
+ if(matrixRows.length!==Object.keys(matrices).length)add('matrix-coverage','all',String(matrixRows.length));
  const selected=[...new Map([...samples,...matrixRows,...rows.filter(r=>fs.readFileSync(path.join(root,r.route,'index.html'),'utf8').includes('katex.min.css')).slice(0,1)].map(r=>[r.route,r])).values()];
  for(const [engine,driver] of Object.entries({chromium,firefox,webkit})){
    const instance=await driver.launch();
@@ -107,15 +107,14 @@ try {
            entry.focus.push(focus);
            if(!focus.visible||!focus.outline)add('cross-engine-focus',r.route,engine+':'+i);
          }
-         for(const label of matrixLabels){
-           const table=page.getByRole('table').filter({has:page.getByRole('columnheader',{name:label,exact:true})});
-           if(await table.count()){
-             const snapshot=await table.ariaSnapshot();
-             entry.tables.push({label,snapshot});
-             if(await table.getByRole('rowheader').count()!==2||!snapshot.includes('rowheader')||!snapshot.includes('columnheader'))add('matrix-accessibility-tree',r.route,engine+':'+label);
-           }
+         for(const label of matrices[r.id]??[]){
+           const table=page.locator('table[data-qa-matrix="'+label+'"]');
+           if(await table.count()!==1){add('matrix-accessibility-missing',r.route,engine+':'+label);continue;}
+           const snapshot=await table.ariaSnapshot();
+           entry.tables.push({label,snapshot});
+           if(await table.getByRole('rowheader').count()!==2||await table.getByRole('columnheader').count()!==3||!snapshot.includes('rowheader')||!snapshot.includes('columnheader'))add('matrix-accessibility-tree',r.route,engine+':'+label);
          }
-         if(matrixRows.some(m=>m.route===r.route)&&entry.tables.length!==1)add('matrix-accessibility-missing',r.route,engine);
+         if(await page.locator('table[data-qa-matrix]').count()!==(matrices[r.id]?.length??0))add('matrix-coverage',r.route,engine);
          if(failures.length)add('cross-engine-resource',r.route,engine+':'+failures.join(';'));
        }finally{await context.close()}
      }
@@ -125,11 +124,16 @@ try {
  for(const enabled of [false,true]){
    const context=await browser.newContext({javaScriptEnabled:enabled});
    const page=await context.newPage();
+   const failures=[];
+   page.on('pageerror',e=>failures.push(e.message));
+   page.on('console',m=>{if(m.type()==='error')failures.push(m.text())});
+   page.on('requestfailed',r=>failures.push(r.url()+':'+r.failure()?.errorText));
+   page.on('response',r=>{if(r.status()>=400)failures.push(r.status()+':'+r.url())});
    await page.goto('http://127.0.0.1:'+port+base+'/search/');
    if(enabled){
      await page.locator('#query').fill('semantic');
      await page.locator('#search button').click();
-     try{await page.locator('#results a').first().waitFor({timeout:12000})}catch(e){add('search-interaction','search',e.message.slice(0,180))}
+     try{await page.locator('#results a').first().waitFor({timeout:12000})}catch(e){add('search-interaction','search',JSON.stringify({error:e.message.slice(0,180),status:await page.locator('#status').textContent(),failures}).slice(0,1500))}
    } else if(!await page.locator('noscript').count())add('search-nojs','search');
    report.checks++;await context.close();
  }
