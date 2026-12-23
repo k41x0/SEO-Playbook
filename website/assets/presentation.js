@@ -102,7 +102,7 @@
  const pairs=links.map(a=>[a,document.getElementById(decodeURIComponent(a.hash.slice(1)))]).filter(([,h])=>h);
  if(!pairs.length)return;
  let pending=false,active=null;
- const update=()=>{pending=false;let next=pairs[0][0];for(const [a,h] of pairs){if(h.getBoundingClientRect().top<=100)next=a;else break}if(next===active)return;active?.removeAttribute('aria-current');next.setAttribute('aria-current','location');active=next};
+ const update=()=>{pending=false;const offset=Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--docs-scroll-offset'))||100;let next=pairs[0][0];for(const [a,h] of pairs){if(h.getBoundingClientRect().top<=offset+6)next=a;else break}if(next===active)return;active?.removeAttribute('aria-current');next.setAttribute('aria-current','location');active=next};
  const schedule=()=>{if(!pending){pending=true;requestAnimationFrame(update)}};
  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);schedule();
 })();

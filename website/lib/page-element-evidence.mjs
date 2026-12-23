@@ -20,9 +20,10 @@ export function observePageElements($,r,metadata){
  const duplicateIds=[...idCounts].filter(([id,n])=>n>1).map(([id])=>id);
  const toc=main.find('nav.toc a[href]').toArray().map(e=>({href:$(e).attr('href'),label:clean($(e).text())}));
  const expectedToc=headings.filter(h=>h.region==='content'&&[2,3].includes(h.level)&&h.id).map(h=>({href:'#'+h.id,label:h.text}));
- // Reviewed Arc hubs use authored Chapter navigation instead of a separate TOC.
- const omitToc=r.type==='domain'&&main.find('nav[data-authored-navigation="1"]').length>0;
- if(omitToc||expectedToc.length<4?main.find('nav.toc').length!==0:JSON.stringify(toc)!==JSON.stringify(expectedToc))failures.push('toc-outline-contract');
+ // In-page TOC is generated from existing content headings, independently of
+ // authored Chapter discovery. Both navigation surfaces have distinct purposes.
+ const minimumTocHeadings=r.type==='domain'?2:4;
+ if(expectedToc.length<minimumTocHeadings?main.find('nav.toc').length!==0:JSON.stringify(toc)!==JSON.stringify(expectedToc))failures.push('toc-outline-contract');
  const images=main.find('img').toArray().map(e=>({src:$(e).attr('src')??null,alt:$(e).attr('alt')??null,linked:$(e).closest('a[href]').length>0,caption:clean($(e).closest('figure').find('figcaption').first().text())||null}));
  for(const image of images){if(image.alt===null)observations.push({type:'image-alt-missing',image});else if(!clean(image.alt)&&image.linked)observations.push({type:'linked-image-empty-alt-review',image});}
  const elements=Object.fromEntries(['header','nav','main','footer','article','section','aside','figure','figcaption','table','thead','tbody','th','ul','ol','dl','pre','code','blockquote','img'].map(tag=>[tag,$(tag).length]));

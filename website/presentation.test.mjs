@@ -164,7 +164,11 @@ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='do
    assert.equal($('[data-generated-navigation="1"]').length,0);
    assert.equal(authored.attr('id'),'knowledge-discovery');
    assert.equal(authored.find('.chapter-card').length,count);
-   assert.equal($('nav.toc').length,0);
+   assert.equal($('nav.toc').length,1);
+   assert.deepEqual(
+    $('nav.toc a[href]').map((_,e)=>$(e).attr('href')).get(),
+    $('.knowledge-content h2[id],.knowledge-content h3[id]').filter((_,e)=>!$(e).closest('nav').length).map((_,e)=>'#'+$(e).attr('id')).get()
+   );
    assert.deepEqual(authored.find('h3 a').map((_,e)=>$(e).attr('href')).get(),topics(r).map(url));
    for(const chapter of topics(r))assert.equal(authored.find('a[href="'+url(chapter)+'"]').length,1,r.id+': discovery link '+chapter.id);
    assert.equal(authored.find('.chapter-card p').length>=count*2,true);
@@ -333,4 +337,16 @@ test('Arc and Chapter document canvases use a real responsive square background 
  assert.match(grid,/@media\(max-width:959px\)/);
  assert.match(grid,/--docs-grid-cell:56px/);
  assert.match(grid,/\.page-frame>main::after\{\s*display:none;/);
+});
+
+test('Arc and Chapter TOC respects original headings while using the three-rail layout',()=>{
+ const css=fs.readFileSync(new URL('./assets/site.css',import.meta.url),'utf8');
+ const js=fs.readFileSync(new URL('./assets/presentation.js',import.meta.url),'utf8');
+ assert.match(css,/GitHub Docs three-rail document layout/);
+ assert.match(css,/@media\(min-width:1200px\)\{\s*:is\(\.page-domain,\.page-topic\) \.page-frame>main:has\(>nav\.toc\)/);
+ assert.match(css,/grid-template-columns:minmax\(0,1fr\) var\(--docs-toc-rail\)/);
+ assert.match(css,/\.page-frame>main:has\(>nav\.toc\)::after/);
+ assert.match(css,/\.toc li a\[aria-current="location"\]/);
+ assert.match(css,/\.page-frame>#global-arc-sidebar::before/);
+ assert.match(js,/getPropertyValue\('--docs-scroll-offset'\)/);
 });

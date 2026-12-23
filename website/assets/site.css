@@ -1250,3 +1250,241 @@ html{scroll-padding-top:var(--docs-scroll-offset,1rem)}
   display:none;
  }
 }
+
+
+
+/* GitHub Docs three-rail document layout — full-width article and contextual TOC.
+   Sidebar | article | in-page navigation. No authored content changes. */
+:is(.page-domain,.page-topic){
+ --docs-toc-rail:clamp(14rem,17.5vw,18rem);
+ --docs-article-pad:clamp(1.25rem,2.3vw,2.75rem);
+}
+/* One clear vertical separator after the left-hand navigation rail.
+   Its faint grid fades out and does not obscure interactive navigation links. */
+@media(min-width:960px){
+ :is(.page-domain,.page-topic) .page-frame>#global-arc-sidebar{
+  border-inline-end:1px solid var(--border);
+  isolation:isolate;
+ }
+ :is(.page-domain,.page-topic) .page-frame>#global-arc-sidebar::before{
+  content:"";
+  position:absolute;
+  inset-block-start:0;
+  inset-inline:0;
+  height:22rem;
+  pointer-events:none;
+  z-index:-1;
+  background-image:
+   linear-gradient(to right,rgba(110,118,129,.17) 1px,transparent 1px),
+   linear-gradient(to bottom,rgba(110,118,129,.17) 1px,transparent 1px);
+  background-size:72px 72px;
+  -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.8),transparent);
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,.8),transparent);
+ }
+}
+@media(min-width:1200px){
+ /* Grid is only activated for documents that actually have a TOC. */
+ :is(.page-domain,.page-topic) .page-frame>main:has(>nav.toc){
+  display:grid;
+  width:100%;
+  min-width:0;
+  max-width:none;
+  margin:0;
+  padding:0;
+  grid-template-columns:minmax(0,1fr) var(--docs-toc-rail);
+  grid-template-rows:auto minmax(0,1fr);
+  column-gap:0;
+  justify-content:stretch;
+  align-items:stretch;
+ }
+ :is(.page-domain,.page-topic) .page-frame>main:has(>nav.toc)>h1{
+  grid-column:1;
+  grid-row:1;
+  align-self:start;
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding:clamp(2rem,3.3vw,3.5rem) var(--docs-article-pad) clamp(.95rem,1.8vw,1.6rem);
+  text-wrap:balance;
+ }
+ :is(.page-domain,.page-topic) .page-frame>main:has(>nav.toc)>.knowledge-content{
+  grid-column:1;
+  grid-row:2;
+  width:100%;
+  max-width:none;
+  min-width:0;
+  padding:0 var(--docs-article-pad) 3rem;
+ }
+ /* Better use of the available column without turning paragraphs into
+    120-character lines on ultrawide monitors. Components may span it fully. */
+ :is(.page-domain,.page-topic) main:has(>nav.toc)>.knowledge-content>p,
+ :is(.page-domain,.page-topic) main:has(>nav.toc)>.knowledge-content>ul,
+ :is(.page-domain,.page-topic) main:has(>nav.toc)>.knowledge-content>ol,
+ :is(.page-domain,.page-topic) main:has(>nav.toc)>.knowledge-content>blockquote{
+  max-width:88ch;
+ }
+ :is(.page-domain,.page-topic) .page-frame>main:has(>nav.toc)>nav.toc{
+  grid-column:2;
+  grid-row:1/3;
+  width:100%;
+  max-width:none;
+  min-width:0;
+  max-height:none;
+  height:100%;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:var(--canvas);
+  position:relative;
+  top:auto;
+  overflow:visible;
+ }
+ :is(.page-domain,.page-topic) .page-frame>main:has(>nav.toc)>nav.toc>details{
+  position:sticky;
+  top:var(--docs-header-and-crumb);
+  max-height:calc(100dvh - var(--docs-header-and-crumb));
+  overflow-y:auto;
+  overflow-x:hidden;
+  scrollbar-gutter:stable;
+  padding:clamp(1.7rem,2.6vw,2.8rem) 1.1rem 1.5rem;
+  margin:0;
+  background:transparent;
+  border:0;
+  border-radius:0;
+ }
+ /* The TOC divider extends through the full content height, not only the
+    sticky details panel. It replaces the old decorative right-hand grid. */
+ :is(.page-domain,.page-topic) .page-frame>main:has(>nav.toc)::after{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  right:var(--docs-toc-rail);
+  left:auto;
+  width:1px;
+  height:auto;
+  background:var(--border);
+  background-image:none;
+  -webkit-mask-image:none;
+  mask-image:none;
+  opacity:1;
+  z-index:0;
+  pointer-events:none;
+ }
+ :is(.page-domain,.page-topic) .page-frame>main:has(>nav.toc)::before{
+  left:0;
+  right:auto;
+  width:calc(100% - var(--docs-toc-rail));
+  max-height:38rem;
+  -webkit-mask-image:radial-gradient(ellipse at 80% 12%,#000 0%,rgba(0,0,0,.7) 35%,transparent 78%);
+  mask-image:radial-gradient(ellipse at 80% 12%,#000 0%,rgba(0,0,0,.7) 35%,transparent 78%);
+ }
+ /* Recenter the readable portion only when the entire sidebar is collapsed. */
+ :is(.page-domain,.page-topic).docs-sidebar-hidden .page-frame>main:has(>nav.toc){
+  max-width:none;
+  margin:0;
+ }
+}
+/* The same TOC typography, active indicator and rhythm as the left sidebar. */
+:is(.page-domain,.page-topic) .toc details{
+ border:1px solid var(--border);
+ border-radius:8px;
+ background:var(--surface);
+}
+:is(.page-domain,.page-topic) .toc summary{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:.5rem;
+ margin:0;
+ padding:.8rem 1rem;
+ color:var(--muted);
+ font-size:.75rem;
+ line-height:1.5;
+ font-weight:700;
+ text-transform:uppercase;
+ letter-spacing:.075em;
+ cursor:pointer;
+ list-style:none;
+}
+:is(.page-domain,.page-topic) .toc summary::-webkit-details-marker{display:none}
+:is(.page-domain,.page-topic) .toc summary::after{
+ content:"";
+ display:block;
+ width:.4rem;
+ height:.4rem;
+ flex:none;
+ border-right:1.5px solid currentColor;
+ border-bottom:1.5px solid currentColor;
+ transform:rotate(45deg);
+}
+:is(.page-domain,.page-topic) .toc details[open]>summary::after{transform:rotate(225deg)}
+:is(.page-domain,.page-topic) .toc summary:hover{color:var(--ink)}
+:is(.page-domain,.page-topic) .toc ul{
+ padding:.35rem .25rem .85rem;
+ margin:0;
+ list-style:none;
+ display:grid;
+ gap:.125rem;
+}
+:is(.page-domain,.page-topic) .toc li{margin:0;min-width:0}
+:is(.page-domain,.page-topic) .toc li a{
+ display:block;
+ min-width:0;
+ padding:.52rem .7rem;
+ border:0;
+ border-inline-start:3px solid transparent;
+ border-radius:5px;
+ font-size:.825rem;
+ line-height:1.48;
+ font-weight:450;
+ color:var(--muted);
+ overflow-wrap:anywhere;
+ text-decoration:none;
+}
+:is(.page-domain,.page-topic) .toc li.h3 a{
+ padding-inline-start:1.4rem;
+ font-size:.795rem;
+}
+:is(.page-domain,.page-topic) .toc li a:hover{
+ color:var(--ink);
+ background:var(--selected);
+ text-decoration:none;
+}
+:is(.page-domain,.page-topic) .toc li a[aria-current="location"]{
+ border-inline-start-color:var(--blue);
+ background:var(--selected);
+ color:var(--ink);
+ font-weight:650;
+}
+:is(.page-domain,.page-topic) .toc :focus-visible{
+ outline:2px solid var(--blue);
+ outline-offset:2px;
+}
+@media(min-width:1200px){
+ :is(.page-domain,.page-topic) .page-frame>main:has(>nav.toc) .toc details{
+  border:0;
+  border-radius:0;
+  background:transparent;
+ }
+ :is(.page-domain,.page-topic) .page-frame>main:has(>nav.toc) .toc summary{
+  padding:.55rem .65rem .85rem;
+  border-block-end:1px solid var(--border);
+ }
+ :is(.page-domain,.page-topic) .page-frame>main:has(>nav.toc) .toc summary::after{
+  display:none;
+ }
+ :is(.page-domain,.page-topic) .page-frame>main:has(>nav.toc) .toc ul{
+  padding:.5rem 0 1rem;
+ }
+}
+@media(max-width:1199px){
+ :is(.page-domain,.page-topic) .page-frame>main>nav.toc{
+  position:static;
+  max-width:min(100%,34rem);
+  max-height:none;
+  overflow:visible;
+  margin-block:.25rem 1.4rem;
+ }
+}

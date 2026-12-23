@@ -46,6 +46,22 @@ try{
    await p.setViewportSize({width,height});await p.goto(origin+url(r));await p.evaluate(()=>document.fonts.ready);
    const geo=await p.evaluate(()=>{const m=document.querySelector('main'),content=document.querySelector('.knowledge-content'),h=document.querySelector('h1');return {overflow:document.documentElement.scrollWidth>innerWidth,mainWidth:m.getBoundingClientRect().width,contentWidth:content.getBoundingClientRect().width,h1Visible:h.getBoundingClientRect().width>0,sidebar:document.querySelector('.domain-sidebar details')?.open??null,toc:document.querySelector('.toc details')?.open??null,columns:getComputedStyle(m).gridTemplateColumns}});
    if(geo.overflow||!geo.h1Visible||geo.mainWidth<=0||geo.contentWidth<=0)add(r.id,'viewport-geometry',{width,...geo});
+   if(r.type!=='root'&&width>=1200){
+    const rail=await p.evaluate(()=>{
+     const main=document.querySelector('main'),toc=main?.querySelector(':scope>nav.toc');
+     if(!toc)return null;
+     const title=main.querySelector(':scope>h1').getBoundingClientRect();
+     const nav=toc.getBoundingClientRect();
+     const content=main.querySelector(':scope>.knowledge-content').getBoundingClientRect();
+     const styles=getComputedStyle(main),divider=getComputedStyle(main,'::after');
+     return {width:Math.round(content.width),tocWidth:Math.round(nav.width),
+      headingsAligned:Math.abs(title.left-content.left)<1,
+      railOnRight:nav.left>=title.right-1,
+      divider:divider.width,
+      columns:styles.gridTemplateColumns.trim().split(/\\s+/).length};
+    });
+    if(!rail||!rail.headingsAligned||!rail.railOnRight||rail.width<480||rail.tocWidth<190||rail.divider!=='1px'||rail.columns!==2)add(r.id,'desktop-three-rail-layout',{width,...rail});
+   }
    if(r.type!=='root'&&width>=960){
     const spacing=await p.evaluate(()=>{
      const sidebar=document.querySelector('#global-arc-sidebar')?.getBoundingClientRect();
