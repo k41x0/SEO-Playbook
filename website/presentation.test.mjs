@@ -90,6 +90,15 @@ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='do
    assert.equal($('nav.toc').length,0);
    assert.equal(authored.length,1);
    assert.equal($('header .top-search').attr('action'),url(rows[0])+'search/');
+   assert.equal($('header .top-search').attr('aria-label'),'Search from navigation');
+   assert.equal($('.knowledge-content>h2').first().text(),'Understand Search. Question the Noise.');
+   const heroSearch=$('#home-search');
+   assert.equal(heroSearch.length,1);
+   assert.equal(heroSearch.attr('action'),url(rows[0])+'search/');
+   assert.equal(heroSearch.attr('aria-label'),'Search the Playbook');
+   assert.equal(heroSearch.prev('h2').text(),'Understand Search. Question the Noise.');
+   assert.equal($('.footer-contribute .support-coffee').text().trim(),'☕ Support k41 for some coffee');
+   assert.equal($('footer .footer-copyright').text(),'k41 © 2026');
    assert.equal($('head title').text(),'SEO Playbook: Probably Not Another SEO Guru Guide by k41');
    assert.equal($('main h1').text(),'SEO Playbook: Probably Not Another SEO Guru Guide by k41');
    assert.equal($('head meta[name=description]').attr('content'),'SEO Playbook by k41 is an evidence-driven knowledge base for search engine optimization (SEO), search engines, information retrieval, and AI-powered search.');

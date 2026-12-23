@@ -6,7 +6,7 @@ const sort=(a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true});
 const domains=()=>rows.filter(r=>r.type==='domain').sort(sort);
 export const topics=domain=>rows.filter(r=>r.type==='topic'&&r.parent===domain.route).sort(sort);
 export function siteHeader(home=false){
- return '<a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="header-inner"><a class="site-brand" href="'+esc(url(rows[0]))+'" aria-label="k41 — SEO Playbook home">k41</a>'+'<form class="top-search" action="'+esc(base+'/search/')+'" role="search"><input type="search" aria-label="Search knowledge" placeholder="Search knowledge…" required>'+ (home?'<kbd class="search-shortcut" aria-hidden="true">Ctrl K</kbd>':'')+'<button type="submit">Search</button></form><time class="local-clock" aria-label="Local time" hidden></time>'+(home?'<a class="home-repository" href="https://github.com/k41x0/SEO-Playbook" aria-label="SEO Playbook on GitHub"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15a10.75 10.75 0 0 1 5.63 0c2.15-1.45 3.09-1.15 3.09-1.15.62 1.55.23 2.7.12 2.98.72.79 1.15 1.79 1.15 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg></a>':'')+'</div></header>';
+ return '<a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="header-inner"><a class="site-brand" href="'+esc(url(rows[0]))+'" aria-label="k41 — SEO Playbook home">k41</a>'+'<form class="top-search" action="'+esc(base+'/search/')+'" role="search"'+(home?' aria-label="Search from navigation"':'')+'>'+(home?'<svg class="top-search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>':'')+'<input type="search" aria-label="Search knowledge" placeholder="Search knowledge…" required>'+ (home?'<kbd class="search-shortcut" aria-hidden="true">Ctrl K</kbd>':'')+'<button type="submit">Search</button></form><time class="local-clock" aria-label="Local time" hidden></time>'+(home?'<a class="home-repository" href="https://github.com/k41x0/SEO-Playbook" aria-label="SEO Playbook on GitHub"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15a10.75 10.75 0 0 1 5.63 0c2.15-1.45 3.09-1.15 3.09-1.15.62 1.55.23 2.7.12 2.98.72.79 1.15 1.79 1.15 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg></a>':'')+'</div></header>';
 }
 export const footerPages=[
  {
@@ -51,7 +51,7 @@ export const footerPages=[
   "description": "Learn how SEO-Playbook by k41 uses cookies, Google Tag Manager, and Google Analytics, processes website usage data, and respects your privacy choices."
  }
 ];
-export function siteFooter(home=false){if(home)return '<footer class="site-footer"><div class="footer-inner home-footer"><section class="footer-contribute"><h2>Help us make SEO Playbook great!</h2><p>All Docs are open source. See something that\'s wrong or unclear? <a href="https://github.com/k41x0/SEO-Playbook/pulls">Submit a pull request.</a></p></section><nav aria-label="Footer navigation"><h2>Learn more about k41</h2>'+[...footerPages].sort((a,b)=>a.title.localeCompare(b.title,'en')).map(p=>'<a href="'+esc(base+'/'+p.route)+'">'+esc(p.title)+'</a>').join(' ')+'</nav></div></footer>';return '<footer class="site-footer"><div class="footer-inner"><nav aria-label="Footer navigation">'+footerPages.map(p=>'<a href="'+esc(base+'/'+p.route)+'">'+esc(p.title)+'</a>').join(' ')+'</nav></div></footer>'}
+export function siteFooter(home=false){if(home)return '<footer class="site-footer"><div class="footer-inner home-footer"><section class="footer-contribute"><h2>Help us make SEO Playbook great!</h2><p>All Docs are open source. See something that\'s wrong or unclear? <a href="https://github.com/k41x0/SEO-Playbook/pulls">Submit a pull request.</a></p><p class="support-coffee"><span aria-hidden="true">☕</span> Support k41 for some coffee</p></section><nav aria-label="Footer navigation"><h2>Learn more about k41</h2>'+[...footerPages].sort((a,b)=>a.title.localeCompare(b.title,'en')).map(p=>'<a href="'+esc(base+'/'+p.route)+'">'+esc(p.title)+'</a>').join(' ')+'</nav></div><div class="footer-copyright">k41 © 2026</div></footer>';return '<footer class="site-footer"><div class="footer-inner"><nav aria-label="Footer navigation">'+footerPages.map(p=>'<a href="'+esc(base+'/'+p.route)+'">'+esc(p.title)+'</a>').join(' ')+'</nav></div></footer>'}
 export function groupTopics($,children){
  const found=[],byUrl=new Map(children.map(t=>[url(t),t]));let group=null;
  for(const e of $.root().children().toArray()){
@@ -78,7 +78,7 @@ export function sideNavigation(r,groups){
 }
 // Remove only generated card decoration and navigation wrappers for authored-fidelity checks.
 export function restoreAuthoredContent($,scope){
- scope.find('[data-generated-navigation="1"]').remove();
+ scope.find('[data-generated-navigation="1"], [data-generated-home-search="1"]').remove();
  scope.find('[data-generated-arc-preview], [data-generated-search-link]').remove();
  scope.find('a[data-arc-card-link]').each((_,el)=>{
   const a=$(el),label=a.find('.arc-number').text()+' — '+a.find('.arc-title').text();
@@ -147,6 +147,15 @@ export function presentContent(r,$,groups){
  const rendered=body.html()||'';
  restoreAuthoredContent(body,body.root());
  if(body.html()!==source)throw Error('Presentation altered authored document: '+r.id);
+ if(r.type==='root'){
+  const heading=body.root().children('h2').first();
+  if(heading.text().trim()!=='Understand Search. Question the Noise.')throw Error('Homepage search placement requires expected editorial intro heading');
+  const headingHtml=heading.toString(),position=rendered.indexOf(headingHtml);
+  if(position<0)throw Error('Homepage intro heading markup mismatch');
+  const form='<form id="home-search" class="hero-search" data-generated-home-search="1" action="'+esc(base+'/search/')+'" role="search" aria-label="Search the Playbook"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input type="search" name="q" aria-label="Search the Playbook" placeholder="Search for anything..." required><button type="submit">Search</button></form>';
+  const end=position+headingHtml.length;
+  return '<div class="knowledge-content">'+rendered.slice(0,end)+form+rendered.slice(end)+'</div>';
+ }
  return '<div class="knowledge-content">'+rendered+'</div>';
 }
 export function utilityBody(content){return siteHeader()+'<div class="utility-frame"><main id="main" tabindex="-1">'+content+'</main></div>'+siteFooter()+'<script src="'+esc(base+'/assets/presentation.js')+'" defer></script>'}
