@@ -73,6 +73,20 @@ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='do
   assert.equal($('header .top-search').length,1);
   assert.equal($('header .local-clock').length,1);
   assert.equal($('nav.domain-sidebar').length,r.type==='root'?0:1);
+  if(r.type==='root'){
+   assert.equal($('.nav-crumb-bar').length,0);
+   assert.equal($('[data-layout-sidebar-toggle]').length,0);
+  }else{
+   assert.equal($('body>.nav-crumb-bar').length,1);
+   assert.equal($('.nav-crumb-bar').prev('.site-header').length,1);
+   assert.equal($('.nav-crumb-bar').next('.page-frame').length,1);
+   assert.equal($('.nav-crumb-bar nav.breadcrumbs').length,1);
+   assert.equal($('main .breadcrumbs').length,0);
+   assert.equal($('.layout-sidebar-toggle').attr('aria-controls'),'global-arc-sidebar');
+   assert.equal($('.layout-sidebar-toggle').attr('aria-expanded'),'true');
+   assert.equal($('.layout-sidebar-toggle').attr('aria-label'),'Hide sidebar');
+   assert.equal($('#global-arc-sidebar').length,1);
+  }
   if(r.type!=='root')assert.equal($('.sidebar-content .nav-home a').attr('href'),url(rows[0]));
   if(r.type==='topic'){
    assert.equal($('nav.domain-sidebar a[aria-current=page]').attr('href'),url(r));
