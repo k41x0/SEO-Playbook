@@ -848,14 +848,15 @@ html{scroll-padding-top:var(--docs-scroll-offset,1rem)}
  padding-top:0;
  margin-top:.1rem;
 }
+:is(.page-domain,.page-topic) .knowledge-content>h2{position:relative}
 :is(.page-domain,.page-topic) .knowledge-content>h2::before{
  content:"";
- display:block;
+ position:absolute;
+ top:-1px;
+ left:0;
  width:3.5rem;
  height:2px;
  background:var(--blue);
- margin-top:calc(-1 * clamp(1.35rem,2.1vw,1.85rem) - 1px);
- margin-bottom:clamp(1.35rem,2.1vw,1.85rem);
 }
 .page-domain .knowledge-content>h2:first-child::before{display:none}
 :is(.page-domain,.page-topic) .knowledge-content>h3{
