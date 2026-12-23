@@ -58,7 +58,7 @@ try{
       headingsAligned:Math.abs(title.left-content.left)<1,
       railOnRight:nav.left>=title.right-1,
       divider:divider.width,
-      columns:styles.gridTemplateColumns.trim().split(/\\s+/).length};
+      columns:styles.gridTemplateColumns.trim().split(/\s+/).length};
     });
     if(!rail||!rail.headingsAligned||!rail.railOnRight||rail.width<480||rail.tocWidth<190||rail.divider!=='1px'||rail.columns!==2)add(r.id,'desktop-three-rail-layout',{width,...rail});
    }
