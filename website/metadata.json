@@ -276,48 +276,48 @@
     "description": "Explore Google AI Overviews, AI Mode, generated answers, supporting source links, conversational search, and the limits of AI-powered search experiences."
   },
   "domain:07": {
-    "title": "On-Page SEO | SEO-Playbook",
-    "description": "Explore page-level relevance, titles, descriptions, headings, URLs, image elements, semantic HTML, and on-page optimization workflows."
+    "title": "On-Page SEO: Beyond the Keyword Checklist | k41",
+    "description": "Explore on-page SEO beyond keyword placement: align page purpose with titles, meta descriptions, headings, URLs, images, semantic HTML, and practical QA."
   },
   "topic:07.1": {
-    "title": "Introduction to On-Page SEO | SEO-Playbook",
-    "description": "Understand on-page SEO, its purpose, scope, components, and boundaries with adjacent SEO disciplines."
+    "title": "What Is On-Page SEO? Purpose, Elements & Limits | k41",
+    "description": "Understand what on-page SEO means, which page elements it covers, why clear page purpose matters, and where other SEO disciplines take over."
   },
   "topic:07.2": {
-    "title": "Page-Level Relevance & Optimization Principles | SEO-Playbook",
-    "description": "Learn to align page purpose, query fit, and page elements using defensible relevance principles."
+    "title": "Page-Level Relevance: Align Purpose, Content & HTML | k41",
+    "description": "Learn how to align audience needs, query context, main content, and page elements without mistaking page-level relevance for a search engine ranking formula."
   },
   "topic:07.3": {
-    "title": "Title Tags & Page Title Optimization | SEO-Playbook",
-    "description": "Explore descriptive HTML titles, H1 distinctions, branding, duplication, and title optimization mistakes."
+    "title": "Title Tags for SEO: Write Descriptive Page Titles | k41",
+    "description": "Learn how to write clear HTML title tags, distinguish them from H1s and search-result title links, and avoid duplication, boilerplate, and keyword stuffing."
   },
   "topic:07.4": {
-    "title": "Meta Descriptions & Snippet Optimization | SEO-Playbook",
-    "description": "Write useful page-specific meta descriptions and understand their relationship to search-generated snippets."
+    "title": "Meta Descriptions for SEO: Write Useful Page Summaries | k41",
+    "description": "Write accurate, page-specific meta descriptions and learn why search engines may generate snippets from page content instead of your metadata."
   },
   "topic:07.5": {
-    "title": "Heading Structure & Hierarchy Optimization | SEO-Playbook",
-    "description": "Understand logical heading hierarchy, descriptive headings, HTML semantics, and accessibility considerations."
+    "title": "Heading Tags for SEO: H1–H6 Structure Explained | k41",
+    "description": "Learn how H1–H6 headings express page hierarchy, help readers navigate, and support accessibility without following invented SEO heading rules."
   },
   "topic:07.6": {
-    "title": "URL Structure & Page-Level URL Optimization | SEO-Playbook",
-    "description": "Explore readable URL wording, slugs, path organization, consistency, and page-level design trade-offs."
+    "title": "URL Structure for SEO: Clear Slugs & Page Paths | k41",
+    "description": "Design readable URL slugs and page paths with meaningful wording and consistent naming without confusing URL design with redirects or canonicalization."
   },
   "topic:07.7": {
-    "title": "Image SEO & Image Element Optimization | SEO-Playbook",
-    "description": "Understand image relevance, alternative text, filenames, captions, and informative versus decorative images."
+    "title": "Image SEO: Alt Text, Filenames & Page Context | k41",
+    "description": "Learn to choose relevant images, write contextual alt text, and use descriptive filenames and captions while handling decorative and functional images correctly."
   },
   "topic:07.8": {
-    "title": "HTML Semantics & Page Element Optimization | SEO-Playbook",
-    "description": "Explore semantic HTML elements, meaningful document structure, and accessibility without ranking guarantees."
+    "title": "Semantic HTML: Meaningful Structure & Accessibility | k41",
+    "description": "Understand how main, article, section, nav, and other semantic HTML elements express page structure and accessibility without promising ranking gains."
   },
   "topic:07.9": {
-    "title": "On-Page Optimization Workflow & Implementation | SEO-Playbook",
-    "description": "Learn a repeatable on-page optimization workflow from evidence review and prioritization to implementation and quality control."
+    "title": "On-Page SEO Workflow: From Diagnosis to QA | k41",
+    "description": "Follow an evidence-led on-page optimization workflow: select pages, inspect content and elements, prioritize fixes, implement changes, run QA, and record decisions."
   },
   "topic:07.10": {
-    "title": "On-Page SEO Auditing & Quality Assessment | SEO-Playbook",
-    "description": "Audit titles, descriptions, headings, URLs, image elements, and HTML semantics using scoped evidence and remediation checks."
+    "title": "On-Page SEO Audit: Evaluate Elements, Evidence & Risk | k41",
+    "description": "Audit titles, descriptions, headings, URLs, images, and HTML semantics; separate findings from assumptions and prioritize remediation using evidence."
   },
   "domain:08": {
     "title": "Content SEO | SEO-Playbook",
