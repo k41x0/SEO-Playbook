@@ -56,6 +56,22 @@ try{
    }
    if(r.type!=='root'&&geo.sidebar!==(width>=960))add(r.id,'responsive-sidebar',{width,...geo});
    if(geo.toc!==null&&geo.toc!==(width>=1200))add(r.id,'responsive-toc',{width,...geo});
+   if((r.id==='domain:07'||r.id==='topic:07.5')&&(width===1440||width===390)){
+    const lines=await p.evaluate(()=>{
+     const section=[...document.querySelectorAll('main .knowledge-content>h2')];
+     const later=section[1];
+     const first=section[0];
+     const nav=document.querySelector('.knowledge-content>.topic-discovery');
+     return {
+      headingCount:section.length,
+      openingRule:first?getComputedStyle(first).borderTopWidth:null,
+      sectionRule:later?getComputedStyle(later).borderTopWidth:null,
+      sectionAccent:later?getComputedStyle(later,'::before').height:null,
+      chapterIndexRule:nav?getComputedStyle(nav).borderTopWidth:null
+     };
+    });
+    if(lines.headingCount<2||lines.openingRule!=='0px'||lines.sectionRule!=='1px'||lines.sectionAccent!=='2px'||(r.type==='domain'&&lines.chapterIndexRule!=='1px'))add(r.id,'linework-contract',{width,...lines});
+   }
    if(width<=700){
     if(!await p.locator('.mobile-search-control summary').isVisible()||!await p.locator('.mobile-more-control summary').isVisible())add(r.id,'mobile-header-visible',width);
    }else if(!await p.locator('.top-search').isVisible()||!await p.locator('.local-clock').isVisible())add(r.id,'global-header-visible',width);

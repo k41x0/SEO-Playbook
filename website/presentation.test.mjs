@@ -318,3 +318,15 @@ test('desktop Arc and Chapter main content sits close to the navigation rail',()
  assert.match(css,/\.page-topic \.page-frame>main\{\s*justify-content:start;/);
  assert.match(css,/:is\(\.page-domain,\.page-topic\)\.docs-sidebar-hidden \.page-frame>main\{\s*margin-inline:auto;/);
 });
+
+
+test('Arc and Chapter pages share one decorative linework contract',()=>{
+ const css=fs.readFileSync(new URL('./assets/site.css',import.meta.url),'utf8');
+ assert.match(css,/Arc & Chapter shared linework system — presentation only/);
+ assert.match(css,/:is\(\.page-domain,\.page-topic\)\{\s*--docs-rule:var\(--border\);/);
+ assert.match(css,/:is\(\.page-domain,\.page-topic\) \.knowledge-content>h2:first-of-type\{/);
+ assert.match(css,/:is\(\.page-domain,\.page-topic\) \.knowledge-content>h2:first-of-type::before\{\s*content:none/);
+ assert.match(css,/\.page-domain \.topic-discovery\[data-authored-navigation\] \.chapter-card::before,\s*\.page-domain \.topic-discovery\[data-generated-navigation\] li>a::before/);
+ assert.match(css,/\.page-domain \.knowledge-content>\.topic-discovery::before/);
+ assert.match(css,/@media\(max-width:700px\)\{\s*:is\(\.page-domain,\.page-topic\)\{--docs-rule-grid:56px\}/);
+});

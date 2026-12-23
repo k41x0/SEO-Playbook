@@ -1184,3 +1184,129 @@ html{scroll-padding-top:var(--docs-scroll-offset,1rem)}
   justify-content:center;
  }
 }
+
+
+/* Arc & Chapter shared linework system — presentation only.
+   One consistent visual grammar for hero, section headings and both Chapter index types. */
+:is(.page-domain,.page-topic){
+ --docs-rule:var(--border);
+ --docs-rule-accent:var(--blue);
+ --docs-rule-length:4rem;
+ --docs-rule-grid:70px;
+}
+/* Keep the same faded grid and accent in both document heroes. */
+:is(.page-domain,.page-topic) .page-frame>main::before{
+ background-size:var(--docs-rule-grid) var(--docs-rule-grid);
+ opacity:.7;
+}
+:is(.page-domain,.page-topic) .page-frame>main>h1::before{
+ width:var(--docs-rule-length);
+ background:linear-gradient(90deg,var(--docs-rule-accent),transparent);
+}
+/* The first H2 is an opening section for either page type; later H2s share
+   exactly one full-width divider with a short blue leading line. */
+:is(.page-domain,.page-topic) .knowledge-content>h2{
+ position:relative;
+ margin-block:clamp(2.45rem,3.5vw,3.2rem) .95rem;
+ padding-block-start:clamp(1.25rem,2vw,1.7rem);
+ border:0;
+ border-block-start:1px solid var(--docs-rule);
+}
+:is(.page-domain,.page-topic) .knowledge-content>h2::before{
+ content:"";
+ position:absolute;
+ inset-block-start:-2px;
+ inset-inline-start:0;
+ display:block;
+ width:var(--docs-rule-length);
+ height:2px;
+ background:var(--docs-rule-accent);
+}
+:is(.page-domain,.page-topic) .knowledge-content>h2:first-of-type{
+ margin-block-start:.2rem;
+ padding-block-start:0;
+ border-block-start:0;
+}
+:is(.page-domain,.page-topic) .knowledge-content>h2:first-of-type::before{
+ content:none;
+}
+:is(.page-domain,.page-topic) .knowledge-content>h3{
+ border-inline-start:2px solid var(--docs-rule);
+ padding-inline-start:.875rem;
+}
+/* Authored Chapter directories and generated indexes share the same outer
+   section divider, rather than mixing framed panels with unframed lists. */
+.page-domain .knowledge-content>.topic-discovery{
+ position:relative;
+ margin-block:clamp(2.25rem,3.5vw,3rem);
+ padding:clamp(1.35rem,2vw,1.7rem) 0 0;
+ border:0;
+ border-block-start:1px solid var(--docs-rule);
+ border-radius:0;
+ background:transparent;
+}
+.page-domain .knowledge-content>.topic-discovery::before{
+ content:"";
+ position:absolute;
+ inset-block-start:-2px;
+ inset-inline-start:0;
+ width:var(--docs-rule-length);
+ height:2px;
+ background:var(--docs-rule-accent);
+}
+.page-domain .knowledge-content>.topic-discovery>h2{
+ margin:0 0 1.1rem;
+ padding:0;
+ border:0;
+}
+.page-domain .knowledge-content>.topic-discovery>h2::before{content:none}
+/* Both authored Chapter cards and generated Chapter links use identical
+   border weight and top-left accent. Do not alter headings or link markup. */
+.page-domain .topic-discovery[data-authored-navigation] .chapter-card,
+.page-domain .topic-discovery[data-generated-navigation] li>a{
+ position:relative;
+ min-width:0;
+ border:1px solid var(--docs-rule);
+ border-radius:8px;
+ background:var(--surface);
+}
+.page-domain .topic-discovery[data-authored-navigation] .chapter-card::before,
+.page-domain .topic-discovery[data-generated-navigation] li>a::before{
+ content:"";
+ position:absolute;
+ inset-block-start:-2px;
+ inset-inline-start:-1px;
+ width:var(--docs-rule-length);
+ height:2px;
+ background:linear-gradient(90deg,var(--docs-rule-accent),transparent);
+}
+.page-domain .topic-discovery[data-generated-navigation] li>a{
+ display:block;
+ padding:.95rem 1rem;
+ border-inline-start:1px solid var(--docs-rule);
+ text-decoration:none;
+}
+.page-domain .topic-discovery[data-generated-navigation] li>a:hover{
+ border-color:var(--docs-rule-accent);
+ background:var(--selected);
+}
+/* Keep the Chapter right-hand navigation's vertical rule in the same palette. */
+@media(min-width:1200px){
+ .page-topic .toc details{
+  border:0;
+  border-inline-start:1px solid var(--docs-rule);
+  border-radius:0;
+  background:transparent;
+ }
+}
+/* Same line proportions on phones; only the decorative grid becomes smaller. */
+@media(max-width:700px){
+ :is(.page-domain,.page-topic){--docs-rule-grid:56px}
+ .page-domain .knowledge-content>.topic-discovery{
+  margin-block:2rem;
+  padding-block-start:1.3rem;
+ }
+ .page-domain .topic-discovery[data-generated-navigation] li>a{
+  padding:.85rem .9rem;
+ }
+}
