@@ -80,8 +80,9 @@ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='do
    assert.equal($('#sidebar-arcs[hidden]').length,1);
    assert.equal($('#sidebar-chapters').length,1);
   }
-  assert.deepEqual($('footer a[href]').map((_,e)=>$(e).text()).get(),footerPages.map(p=>p.title));
-  assert.deepEqual($('footer a[href]').map((_,e)=>$(e).attr('href')).get(),footerPages.map(p=>url(rows[0])+p.route));
+  const expectedFooter=r.type==='root'?[...footerPages].sort((a,b)=>a.title.localeCompare(b.title,'en')):footerPages;
+  assert.deepEqual($('footer nav a[href]').map((_,e)=>$(e).text()).get(),expectedFooter.map(p=>p.title));
+  assert.deepEqual($('footer nav a[href]').map((_,e)=>$(e).attr('href')).get(),expectedFooter.map(p=>url(rows[0])+p.route));
   const authored=$('.knowledge-content [data-authored-navigation="1"]');
   if(r.type==='root'){
    assert.equal($('header .home-repository').attr('href'),'https://github.com/k41x0/SEO-Playbook');
