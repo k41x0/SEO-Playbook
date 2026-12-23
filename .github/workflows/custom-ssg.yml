@@ -10,7 +10,10 @@ concurrency:
 permissions:
   contents: read
 jobs:
+  security:
+    uses: ./.github/workflows/dependency-security.yml
   live-baseline:
+    needs: security
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     defaults:
@@ -35,6 +38,7 @@ jobs:
           path: website/evidence/
           retention-days: 30
   proof:
+    needs: security
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     defaults:
@@ -59,22 +63,21 @@ jobs:
         run: |
           if git cat-file -e "$BASE_SHA:website/identity.json" 2>/dev/null; then
             git worktree add --detach /tmp/identity-base "$BASE_SHA"
+            trap 'git worktree remove --force /tmp/identity-base' EXIT
+            npm ci --prefix /tmp/identity-base/website --no-audit --no-fund --ignore-scripts
             (cd /tmp/identity-base/website && node --input-type=module -e 'import {rows} from "./lib/inventory.mjs";import fs from "node:fs";console.log(JSON.stringify({rows:rows.map(({f,id,route})=>({f,id,route})),retired:JSON.parse(fs.readFileSync("identity.json")).retired}))') > /tmp/identity-base.json
             node --input-type=module -e 'import fs from "node:fs";import {rows} from "./lib/inventory.mjs";import {checkIdentityRegression,checkRouteRegression} from "./lib/identity.mjs";const p=JSON.parse(fs.readFileSync("/tmp/identity-base.json"));checkIdentityRegression(p.rows,rows,p.retired,JSON.parse(fs.readFileSync("identity.json")).retired);checkRouteRegression(p.rows,rows)'
           fi
       - run: |
           mkdir -p evidence
           cp package-lock.json evidence/
-          npm ci --prefix tools/lighthouse --no-audit --no-fund
-          npm audit --prefix tools/lighthouse --audit-level=low --json > evidence/lighthouse-audit.json
-          npm audit --audit-level=low --json > evidence/audit.json
-        
       - run: npm run browser:install:all
       - run: npm run toolchain:evidence
       - run: cp toolchain-evidence.json evidence/
       - run: |
           mkdir -p evidence
           schema_status=0
+          assurance_status=0
           for variant in pages portable repeat; do
             export BASE=/SEO-Playbook ORIGIN=https://k41x0.github.io
             if [ "$variant" = portable ]; then export BASE="" ORIGIN=https://example.invalid; fi
@@ -91,17 +94,17 @@ jobs:
             if [ "$variant" = pages ]; then
               status=0
               npm run assure:rendering || status=$?
-              cp rendering-assurance.json evidence/pages-rendering-assurance.json
-              test "$status" -eq 0
-              npm run assure:presentation
+              if [ -f rendering-assurance.json ]; then cp rendering-assurance.json evidence/pages-rendering-assurance.json; else status=1; fi
+              if [ "$status" -ne 0 ]; then assurance_status=1; fi
+              npm run assure:presentation || assurance_status=1
             fi
             cp validation.json "evidence/$variant.json"
             cp source-evidence.json "evidence/$variant-source.json"
             cp sitemap-evidence.json "evidence/$variant-sitemap.json"
             cp sitemap-provenance-evidence.json "evidence/$variant-provenance.json"
           done
-          test "$schema_status" -eq 0
           node --input-type=module -e 'import fs from "node:fs";const r=["pages","portable","repeat"].map(v=>JSON.parse(fs.readFileSync("evidence/"+v+".json")));if(r.some(x=>Object.keys(x.counts).length)||r[0].checks.semanticDigest!==r[2].checks.semanticDigest||JSON.stringify(r[0].checks.graph)!==JSON.stringify(r[2].checks.graph)||JSON.stringify(r[0].checks.sitemapDocument)!==JSON.stringify(r[2].checks.sitemapDocument)||r[0].checks.socialHead.summary.assetDigest!==r[2].checks.socialHead.summary.assetDigest||r[0].checks.socialHead.summary.assetDigest!==r[1].checks.socialHead.summary.assetDigest)process.exit(1)'
+          test "$schema_status" -eq 0 && test "$assurance_status" -eq 0
       - name: O4 paired local lab comparison and candidate browser assurance
         env:
           BASE: /SEO-Playbook

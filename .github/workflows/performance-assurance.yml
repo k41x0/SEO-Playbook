@@ -10,7 +10,10 @@ env:
   BASE: /SEO-Playbook
   ORIGIN: https://k41x0.github.io
 jobs:
+  security:
+    uses: ./.github/workflows/dependency-security.yml
   build:
+    needs: security
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     defaults:
@@ -75,7 +78,6 @@ jobs:
       - if: matrix.suite == 'lighthouse'
         run: |
           npm ci --prefix tools/lighthouse --no-audit --no-fund
-          npm audit --prefix tools/lighthouse --audit-level=low
       - if: matrix.suite == 'lighthouse'
         env:
           GITHUB_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -85,6 +87,7 @@ jobs:
         with:
           name: performance-${{ matrix.suite }}
           path: |
+            website/release-manifest.json
             website/build-toolchain-evidence.json
             website/toolchain-evidence.json
             website/performance-assurance.json
@@ -106,6 +109,9 @@ jobs:
           name: performance-lighthouse
           path: evidence/lighthouse
         continue-on-error: true
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Record measurement disposition
         env:
           MEASURE_RESULT: ${{ needs.measure.result }}
@@ -114,9 +120,14 @@ jobs:
           printf '%s\n' "$MEASURE_RESULT" > evidence/measurement-result.txt
           if [ -f evidence/lab/performance-assurance.json ]; then cp evidence/lab/performance-assurance.json evidence/; fi
           if [ -d evidence/lighthouse/lighthouse-evidence ]; then cp -r evidence/lighthouse/lighthouse-evidence evidence/; fi
+      - name: Validate measurement evidence
+        id: evidence-check
+        if: needs.measure.result == 'success'
+        run: node website/scripts/verify-performance-evidence.mjs evidence
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
         with:
-          name: ${{ needs.measure.result == 'success' && 'performance-assurance' || 'performance-diagnostics' }}
+          name: ${{ needs.measure.result == 'success' && steps.evidence-check.outcome == 'success' && 'performance-assurance' || 'performance-diagnostics' }}
           path: evidence/
           retention-days: 30
       - name: Require complete successful measurement

@@ -6,7 +6,8 @@ import {chromium} from 'playwright';
 const root=path.resolve('dist'),base=process.env.BASE??'/SEO-Playbook';
 import {rows} from './lib/inventory.mjs';
 const files=rows.map(r=>{const b=fs.readFileSync(path.join(root,r.route,'index.html'));return {route:r.route,raw:b.length,gzipEstimate:gzipSync(b,{level:9}).length}});
-const report={scope:'local synthetic lab, not field CWV',commit:process.env.GITHUB_SHA??null,runner:process.env.RUNNER_OS??null,profile:{width:390,height:844,cpuRate:4,latencyMs:150,downloadBytesPerSecond:200000,uploadBytesPerSecond:93750,repeats:3},files,samples:[],search:[],issues:[]};
+const candidate=fs.existsSync('release-manifest.json')?JSON.parse(fs.readFileSync('release-manifest.json','utf8')):null;
+const report={artifactDigest:candidate?.artifactDigest??null,scope:'local synthetic lab, not field CWV',commit:process.env.GITHUB_SHA??null,runner:process.env.RUNNER_OS??null,profile:{width:390,height:844,cpuRate:4,latencyMs:150,downloadBytesPerSecond:200000,uploadBytesPerSecond:93750,repeats:3},files,samples:[],search:[],issues:[]};
 const server=http.createServer((req,res)=>{
  const u=new URL(req.url,'http://localhost');
  if(!u.pathname.startsWith(base+'/'))return res.writeHead(404).end();

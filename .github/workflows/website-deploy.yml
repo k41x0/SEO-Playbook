@@ -15,7 +15,10 @@ env:
   FULL_BROWSER: '1'
   O4_PRODUCTION: '1'
 jobs:
+  security:
+    uses: ./.github/workflows/dependency-security.yml
   preflight:
+    needs: security
     if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -34,10 +37,6 @@ jobs:
           cache-dependency-path: website/package-lock.json
       - run: npm ci --no-audit --no-fund
       - run: npm test
-      - run: npm audit --audit-level=low
-      - run: |
-          npm ci --prefix tools/lighthouse --no-audit --no-fund
-          npm audit --prefix tools/lighthouse --audit-level=low
   build:
     needs: preflight
     if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'

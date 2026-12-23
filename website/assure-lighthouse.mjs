@@ -12,7 +12,8 @@ const longest=[...rows].sort((a,b)=>Buffer.byteLength(html(b))-Buffer.byteLength
 const complex=rows.find(r=>/<table[ >]/.test(html(r))&&/<pre[ >]/.test(html(r)));
 const math=rows.find(r=>/class="katex/.test(html(r)));
 const selection=[['root',rows.find(r=>r.type==='root')],['hub',rows.find(r=>r.type==='domain')],['topic',rows.find(r=>r.type==='topic')],['long',longest],['table-code',complex],['math',math],['search',{route:'search/'}]];
-const report={scope:'local cold-navigation Lighthouse lab only',version,commit:process.env.GITHUB_SHA??null,head:process.env.GITHUB_HEAD_SHA??null,environment:{os:os.platform(),release:os.release(),cpu:os.cpus()[0]?.model,node:process.version},profile:{formFactor:'mobile',throttlingMethod:'simulate',repeats:3},selection:selection.map(([role,r])=>({role,route:r?.route??null})),runs:[],issues:[],field:'not_collected',candidateScore:0.95};
+const candidate=fs.existsSync('release-manifest.json')?JSON.parse(fs.readFileSync('release-manifest.json','utf8')):null;
+const report={artifactDigest:candidate?.artifactDigest??null,scope:'local cold-navigation Lighthouse lab only',version,commit:process.env.GITHUB_SHA??null,head:process.env.GITHUB_HEAD_SHA??null,environment:{os:os.platform(),release:os.release(),cpu:os.cpus()[0]?.model,node:process.version},profile:{formFactor:'mobile',throttlingMethod:'simulate',repeats:3},selection:selection.map(([role,r])=>({role,route:r?.route??null})),runs:[],issues:[],field:'not_collected',candidateScore:0.95};
 const server=http.createServer((req,res)=>{
  const u=new URL(req.url,'http://localhost');
  if(!u.pathname.startsWith(base+'/'))return res.writeHead(404).end();
