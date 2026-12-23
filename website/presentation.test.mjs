@@ -72,6 +72,10 @@ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='do
   assert.equal($('[data-generated-search-link] a').length,0);
   assert.equal($('header .top-search').length,1);
   assert.equal($('header .local-clock').length,1);
+  assert.equal($('header .home-repository').length,1);
+  const headerChildren=$('header .header-inner').children();
+  assert.equal(headerChildren.eq(2).hasClass('home-repository'),true);
+  assert.equal(headerChildren.eq(3).hasClass('local-clock'),true);
   assert.equal($('nav.domain-sidebar').length,r.type==='root'?0:1);
   if(r.type==='root'){
    assert.equal($('.nav-crumb-bar').length,0);
@@ -268,4 +272,12 @@ test('all supporting Markdown pages render without a knowledge inventory id',asy
   assert.ok($.root().text().trim(),p.source);
   assert.equal($('h1').length,0,p.source);
  }
+});
+
+test('global topbar and documentation linework are scoped to presentation CSS',()=>{
+ const css=fs.readFileSync(new URL('./assets/site.css',import.meta.url),'utf8');
+ assert.match(css,/\.site-header \.header-inner\{\s*width:100%;\s*max-width:none;/);
+ assert.match(css,/\.page-domain \.topic-discovery\[data-authored-navigation\] \.chapter-card::before/);
+ assert.match(css,/:is\(\.page-domain,\.page-topic\) \.page-frame>main::before/);
+ assert.match(css,/:is\(\.page-domain,\.page-topic\) \.knowledge-content>h2/);
 });
