@@ -46,6 +46,14 @@ try{
    await p.setViewportSize({width,height});await p.goto(origin+url(r));await p.evaluate(()=>document.fonts.ready);
    const geo=await p.evaluate(()=>{const m=document.querySelector('main'),content=document.querySelector('.knowledge-content'),h=document.querySelector('h1');return {overflow:document.documentElement.scrollWidth>innerWidth,mainWidth:m.getBoundingClientRect().width,contentWidth:content.getBoundingClientRect().width,h1Visible:h.getBoundingClientRect().width>0,sidebar:document.querySelector('.domain-sidebar details')?.open??null,toc:document.querySelector('.toc details')?.open??null,columns:getComputedStyle(m).gridTemplateColumns}});
    if(geo.overflow||!geo.h1Visible||geo.mainWidth<=0||geo.contentWidth<=0)add(r.id,'viewport-geometry',{width,...geo});
+   if(r.type!=='root'&&width>=960){
+    const spacing=await p.evaluate(()=>{
+     const sidebar=document.querySelector('#global-arc-sidebar')?.getBoundingClientRect();
+     const title=document.querySelector('main>h1')?.getBoundingClientRect();
+     return sidebar&&title?Math.round(title.left-sidebar.right):null;
+    });
+    if(spacing===null||spacing<0||spacing>68)add(r.id,'sidebar-to-main-excessive-gap',{width,pixels:spacing});
+   }
    if(r.type!=='root'&&geo.sidebar!==(width>=960))add(r.id,'responsive-sidebar',{width,...geo});
    if(geo.toc!==null&&geo.toc!==(width>=1200))add(r.id,'responsive-toc',{width,...geo});
    if(width<=700){

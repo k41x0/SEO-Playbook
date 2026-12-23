@@ -310,3 +310,11 @@ test('mobile GitHub stats retain visible labels and equal-width three-card grid'
  assert.match(css,/\.mobile-more-panel \.repo-stat-label\{[\s\S]*?clip-path:none;/);
  assert.match(css,/\.mobile-more-panel \.mobile-repository\{/);
 });
+
+test('desktop Arc and Chapter main content sits close to the navigation rail',()=>{
+ const css=fs.readFileSync(new URL('./assets/site.css',import.meta.url),'utf8');
+ assert.match(css,/@media\(min-width:960px\)\{\s*:is\(\.page-domain,\.page-topic\)\{\s*--docs-rail-width:clamp\(14\.5rem,19vw,18rem\)/);
+ assert.match(css,/:is\(\.page-domain,\.page-topic\) \.page-frame>main\{\s*margin-inline:0;\s*max-width:88rem;/);
+ assert.match(css,/\.page-topic \.page-frame>main\{\s*justify-content:start;/);
+ assert.match(css,/:is\(\.page-domain,\.page-topic\)\.docs-sidebar-hidden \.page-frame>main\{\s*margin-inline:auto;/);
+});

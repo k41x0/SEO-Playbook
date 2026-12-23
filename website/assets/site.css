@@ -1157,3 +1157,30 @@ html{scroll-padding-top:var(--docs-scroll-offset,1rem)}
   line-height:1.4;
  }
 }
+
+
+/* Desktop Arc/Chapter content-to-sidebar proximity.
+   Keep the article reading measure and right TOC, but stop centering the whole
+   main container inside the right-hand rail. Mobile layout is unchanged. */
+@media(min-width:960px){
+ :is(.page-domain,.page-topic){
+  --docs-rail-width:clamp(14.5rem,19vw,18rem);
+ }
+ :is(.page-domain,.page-topic) .page-frame>main{
+  margin-inline:0;
+  max-width:88rem;
+  padding-inline:clamp(1rem,1.75vw,2rem);
+ }
+ .page-topic .page-frame>main{
+  justify-content:start;
+  column-gap:clamp(1.25rem,2vw,1.75rem);
+ }
+ /* Without a sidebar, return the reading layout to a balanced center. */
+ :is(.page-domain,.page-topic).docs-sidebar-hidden .page-frame>main{
+  margin-inline:auto;
+  max-width:76rem;
+ }
+ .page-topic.docs-sidebar-hidden .page-frame>main{
+  justify-content:center;
+ }
+}
