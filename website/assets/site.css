@@ -210,3 +210,76 @@ input,button{font:inherit}input[type=search]{max-width:100%;padding:.5rem .65rem
  .page-root .hero-search input{font-size:1rem}
  .page-root .hero-search button{padding:.6rem .75rem}
 }
+
+/* Homepage linework — documentation-inspired, decorative, no content or layout markup changes. */
+.page-root .page-frame{
+ position:relative;
+ isolation:isolate;
+ border-inline:1px solid rgba(48,54,61,.6);
+}
+.page-root .page-frame::before{
+ content:"";
+ position:absolute;
+ inset:0 0 auto auto;
+ width:min(72%,54rem);
+ height:30rem;
+ pointer-events:none;
+ z-index:0;
+ background-image:
+  linear-gradient(to right,rgba(48,54,61,.85) 1px,transparent 1px),
+  linear-gradient(to bottom,rgba(48,54,61,.7) 1px,transparent 1px);
+ background-size:72px 72px;
+ -webkit-mask-image:radial-gradient(ellipse at 85% 20%,#000 0%,transparent 74%);
+ mask-image:radial-gradient(ellipse at 85% 20%,#000 0%,transparent 74%);
+}
+.page-root .page-frame > main{position:relative;z-index:1}
+.page-root main > h1::before{
+ content:"";
+ display:block;
+ width:4.5rem;
+ height:2px;
+ margin:0 0 1.35rem;
+ background:linear-gradient(90deg,var(--blue),var(--border));
+}
+.page-root .domain-discovery{
+ position:relative;
+ margin-top:3.75rem;
+ padding-top:2.25rem;
+ border-top:1px solid var(--border);
+}
+.page-root .domain-discovery::before{
+ content:"";
+ position:absolute;
+ left:0;
+ top:-1px;
+ width:4.5rem;
+ height:2px;
+ background:var(--blue);
+}
+.page-root .arc-card::before{
+ content:"";
+ flex:none;
+ display:block;
+ height:1px;
+ background:linear-gradient(90deg,rgba(88,166,255,.38),rgba(48,54,61,.5) 58%,transparent);
+}
+.page-root .home-footer .footer-contribute{
+ border-inline-start:2px solid var(--border);
+ padding-inline-start:1.25rem;
+}
+.page-root .home-footer nav{
+ border-inline-start:1px solid var(--border);
+ padding-inline-start:1.25rem;
+}
+@media(max-width:700px){
+ .page-root .page-frame{border-inline:0}
+ .page-root .page-frame::before{
+  width:100%;
+  height:20rem;
+  background-size:56px 56px;
+  opacity:.55;
+ }
+ .page-root .domain-discovery{margin-top:2.75rem;padding-top:1.75rem}
+ .page-root .home-footer .footer-contribute,
+ .page-root .home-footer nav{padding-inline-start:1rem}
+}
