@@ -22,12 +22,12 @@ const omittedKinds=new Set(['html','definition','thematicBreak']);
 function offsets(body,normalized){
  const original=body.split('\n'),parsed=normalized.split('\n');
  assert(original.length===parsed.length,'Normalization changed line count');
- const starts=[];let cursor=0;
- for(const line of original){starts.push(cursor);cursor+=line.length+1}
+ const starts=[],parsedStarts=[];let cursor=0,parsedCursor=0;
+ for(let i=0;i<original.length;i++){starts.push(cursor);parsedStarts.push(parsedCursor);cursor+=original[i].length+1;parsedCursor+=parsed[i].length+1}
  const at=p=>{
   assert(p&&Number.isInteger(p.line)&&Number.isInteger(p.column)&&p.line>=1&&p.line<=original.length,'Invalid AST position');
   const old=original[p.line-1],next=parsed[p.line-1];
-  let col=p.column-1;
+  let col=Number.isInteger(p.offset)?p.offset-parsedStarts[p.line-1]:p.column-1;
   assert(col>=0&&col<=next.length,'Invalid AST column');
   if(old!==next){
    assert(next==='$$'&&/^\s*\\[\[\]]\s*$/.test(old),'Unsupported normalization');
