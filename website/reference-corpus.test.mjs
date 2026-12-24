@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {buildReferenceCorpus,assertCorpusIntegrity,renderReferencePreview} from './lib/reference-corpus.mjs';
+import {buildReferenceCorpus,assertCorpusIntegrity,assertCorpusReady,renderReferencePreview} from './lib/reference-corpus.mjs';
 const empty={schema_version:'1.0.0',sources:[]};
 const make=(body,id='topic:01.1',f='01-Test/01.1-Test.md')=>({id,f,body,type:'topic',title:'Test',route:'test/test/'});
 test('numbered entries retain multi-source and internal targets, exact URL and dates',()=>{
@@ -54,4 +54,41 @@ test('duplicate local numbers remain auditable and unresolved targets cannot pas
   const d=assertCorpusIntegrity(buildReferenceCorpus([missing],empty));
   assert.equal(d.counts.unresolved_markers,1);
   assert.equal(d.citation_marker_audit[0].status,'entry_without_resolved_target');
+});
+
+test('GFM bare URL receives a source-backed locator',()=>{
+  const r=make('# Test\n\nSee https://example.org/context and https://example.org/context. Claim [1].\n\n## References\n\n1. Org. [A](https://example.org/a). See https://example.org/other.\n');
+  const c=assertCorpusIntegrity(buildReferenceCorpus([r],empty));
+  assert.equal(c.counts.contextual_entries,2);
+  assert.equal(c.reference_entries[0].reference_ids.length,2);
+  assert.equal(c.counts.unresolved_markers,0);
+  for(const m of c.reference_mappings)assert.equal(r.body.slice(m.locator.start_offset,m.locator.end_offset),m.original_link);
+  assert.notEqual(c.contextual_entries[0].locator.start_offset,c.contextual_entries[1].locator.start_offset);
+});
+
+test('reviewed non-citation exclusions are exact and revision-bound',()=>{
+  const r=make('# Test\n\nGrades [3,0,2,1,0]. Claim [1].\n\n## References\n\n1. [A](https://example.org/a).\n');
+  const c=buildReferenceCorpus([r],empty);
+  const marker=c.citation_marker_audit.find(x=>x.marker==='[3,0,2,1,0]');
+  const review={non_citation_markers:[{resource_id:r.id,resource_revision:c.resources[0].resource_revision,marker:marker.marker,start_offset:marker.locator.start_offset,rationale:'Illustrative grades'}]};
+  const d=assertCorpusIntegrity(buildReferenceCorpus([r],empty,review));
+  assert.equal(d.counts.excluded_non_citation_markers,1);assert.equal(d.counts.unresolved_markers,0);
+  assert.throws(()=>buildReferenceCorpus([{...r,body:r.body+'Changed\n'}],empty,review),/Stale or unused/);
+});
+
+test('reviewed identity gate rejects new titles or formal reuse of excluded context',()=>{
+  const registry={schema_version:'1.0.0',status:'reviewed-citation-inventory',sources:[{source_id:'SRC-000001',title:'A',url:'https://example.org/a',match_urls:['https://example.org/a'],observed_titles_by_url:{'https://example.org/a':['A']}}],excluded_contextual_urls:[{url:'https://example.org/example',titles:[],disposition:'illustrative_example_url',reason:'Illustration'}]};
+  const r=make('# Test\n\nClaim [1]. See https://example.org/example.\n\n## References\n\n1. [A](https://example.org/a).\n');
+  const c=assertCorpusReady(buildReferenceCorpus([r],registry));
+  assert.equal(c.counts.reviewed_non_source_context_urls,1);
+  assert.equal(c.counts.source_review_items,0);
+  assert.throws(()=>assertCorpusReady(buildReferenceCorpus([{...r,body:r.body.replace('[A]','[New title]')}],registry)),/review is incomplete/);
+  assert.throws(()=>assertCorpusReady(buildReferenceCorpus([{...r,body:r.body+'2. https://example.org/example\n'}],registry)),/review is incomplete/);
+});
+test('numbered reference mapping identity survives preceding prose changes',()=>{
+  const r=make('# Test\n\nClaim [1].\n\n## References\n\n1. [A](https://example.org/a).\n');
+  const before=buildReferenceCorpus([r],empty);
+  const after=buildReferenceCorpus([{...r,body:r.body.replace('Claim','Longer preceding prose. Claim')}],empty);
+  assert.equal(before.reference_mappings[0].reference_id,after.reference_mappings[0].reference_id);
+  assert.notEqual(before.resources[0].resource_revision,after.resources[0].resource_revision);
 });

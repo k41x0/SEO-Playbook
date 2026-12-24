@@ -1,28 +1,28 @@
-# Reference Corpus — implementation candidate
+# Reference Corpus — SP-027
 
-The Reference Corpus represents public source identity and resource-level reference context, not another knowledge taxonomy or a claim-verification database. It reads the existing public website inventory (root, Arc hubs and Chapters) only; it does not access private systems or external source full text.
+The Reference Corpus represents source identity and resource-level reference context from public SEO Playbook Markdown. It is not a new knowledge taxonomy, a source-monitoring system or a claim-verification database.
 
-## Local generation (not a website release)
+## Generate and verify
 
-From `website/`, install the existing locked dependencies using the repository-supported Node/npm versions, then run:
+From `website/` using the repository-supported locked Node/npm environment:
 
 ```sh
 npm ci --no-audit --no-fund
 node --test reference-corpus.test.mjs
-node generate-reference-corpus.mjs
-node generate-reference-corpus.mjs --check
+node generate-reference-corpus.mjs --require-ready
+node generate-reference-corpus.mjs --check --require-ready
 ```
 
-The generator writes `evidence/reference-corpus/corpus.json`, `review.json` and a static noindex `index.html` preview. The existing evidence directory is ignored and not a production build input. Nothing is added to dist, sitemap, footer, search index, or deployment. The source commit, content hash and Git blob are recorded for traceability. Repeat generation at the same source snapshot and compare bytes; dirty knowledge files are not equivalent to the named commit.
+Generation writes the complete review candidate to ignored `evidence/reference-corpus/` (corpus JSON, review JSON, local noindex preview). `--require-ready` blocks unresolved formal citations, orphan mappings, unknown source identities, changed unreviewed titles and stale non-citation review. No external network access is used by extraction.
 
-## Identity and reference rules
+## Authority and identity
 
-- `reference-source-registry.json` holds explicit persistent reviewed source IDs. The initial three identities are based on repeated exact citations in public Chapters 01.1, 07.1, 02.1 and 03.1; this is citation-identity review, not external verification. Access dates remain local to entries.
-- Exact cited HTTP(S) URLs, including query and fragment, form **unreviewed URL candidates** unless explicitly assigned by the registry. Do not merge editions, paths, DOI equivalents or title variants by guess. Registry metadata may be added only from reviewed evidence; unknown metadata is omitted.
-- A numbered or footnote entry can cite several external sources, internal resources or both. Preserve the original entry, local number, namespace, link locator, exact cited URL and observed access date. Internal targets do not mint external source IDs. Contextual external links are unreviewed evidence candidates, not proven citations.
-- Citation marker audit checks local resolution, not claim support. Unresolved, ambiguous or unsupported formats remain in the review queue. Passage-level attribution and mapping identity reconciliation are later integration work.
-- `reference_id` and unnumbered entry IDs are deterministic candidate locators; changes in source position or text may change them. Persistent reconciliation, full identity review, formal schema, full-corpus runtime validation, and rendered/indexability acceptance are required before publication.
+- Public Markdown owns original citation text, numbering, dates, versions and qualifications. The checked-in registry owns persistent source IDs and reviewed document/locator identities. Optional metadata not established by the authored citation is not invented. Attribution strings are preserved as cited, not automatically reclassified as author or publisher.
+- Review run 51536624311 screened 612 exact URL candidates (602 formal and ten contextual-only) across 173 resources. Nineteen explicitly reviewed alternate locators are grouped under their source identity; all original cited URLs/fragments and title variants are retained. Nine contextual-only URLs are examples, a technical identifier or parser autolink of a hostname illustration, not sources. The Google Search Status Dashboard is an identified contextual source. Distinct source records are not necessarily distinct intellectual works or editions; matching titles without sufficient equivalence evidence remain separate.
+- A numbered/footnote reference can contain multiple external and internal targets. Exact link locators, local numbers, namespace, original entry, resource revision and observed access date remain available. Contextual external links do not assert evidence support. The three relevance-grade arrays in Chapter 04.12 have exact revision-bound non-citation dispositions.
+- Numbered reference IDs use stable resource/local entry identity and exact URL occurrence order; changing citation number/target requires reconciliation. Unnumbered and contextual locator IDs remain derived. The complete review inventory is bound to public source revisions and the source registry review snapshot.
+- Citation resolution is structural, not proof of claim entailment, source availability, or freshness. Source identity review does not establish live redirect/edition equivalence. Passage-level citation occurrence integration belongs to SP-028.
 
-## Acceptance gates
+## Release boundary
 
-Review all candidate source identities and conflicting metadata; preserve every local citation and resolve all numbered/footnote markers without fabrication; verify complete approved inventory coverage and no orphan mappings; validate deterministic output, restricted-data exclusion, accessible crawlable HTML and supporting resource classification. Integrate the approved References page and machine-readable output into the normal website build only after those gates. No search ranking or factual certification claim is made.
+Use the read-only reference validation workflow for generation, integrity, regression and byte reproducibility. Public presentation/build integration is separate and requires the reviewed corpus, supporting-page indexability and rendered/accessibility acceptance. No private inputs, external source full text, source monitoring or ranking guarantee.
