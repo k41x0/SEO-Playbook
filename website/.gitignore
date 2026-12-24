@@ -10,3 +10,4 @@ release-manifest.json
 release-validation.json
 *-candidate.tar
 reports/
+/sitemap-inventory.json

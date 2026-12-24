@@ -1608,3 +1608,25 @@ html{scroll-padding-top:var(--docs-scroll-offset,1rem)}
   padding-block-end:1rem;
  }
 }
+
+/* SP-027: reference directory, shared editorial surfaces. */
+.reference-workspace [hidden]{display:none!important}
+.reference-workspace{min-width:0;margin-block:2rem}
+.reference-summary,.reference-meta,.reference-context-label{color:var(--muted);font-size:.9rem}
+.reference-filter{display:grid;gap:.5rem;border:1px solid var(--border);border-radius:var(--radius);padding:1rem;margin-block:1.25rem;background:var(--surface)}
+.reference-filter label{font-weight:600}
+.reference-filter-input{display:flex;flex-wrap:wrap;gap:.5rem}
+.reference-filter-input input{flex:1;min-width:0;max-width:100%;font:inherit;padding:.55rem .7rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--canvas);color:var(--text)}
+.reference-filter-input button{font:inherit;padding:.5rem .8rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--selected);color:var(--text)}
+.reference-filter [role=status]{margin:0;color:var(--muted);font-size:.9rem}
+.reference-alphabet ul{display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;padding:0;margin:1rem 0 2rem}
+.reference-alphabet a{display:flex;align-items:center;justify-content:center;min-width:2.1rem;min-height:2.1rem;padding:.25rem .5rem;border:1px solid var(--border);border-radius:var(--radius)}
+.reference-workspace [id]{scroll-margin-top:var(--header-offset)}
+.reference-list{list-style:none!important;padding:0!important;margin:0!important}
+.reference-entry{padding:1rem 0;border-bottom:1px solid var(--border);min-width:0;overflow-wrap:anywhere}
+.reference-entry .reference-source-title{font-size:1.05rem;font-weight:650;line-height:1.5;margin:0 0 .35rem}
+.reference-entry p{margin:.25rem 0}
+.reference-citing-label{font-size:.875rem;font-weight:600}
+.reference-citing,.reference-alternates ul{padding-inline-start:1.2rem;margin:.25rem 0;font-size:.9rem}
+.reference-alternates{margin:.5rem 0;font-size:.875rem}
+.reference-downloads{border-top:1px solid var(--border);padding-top:1rem}

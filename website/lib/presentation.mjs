@@ -25,6 +25,15 @@ export function siteHeader(){
 }
 export const footerPages=[
  {
+  "route": "references/",
+  "indexable": true,
+  "source": "REFERENCES.md",
+  "title": "References",
+  "h1": "SEO References & Research Sources | k41",
+  "documentTitle": "SEO References & Research Sources | k41",
+  "description": "Explore the research papers, technical standards, official documentation, and other sources referenced throughout SEO Playbook by k41."
+ },
+ {
   "route": "editorial-policy/",
   "indexable": true,
   "source": "EDITORIAL-POLICY.md",
@@ -195,6 +204,7 @@ const genericSupportingGraph=(p,origin)=>({'@context':'https://schema.org','@gra
 
 export const supportingGraph=(p,origin)=>{
  const graph=genericSupportingGraph(p,origin);
+ if(p.route==='references/')graph['@graph'][1]['@type']='CollectionPage';
  if(p.route==='about/'){
   const personId=p.canonical+'#person';
   graph['@graph'][1]['@type']='AboutPage';

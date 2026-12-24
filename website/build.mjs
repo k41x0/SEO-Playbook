@@ -7,6 +7,7 @@ import {renderContent} from './lib/content.mjs';
 import {page} from './lib/template.mjs';
 import {groupTopics,topics,utilityBody,footerPages,indexableSupportingPages,supportingMetadata,supportingGraph} from './lib/presentation.mjs';
 import {search} from './lib/features.mjs';
+import {prepareReferencePublication,renderReferences} from './lib/reference-publication.mjs';
 import {socialModel,renderSocialHead} from './lib/social-head.mjs';
 import {renderSocialCards} from './lib/social-card-renderer.mjs';
 const referenceDomains=new Set();
@@ -16,6 +17,9 @@ const testId=process.env.O4_TEST_CONTAINER_ID||'';
 if(process.env.O4_PROVIDER_TEST==='1'&&(!/^GTM-[A-Z0-9]+$/.test(testId)||testId==='GTM-WGLH96J6'||process.env.O4_CANDIDATE!=='1'))throw Error('Provider test requires an isolated authorized GTM test container and reviewed test destination');
 const records=[], provenance=JSON.parse(fs.readFileSync('sitemap-lastmod.json','utf8')), fingerprints=new Map();
 const before=sourceDigest(), {metadata}=loadMetadata(rows);
+const referenceInputNames=['reference-source-registry.json','reference-marker-review.json','reference-corpus.schema.json'];
+const referenceInputs=referenceInputNames.map(name=>fs.readFileSync(name,'utf8'));
+const referencePublication=prepareReferencePublication(rows,...referenceInputs);
 fs.rmSync('dist',{recursive:true,force:true});
 const groups=new Map();
 for(const r of rows.filter(r=>r.type==='domain'))groups.set(r.id,groupTopics(await renderContent(r),topics(r)));
@@ -36,11 +40,15 @@ for(const p of footerPages){
  if(!body.startsWith('# '+(p.h1??p.title)+'\n'))throw Error('Supporting page source identity mismatch: '+p.source);
  const content=await renderContent({f:p.source,body,type:'utility',route:p.route});
  const indexed=supporting.find(r=>r.route===p.route);
+ const extra=p.route==='references/'?renderReferences(referencePublication,base):'';
+ const enhancement=p.route==='references/'?'<script src="'+esc(base+'/assets/references.js')+'" defer></script>':'';
  const head=indexed?'<link rel="canonical" href="'+esc(indexed.canonical)+'">'+renderSocialHead(socialModel(indexed,supportingMetadata(indexed),origin,base))+'<script type="application/ld+json">'+JSON.stringify(supportingGraph(indexed,origin)).replace(/</g,'\\u003c')+'</script>':'<meta name="robots" content="noindex">';
- put(p.route+'index.html','<!doctype html><html lang="en"'+(indexed?' prefix="og: https://ogp.me/ns#"':'')+'><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+head+'<title>'+esc(p.documentTitle??(p.title+' | SEO-Playbook'))+'</title><meta name="description" content="'+esc(p.description)+'"><link rel="stylesheet" href="'+base+'/assets/site.css"></head><body class="page-utility">'+utilityBody('<h1>'+esc(p.h1??p.title)+'</h1><div class="knowledge-content">'+content.html()+'</div>')+'</body></html>');
+ put(p.route+'index.html','<!doctype html><html lang="en"'+(indexed?' prefix="og: https://ogp.me/ns#"':'')+'><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+head+'<title>'+esc(p.documentTitle??(p.title+' | SEO-Playbook'))+'</title><meta name="description" content="'+esc(p.description)+'"><link rel="stylesheet" href="'+base+'/assets/site.css"></head><body class="page-utility">'+utilityBody('<h1>'+esc(p.h1??p.title)+'</h1><div class="knowledge-content">'+content.html()+extra+'</div>')+enhancement+'</body></html>');
 }
 await renderSocialCards([...rows,...supporting],{...metadata,...Object.fromEntries(supporting.map(p=>[p.id,supportingMetadata(p)]))},origin,base,put);
 search(records);
+for(const [name,content] of referencePublication.artifacts)put('assets/'+name,content);
+put('assets/references.js',fs.readFileSync('assets/references.js'));
 if((production||process.env.O4_CANDIDATE==='1')&&origin==='https://k41x0.github.io'&&base==='/SEO-Playbook'){
  put('assets/measurement-config.json',JSON.stringify({inventory:rows.map(({route,type})=>({route,type})),referenceDomains:[...referenceDomains].sort()}));
  for(const name of ['measurement-contract','measurement-browser'])put('assets/'+name+'.mjs',fs.readFileSync('lib/'+name+'.mjs'));
@@ -70,4 +78,5 @@ fs.writeFileSync('inventory.json',JSON.stringify(inventory,null,2));
 const after=sourceDigest();if(before!==after||[...supportingSources].some(([f,body])=>fs.readFileSync(root+'/'+f,'utf8')!==body))throw Error('Source mutation');
 fs.writeFileSync('source-evidence.json',JSON.stringify({before,after,resources:rows.length,metadataPending:[]},null,2));
 
-console.log('Generated',rows.length,'knowledge pages with required descriptions');
+if(referenceInputNames.some((name,i)=>fs.readFileSync(name,'utf8')!==referenceInputs[i]))throw Error('Reference input mutation');
+console.log('Generated',rows.length,'knowledge pages and',referencePublication.sources.length,'reference source records');

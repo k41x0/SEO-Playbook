@@ -1,0 +1,433 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SEO Playbook Reference Corpus v1",
+  "description": "Public SP-027 source and resource-level reference records; not passage-level occurrence data.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/sources"
+    },
+    {
+      "$ref": "#/$defs/mappings"
+    },
+    {
+      "$ref": "#/$defs/manifest"
+    }
+  ],
+  "$defs": {
+    "locator": {
+      "type": "object",
+      "required": [
+        "start_line",
+        "end_line",
+        "start_offset",
+        "end_offset"
+      ],
+      "properties": {
+        "start_line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "end_line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "start_offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_offset": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "title",
+        "url",
+        "match_urls",
+        "identity_scope",
+        "observed_titles_by_url"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "pattern": "^SRC-[0-9]{6,}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://"
+        },
+        "match_urls": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^https?://"
+          }
+        },
+        "identity_scope": {
+          "const": "cited_document_or_locator"
+        },
+        "observed_titles_by_url": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "resource": {
+      "type": "object",
+      "required": [
+        "resource_id",
+        "resource_type",
+        "source_path",
+        "resource_revision",
+        "content_sha256",
+        "title",
+        "route"
+      ],
+      "properties": {
+        "resource_id": {
+          "type": "string",
+          "pattern": "^(root|domain:[0-9]{2}|topic:[0-9]{2}\\.[0-9]+)$"
+        },
+        "resource_type": {
+          "enum": [
+            "root",
+            "domain",
+            "topic"
+          ]
+        },
+        "source_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resource_revision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "content_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "route": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "entry": {
+      "type": "object",
+      "required": [
+        "entry_id",
+        "resource_id",
+        "resource_revision",
+        "reference_kind",
+        "original_text",
+        "locator",
+        "reference_ids"
+      ],
+      "properties": {
+        "entry_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resource_id": {
+          "type": "string",
+          "pattern": "^(root|domain:[0-9]{2}|topic:[0-9]{2}\\.[0-9]+)$"
+        },
+        "resource_revision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "reference_kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "original_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locator": {
+          "$ref": "#/$defs/locator"
+        },
+        "reference_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "namespace": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "local_number": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "mapping": {
+      "type": "object",
+      "required": [
+        "reference_id",
+        "entry_id",
+        "resource_id",
+        "resource_revision",
+        "reference_kind",
+        "kind",
+        "cited_url",
+        "locator"
+      ],
+      "properties": {
+        "reference_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entry_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resource_id": {
+          "type": "string",
+          "pattern": "^(root|domain:[0-9]{2}|topic:[0-9]{2}\\.[0-9]+)$"
+        },
+        "resource_revision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "reference_kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "external_url",
+            "internal_resource"
+          ]
+        },
+        "cited_url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locator": {
+          "$ref": "#/$defs/locator"
+        },
+        "source_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^SRC-[0-9]{6,}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "target_resource_id": {
+          "type": "string",
+          "pattern": "^(root|domain:[0-9]{2}|topic:[0-9]{2}\\.[0-9]+)$"
+        }
+      },
+      "additionalProperties": true
+    },
+    "marker": {
+      "type": "object",
+      "required": [
+        "resource_id",
+        "resource_revision",
+        "marker",
+        "locator"
+      ],
+      "properties": {
+        "resource_id": {
+          "type": "string",
+          "pattern": "^(root|domain:[0-9]{2}|topic:[0-9]{2}\\.[0-9]+)$"
+        },
+        "resource_revision": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "marker": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locator": {
+          "$ref": "#/$defs/locator"
+        }
+      },
+      "additionalProperties": true
+    },
+    "sources": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "snapshot_sha256",
+        "artifact_type",
+        "sources"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "snapshot_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "artifact_type": {
+          "const": "source_registry"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "mappings": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "snapshot_sha256",
+        "artifact_type",
+        "resources",
+        "reference_entries",
+        "contextual_entries",
+        "reference_mappings",
+        "citation_marker_audit",
+        "excluded_non_citation_markers"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "snapshot_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "artifact_type": {
+          "const": "reference_mappings"
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/resource"
+          }
+        },
+        "reference_entries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/entry"
+          }
+        },
+        "contextual_entries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/entry"
+          }
+        },
+        "reference_mappings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/mapping"
+          }
+        },
+        "citation_marker_audit": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/marker"
+          }
+        },
+        "excluded_non_citation_markers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/marker"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "manifest": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "snapshot_sha256",
+        "artifact_type",
+        "status",
+        "counts",
+        "artifacts"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "snapshot_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "artifact_type": {
+          "const": "reference_manifest"
+        },
+        "status": {
+          "const": "citation-inventory-reviewed"
+        },
+        "counts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "artifacts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "sha256",
+              "bytes"
+            ],
+            "properties": {
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

@@ -261,7 +261,7 @@ test('reviewed Arc Chapter discovery fails closed for missing or reordered inven
 });
 
 // Supporting pages are deliberately scoped; FAQ is retired pending demonstrated reader need.
-test('supporting navigation excludes the retired FAQ scaffold',()=>{assert.deepEqual(footerPages.map(p=>p.route),['editorial-policy/','about/','disclaimer/','ecosystem/','privacy-policy/']);});
+test('supporting navigation excludes the retired FAQ scaffold',()=>{assert.deepEqual(footerPages.map(p=>p.route),['references/','editorial-policy/','about/','disclaimer/','ecosystem/','privacy-policy/']);});
 
 test('contextual chapter links outside discovery preserve authored content without duplicating discovery',async()=>{
  const r=rows.find(t=>t.id==='domain:05'),chapter=topics(r).find(t=>t.id==='topic:05.4'),href=url(chapter),source=await renderContent(r);
@@ -390,9 +390,9 @@ test('Arc and Chapter sidebar keeps current Arc chapters beside independent nati
  }
  const js=fs.readFileSync(new URL('./assets/presentation.js',import.meta.url),'utf8');
  const css=fs.readFileSync(new URL('./assets/site.css',import.meta.url),'utf8');
- assert.doesNotMatch(js,/querySelector\\('\\[data-sidebar-toggle\\]'\\)/);
- assert.match(js,/requestAnimationFrame\\(revealActiveChapter\\)/);
- assert.match(css,/\\.sidebar-all-arcs>summary/);
- assert.match(css,/\\.sidebar-current-arc a\\[aria-current="page"\\]/);
- assert.match(css,/\\.sidebar-chapter-links li a\\[aria-current="page"\\]/);
+ assert.doesNotMatch(js,/querySelector\('\[data-sidebar-toggle\]'\)/);
+ assert.match(js,/requestAnimationFrame\(revealActiveChapter\)/);
+ assert.match(css,/\.sidebar-all-arcs>summary/);
+ assert.match(css,/\.sidebar-current-arc a\[aria-current="page"\]/);
+ assert.match(css,/\.sidebar-chapter-links li a\[aria-current="page"\]/);
 });
