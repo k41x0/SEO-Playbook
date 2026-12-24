@@ -55,3 +55,13 @@ test('duplicate local numbers remain auditable and unresolved targets cannot pas
   assert.equal(d.counts.unresolved_markers,1);
   assert.equal(d.citation_marker_audit[0].status,'entry_without_resolved_target');
 });
+
+test('GFM bare URL receives a source-backed locator',()=>{
+  const r=make('# Test\n\nSee https://example.org/context and https://example.org/context. Claim [1].\n\n## References\n\n1. Org. [A](https://example.org/a). See https://example.org/other.\n');
+  const c=assertCorpusIntegrity(buildReferenceCorpus([r],empty));
+  assert.equal(c.counts.contextual_entries,2);
+  assert.equal(c.reference_entries[0].reference_ids.length,2);
+  assert.equal(c.counts.unresolved_markers,0);
+  for(const m of c.reference_mappings)assert.equal(r.body.slice(m.locator.start_offset,m.locator.end_offset),m.original_link);
+  assert.notEqual(c.contextual_entries[0].locator.start_offset,c.contextual_entries[1].locator.start_offset);
+});
