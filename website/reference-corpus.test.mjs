@@ -1,0 +1,57 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {buildReferenceCorpus,assertCorpusIntegrity,renderReferencePreview} from './lib/reference-corpus.mjs';
+const empty={schema_version:'1.0.0',sources:[]};
+const make=(body,id='topic:01.1',f='01-Test/01.1-Test.md')=>({id,f,body,type:'topic',title:'Test',route:'test/test/'});
+test('numbered entries retain multi-source and internal targets, exact URL and dates',()=>{
+  const first=make('# Test\n\nClaim [1][2]. [Other](https://example.org/context?q=1#part).\n\n## References\n\n1. Org. [A](https://example.org/a#one) and [B](https://example.org/b). Accessed 2026-12-01.\n2. [Other chapter](01.2-Other.md).\n');
+  const second=make('# Other\n\n## References\n\n1. [Another A title](https://example.org/a#one). Accessed 2026-12-02.\n','topic:01.2','01-Test/01.2-Other.md');
+  const result=assertCorpusIntegrity(buildReferenceCorpus([first,second],empty));
+  assert.equal(result.counts.reference_entries,3);
+  assert.equal(result.counts.external_url_candidates,3);
+  assert.equal(result.counts.unresolved_markers,0);
+  assert.equal(result.reference_entries[0].reference_ids.length,2);
+  assert.equal(result.reference_entries[0].accessed_at,'2026-12-01');
+  assert.equal(result.reference_entries[2].accessed_at,'2026-12-02');
+  const a=result.candidate_sources.find(x=>x.cited_url==='https://example.org/a#one');
+  assert.equal(a.source_id,null);assert.equal(a.resource_ids.length,2);assert.equal(a.title_variants,true);
+  assert.ok(result.reference_mappings.some(x=>x.kind==='internal_resource'&&x.target_resource_id==='topic:01.2'));
+  assert.equal(result.contextual_entries.length,1);
+  assert.deepEqual(result,buildReferenceCorpus([second,first],empty));
+});
+test('footnotes and unresolved markers are distinguishable from code',()=>{
+  const r=make('# Test\n\nClaim[^1] and missing [9]. '+String.fromCharCode(96)+'[99]'+String.fromCharCode(96)+'\n\n## References\n\n[^1]: [Evidence](https://example.org/doc).\n');
+  const corpus=assertCorpusIntegrity(buildReferenceCorpus([r],empty));
+  assert.equal(corpus.reference_entries[0].namespace,'footnote');
+  assert.equal(corpus.citation_marker_audit.length,2);
+  assert.equal(corpus.counts.unresolved_markers,1);
+  assert.ok(corpus.review.resource_issues.some(x=>x.kind==='unresolved_citation_marker'&&x.marker==='[9]'));
+});
+test('source IDs are explicit, exact fragments are preserved, preview escapes titles',()=>{
+  const registry={schema_version:'1.0.0',sources:[{source_id:'SRC-000001',title:'A & B <sample>',url:'https://example.org/doc#one',match_urls:['https://example.org/doc#one']}]};
+  const r=make('# Test\n\n[1] [2]\n\n## References\n\n1. [One](https://example.org/doc#one).\n2. [Two](https://example.org/doc#two).\n');
+  const c=assertCorpusIntegrity(buildReferenceCorpus([r],registry));
+  assert.equal(c.counts.external_url_candidates,2);assert.equal(c.counts.used_reviewed_source_ids,1);
+  assert.ok(c.candidate_sources.find(x=>x.cited_url.endsWith('#two')).source_id===null);
+  const html=renderReferencePreview(c);
+  assert.match(html,/A &amp; B &lt;sample&gt;/);assert.match(html,/noindex/);assert.doesNotMatch(html,/doc#two/);
+  assert.throws(()=>buildReferenceCorpus([r],{schema_version:'1.0.0',sources:[registry.sources[0],{...registry.sources[0],source_id:'SRC-000002'}]}),/Ambiguous/);
+});
+test('plain reference notes and internal references do not mint external source IDs',()=>{
+  const root={id:'root',f:'README.md',body:'# Root\n',title:'Root',type:'root',route:''};
+  const hub={id:'domain:01',f:'01-Test/README.md',body:'# Hub\n\n## References\n\nEditorial note.\n\n- [Root](../README.md)\n',title:'Hub',type:'domain',route:'test/'};
+  const c=assertCorpusIntegrity(buildReferenceCorpus([root,hub],empty));
+  assert.equal(c.counts.external_url_candidates,0);assert.equal(c.reference_section_notes.length,1);
+  assert.equal(c.reference_mappings[0].target_resource_id,'root');
+});
+
+test('duplicate local numbers remain auditable and unresolved targets cannot pass',()=>{
+  const duplicate=make('# Test\n\nClaim [1].\n\n## References\n\n1. [A](https://example.org/a).\n1. [B](https://example.org/b).\n');
+  const c=assertCorpusIntegrity(buildReferenceCorpus([duplicate],empty));
+  assert.equal(c.reference_entries.length,2);
+  assert.equal(c.citation_marker_audit[0].status,'ambiguous_entry');
+  const missing=make('# Test\n\nClaim [1].\n\n## References\n\n1. [Unresolved](missing.md).\n');
+  const d=assertCorpusIntegrity(buildReferenceCorpus([missing],empty));
+  assert.equal(d.counts.unresolved_markers,1);
+  assert.equal(d.citation_marker_audit[0].status,'entry_without_resolved_target');
+});
