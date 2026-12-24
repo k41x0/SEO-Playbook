@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "non_citation_markers": [
+    {
+      "resource_id": "topic:04.12",
+      "resource_revision": "97bc89199eb4964e8caf04824967f698497b362a",
+      "marker": "[3,0,2,1,0]",
+      "start_offset": 21964,
+      "start_line": 418,
+      "rationale": "Illustrative relevance grade vector, not a numbered citation."
+    },
+    {
+      "resource_id": "topic:04.12",
+      "resource_revision": "97bc89199eb4964e8caf04824967f698497b362a",
+      "marker": "[3,2,1,1,0]",
+      "start_offset": 22187,
+      "start_line": 430,
+      "rationale": "Illustrative relevance grade vector, not a numbered citation."
+    },
+    {
+      "resource_id": "topic:04.12",
+      "resource_revision": "97bc89199eb4964e8caf04824967f698497b362a",
+      "marker": "[0, 3, 2, 1, 1]",
+      "start_offset": 24012,
+      "start_line": 477,
+      "rationale": "Illustrative relevance grade vector, not a numbered citation."
+    }
+  ]
+}

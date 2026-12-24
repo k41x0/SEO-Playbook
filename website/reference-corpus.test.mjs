@@ -65,3 +65,13 @@ test('GFM bare URL receives a source-backed locator',()=>{
   for(const m of c.reference_mappings)assert.equal(r.body.slice(m.locator.start_offset,m.locator.end_offset),m.original_link);
   assert.notEqual(c.contextual_entries[0].locator.start_offset,c.contextual_entries[1].locator.start_offset);
 });
+
+test('reviewed non-citation exclusions are exact and revision-bound',()=>{
+  const r=make('# Test\n\nGrades [3,0,2,1,0]. Claim [1].\n\n## References\n\n1. [A](https://example.org/a).\n');
+  const c=buildReferenceCorpus([r],empty);
+  const marker=c.citation_marker_audit.find(x=>x.marker==='[3,0,2,1,0]');
+  const review={non_citation_markers:[{resource_id:r.id,resource_revision:c.resources[0].resource_revision,marker:marker.marker,start_offset:marker.locator.start_offset,rationale:'Illustrative grades'}]};
+  const d=assertCorpusIntegrity(buildReferenceCorpus([r],empty,review));
+  assert.equal(d.counts.excluded_non_citation_markers,1);assert.equal(d.counts.unresolved_markers,0);
+  assert.throws(()=>buildReferenceCorpus([{...r,body:r.body+'Changed\n'}],empty,review),/Stale or unused/);
+});

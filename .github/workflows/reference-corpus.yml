@@ -40,6 +40,20 @@ jobs:
       - name: Summarize review
         run: |
           node --input-type=module -e 'import fs from "node:fs";const r=JSON.parse(fs.readFileSync("evidence/reference-corpus/review.json"));console.log(JSON.stringify({counts:r.counts,resource_issues:r.resource_issues},null,2));'
+      - name: Source identity review inventory
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const c=JSON.parse(fs.readFileSync('evidence/reference-corpus/corpus.json','utf8'));
+          const mappings=new Map(c.reference_mappings.map(m=>[m.reference_id,m]));
+          const entries=new Map([...c.reference_entries,...c.contextual_entries].map(e=>[e.entry_id,e]));
+          for(const x of c.candidate_sources){
+            const uses=x.reference_ids.map(id=>mappings.get(id));
+            const formal=uses.filter(m=>m.reference_kind!=='contextual_external_unreviewed');
+            const samples=[...new Map(formal.map(m=>[m.link_title,entries.get(m.entry_id).original_text])).entries()];
+            console.log('SOURCE_REVIEW '+JSON.stringify({url:x.cited_url,source_id:x.source_id,titles:x.titles,formal:formal.length,contextual:uses.length-formal.length,examples:samples,resources:x.resource_ids}));
+          }
+          NODE
       - name: Preserve candidate evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

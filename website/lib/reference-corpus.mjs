@@ -113,7 +113,12 @@ function loadRegistry(registry){
   }
   return urls;
 }
-export function buildReferenceCorpus(resources,registry){
+export function buildReferenceCorpus(resources,registry,reviewPolicy={non_citation_markers:[]}){
+  if(!Array.isArray(reviewPolicy.non_citation_markers))throw Error('Invalid marker review policy');
+  const exclusionKey=m=>JSON.stringify([m.resource_id,m.resource_revision,m.marker,m.start_offset]);
+  const exclusions=new Map(reviewPolicy.non_citation_markers.map(m=>[exclusionKey(m),m]));
+  if(exclusions.size!==reviewPolicy.non_citation_markers.length||[...exclusions.values()].some(m=>!m.rationale||!Number.isInteger(m.start_offset)))throw Error('Invalid or duplicate marker exclusion');
+  const usedExclusions=new Set(),excluded_markers=[];
   const approved=loadRegistry(registry);
   const byPath=new Map(resources.map(r=>[r.f,r])), ids=new Set(resources.map(r=>r.id));
   if(byPath.size!==resources.length||ids.size!==resources.length||resources.some(r=>typeof r.body!=='string'||!r.f||!r.id||!['root','domain','topic'].includes(r.type)))throw Error('Invalid public resource inventory');
@@ -218,6 +223,10 @@ export function buildReferenceCorpus(resources,registry){
     if(r.type==='topic'&&!hasReferences)issue(r,'chapter_missing_reference_section',{});
     for(const n of bodyNodes){
       for(const m of citationMarkers(n,r.body)){
+        const key=exclusionKey({resource_id:r.id,resource_revision:revision,marker:m.marker,start_offset:m.locator?.start_offset});
+        if(exclusions.has(key)){
+          usedExclusions.add(key);excluded_markers.push({resource_id:r.id,resource_revision:revision,...m,rationale:exclusions.get(key).rationale});continue;
+        }
         const target=m.local_number===null?null:local.get(m.namespace+':'+m.local_number);
         const status=!m.locator?'unlocated_marker':!target?'unresolved':target.ambiguous?'ambiguous_entry':target.reference_ids.length&&target.all_targets_resolved?'resolved_entry':'entry_without_resolved_target';
         markers.push({resource_id:r.id,resource_revision:revision,...m,entry_id:target?.entry_id??null,reference_ids:target?.reference_ids??[],status});
@@ -225,6 +234,7 @@ export function buildReferenceCorpus(resources,registry){
       }
     }
   }
+  if(usedExclusions.size!==exclusions.size)throw Error('Stale or unused non-citation marker review; reconcile source revision');
   const candidate_sources=[...candidates.values()].sort((a,b)=>compare(a.candidate_id,b.candidate_id)).map(c=>{
     const titles=[...c.titles].sort(compare),distinct=new Set(titles.map(titleKey));
     return {...c,titles,resource_ids:[...c.resource_ids].sort(compare),identity_status:c.source_id?'reviewed_identity':'unreviewed_url_candidate',title_variants:distinct.size>1};
@@ -232,9 +242,9 @@ export function buildReferenceCorpus(resources,registry){
   const sources=registry.sources.map(s=>({...s})).sort((a,b)=>compare(a.source_id,b.source_id));
   const usedSources=new Set(candidate_sources.map(c=>c.source_id).filter(Boolean));
   const sourceReview=candidate_sources.filter(c=>!c.source_id||c.title_variants).map(c=>({candidate_id:c.candidate_id,cited_url:c.cited_url,source_id:c.source_id,kind:c.source_id?'review_title_variants':'review_source_identity',titles:c.titles}));
-  const counts={resources:resources.length,chapters:resources.filter(r=>r.type==='topic').length,reference_entries:entries.length,contextual_entries:contextual.length,reference_mappings:mappings.length,external_url_candidates:candidate_sources.length,reviewed_source_ids:sources.length,used_reviewed_source_ids:usedSources.size,citation_markers:markers.length,unresolved_markers:markers.filter(m=>m.status!=='resolved_entry').length,resource_review_items:review.length,source_review_items:sourceReview.length};
+  const counts={resources:resources.length,chapters:resources.filter(r=>r.type==='topic').length,reference_entries:entries.length,contextual_entries:contextual.length,reference_mappings:mappings.length,external_url_candidates:candidate_sources.length,reviewed_source_ids:sources.length,used_reviewed_source_ids:usedSources.size,citation_markers:markers.length,excluded_non_citation_markers:excluded_markers.length,unresolved_markers:markers.filter(m=>m.status!=='resolved_entry').length,resource_review_items:review.length,source_review_items:sourceReview.length};
   // No claim that citation presence demonstrates entailment, source health or freshness.
-  return {schema_version:'1.0.0',status:'review-candidate',counts,resources:resourceRecords,sources,candidate_sources,reference_entries:entries,contextual_entries:contextual,reference_mappings:mappings,citation_marker_audit:markers,reference_section_notes:notes,review:{resource_issues:review,source_identity_queue:sourceReview},limitations:['Exact URL groups are not source identity equivalence.','Contextual links are not verified evidence roles.','Original metadata is preserved; optional fields require review.','Passage-level citation occurrences belong to the next knowledge representation stage.','No external-source verification or claim-support certification is performed.']};
+  return {schema_version:'1.0.0',status:'review-candidate',counts,resources:resourceRecords,sources,candidate_sources,reference_entries:entries,contextual_entries:contextual,reference_mappings:mappings,citation_marker_audit:markers,excluded_non_citation_markers:excluded_markers,reference_section_notes:notes,review:{resource_issues:review,source_identity_queue:sourceReview},limitations:['Exact URL groups are not source identity equivalence.','Contextual links are not verified evidence roles.','Original metadata is preserved; optional fields require review.','Passage-level citation occurrences belong to the next knowledge representation stage.','No external-source verification or claim-support certification is performed.']};
 }
 
 export function assertCorpusIntegrity(corpus){
