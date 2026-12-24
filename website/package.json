@@ -15,7 +15,9 @@
     "toolchain:evidence": "node lib/toolchain-evidence.mjs",
     "browser:install": "playwright install chromium",
     "browser:install:all": "playwright install --with-deps chromium firefox webkit",
-    "assure:presentation": "node assure-presentation.mjs"
+    "assure:presentation": "node assure-presentation.mjs",
+    "knowledge:generate": "node generate-granular-knowledge.mjs",
+    "knowledge:check": "node generate-granular-knowledge.mjs --check"
   },
   "dependencies": {
     "unified": "11.0.5",

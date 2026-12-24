@@ -11,12 +11,21 @@ import {visit} from 'unist-util-visit';
 import {load} from 'cheerio';
 import {map,url,base} from './inventory.mjs';
 const processor=unified().use(parse).use(gfm).use(math).use(rehype).use(katex).use(slugger).use(stringify);
-export async function renderContent(r){
- let fence=null;const source=r.body.split('\n').map(line=>{const m=line.match(/^\s*(\x60{3,}|~{3,})/);if(m){if(!fence)fence=m[1][0];else if(fence===m[1][0])fence=null;return line}return !fence&&/^\s*\\[\[\]]\s*$/.test(line)?'$$':line}).join('\n');
- const tree=processor.parse(source);const h=tree.children.findIndex(n=>n.type==='heading'&&n.depth===1);if(h>=0)tree.children.splice(h,1);
+export function parseKnowledgeSource(body){
+ let fence=null;const source=body.split('\n').map(line=>{const m=line.match(/^\s*(\x60{3,}|~{3,})/);if(m){if(!fence)fence=m[1][0];else if(fence===m[1][0])fence=null;return line}return !fence&&/^\s*\\[\[\]]\s*$/.test(line)?'$$':line}).join('\n');
+ return {source,tree:processor.parse(source)};
+}
+export async function renderContent(r,{onStructure}={}){
+ const {source,tree}=parseKnowledgeSource(r.body);const h=tree.children.findIndex(n=>n.type==='heading'&&n.depth===1);if(h>=0)tree.children.splice(h,1);
  visit(tree,['link','definition'],n=>{const [d,a]=n.url.split('#');if(!d.endsWith('.md'))return;const t=map.get(path.posix.normalize(path.posix.join(path.posix.dirname(r.f),d)));if(t)n.url=url(t)+(a?'#'+(t.type==='root'&&a==='domain-structure'?'knowledge-architecture':a):'');else if(r.type==='utility'&&path.posix.normalize(path.posix.join(path.posix.dirname(r.f),d))==='EDITORIAL-POLICY.md')n.url=base+'/editorial-policy/'+(a?'#'+a:'')});
  visit(tree,'listItem',n=>{if(typeof n.checked==='boolean'){const p=n.children.find(x=>x.type==='paragraph');if(p)p.children.unshift({type:'text',value:n.checked?'[Checked] ':'[Unchecked] '});n.checked=null}});
- const $=load(processor.stringify(await processor.run(tree)),null,false);
+ const hast=await processor.run(tree);
+ if(onStructure){
+  const headings=[];
+  visit(hast,'element',n=>{if(/^h[1-6]$/.test(n.tagName)&&n.position&&typeof n.properties?.id==='string')headings.push({line:n.position.start.line,column:n.position.start.column,level:Number(n.tagName[1]),anchor:n.properties.id});});
+  onStructure({source,headings});
+ }
+ const $=load(processor.stringify(hast),null,false);
  $('table').each((i,e)=>{
   $(e).find('thead th').attr('scope','col');
   const matrixHeaders={'topic:04.12':'Retrieval status','topic:05.8':'Opportunity potential','topic:16.8':'Discovery power'};
