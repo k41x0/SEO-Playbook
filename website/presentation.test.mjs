@@ -391,7 +391,7 @@ test('Arc and Chapter sidebar keeps current Arc chapters beside independent nati
  const js=fs.readFileSync(new URL('./assets/presentation.js',import.meta.url),'utf8');
  const css=fs.readFileSync(new URL('./assets/site.css',import.meta.url),'utf8');
  assert.doesNotMatch(js,/querySelector\\('\\[data-sidebar-toggle\\]'\\)/);
- assert.match(js,/requestAnimationFrame\\(revealActiveChapter\\)/);
+ assert.match(js,/requestAnimationFrame\(revealActiveChapter\)/);
  assert.match(css,/\\.sidebar-all-arcs>summary/);
  assert.match(css,/\\.sidebar-current-arc a\\[aria-current="page"\\]/);
  assert.match(css,/\\.sidebar-chapter-links li a\\[aria-current="page"\\]/);
