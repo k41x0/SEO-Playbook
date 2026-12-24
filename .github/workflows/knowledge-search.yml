@@ -27,8 +27,22 @@ jobs:
           cache-dependency-path: website/package-lock.json
       - run: npm ci --no-audit --no-fund
       - run: node --test granular-knowledge.test.mjs
+      - name: Audit restricted authored source locations
+        run: |
+          node --input-type=module <<'NODE'
+          import {rows} from './lib/inventory.mjs';
+          import {parseKnowledgeSource} from './lib/content.mjs';
+          const pattern=/(?:K41-Origin|k41x0)\/k41-core|concept-registry\.md|\bGC-\d{3}\b/i;
+          for(const r of rows){
+            const {source,tree}=parseKnowledgeSource(r.body);
+            for(const n of tree.children){
+              if(pattern.test(source.slice(n.position.start.offset,n.position.end.offset)))console.log('RESTRICTED_LOCATION '+JSON.stringify({resource_id:r.id,path:r.f,type:n.type,start:n.position.start.line,end:n.position.end.line}));
+            }
+          }
+          NODE
       - run: npm run knowledge:generate
       - run: npm run knowledge:check
+      - run: npm run browser:install
       - name: Build public website
         run: npm run build
       - name: Validate final anchors and corpus
