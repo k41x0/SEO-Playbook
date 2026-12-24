@@ -88,7 +88,7 @@ let html=fs.readFileSync(file,'utf8');
 const selectMarkup='<label for="search-kind">Search scope</label><select id="search-kind"><option value="resource">Chapters and Arcs</option><option value="passage">Sections and passages</option><option value="reference">Reference sources</option></select>';
 if(!html.includes('id="search-kind"')){
  assert.ok(html.includes('<label for="arc-filter">'));assert.ok(html.includes('<p id="status" role="status"></p>'));
- html=html.replace('<label for="arc-filter">',selectMarkup+'<label for="arc-filter">').replace('<p id="status" role="status"></p>','<p id="status" role="status"></p><div id="search-suggestions" aria-label="Suggested search terms"></div>').replace('src="'+base+'/assets/search.js"','src="'+base+'/assets/structured-search.js"');
+ html=html.replace('<label for="arc-filter">',selectMarkup+'<label for="arc-filter">').replace('<p id="status" role="status"></p>','<p id="status" role="status"></p><div id="search-suggestions" role="group" aria-label="Suggested search terms"></div>').replace('src="'+base+'/assets/search.js"','src="'+base+'/assets/structured-search.js"');
 }
 assert.ok(html.includes('src="'+base+'/assets/structured-search.js"'));
 if(check){

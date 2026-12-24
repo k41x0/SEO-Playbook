@@ -36,7 +36,7 @@ try{
    assert.ok(await page.locator('#search-suggestions button').filter({hasText:/^retrieval$/}).count()>0);
    await submit('resource','semantic');assert.ok(await page.locator('#results mark').count()>0);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
-   const axe=await new AxeBuilder({page}).analyze();assert.deepEqual(axe.violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>v.id),[]);
+   const axe=await new AxeBuilder({page}).analyze();assert.deepEqual(axe.violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),[]);
    assert.deepEqual(errors,[]);
    samples.push({width,resource:true,passage:true,reference:true,no_result:true,highlight:true,overflow:false,axe:axe.violations.map(v=>({id:v.id,impact:v.impact}))});
   }finally{await ctx.close()}
