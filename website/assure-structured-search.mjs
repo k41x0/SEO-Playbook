@@ -31,7 +31,9 @@ try{
    await submit('passage','"information retrieval"');assert.ok(await page.locator('#results li').count()>0);
    const urls=await page.locator('#results li > a').evaluateAll(a=>a.map(x=>x.getAttribute('href')));assert.ok(urls.some(x=>x.includes('#')));assert.equal(new Set(urls.map(x=>x.split('#')[0])).size,urls.length);
    await submit('reference','SRC-000001');assert.match(await page.locator('#results li a').first().getAttribute('href'),/#src-000001$/);
-   await submit('resource','zzzx-no-match-zzzx');assert.equal(await page.locator('#results li').count(),0);
+   await submit('resource','zzzxnomatchzzzx');assert.equal(await page.locator('#results li').count(),0);
+   await submit('resource','retreival');assert.equal(await page.locator('#results li').count(),0);
+   assert.ok(await page.locator('#search-suggestions button').filter({hasText:/^retrieval$/}).count()>0);
    await submit('resource','semantic');assert.ok(await page.locator('#results mark').count()>0);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
    const axe=await new AxeBuilder({page}).analyze();assert.deepEqual(axe.violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>v.id),[]);
