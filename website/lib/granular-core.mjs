@@ -18,6 +18,7 @@ const sectionRole=(heading,parent)=>{
  if(/^(related (?:chapters|topics|domains|arcs)|knowledge architecture|domain structure|repository navigation|content navigation)$/i.test(h))return 'navigation';
  return parent==='reference'||parent==='navigation'?parent:'content';
 };
+const restricted=/(?:K41-Origin|k41x0)\/k41-core|concept-registry\.md|\bGC-\d{3}\b/i;
 const omittedKinds=new Set(['html','definition','thematicBreak']);
 function offsets(body,normalized){
  const original=body.split('\n'),parsed=normalized.split('\n');
@@ -45,7 +46,7 @@ function offsets(body,normalized){
 }
 const contains=(outer,inner)=>outer.start_offset<=inner.start_offset&&inner.end_offset<=outer.end_offset;
 const span=(a,b)=>({start_line:a.start_line,end_line:b.end_line,start_offset:a.start_offset,end_offset:b.end_offset});
-export function representResource({resource,body,normalized,tree,headings,anchorExists,markers,mappings,excluded,hash,origin,base}){
+export function representResource({resource,body,normalized,tree,headings,anchorExists,markers,mappings,excluded,hash,origin,base,restrictedReview=[]}){
  const r=resource,sections=[],passages=[],omitted_blocks=[],citation_occurrences=[],reference_links=[];
  const rid=r.resource_id,revision=r.resource_revision;
  assert(hash(body)===r.content_sha256,'Reference snapshot mismatch: '+rid);
@@ -77,9 +78,16 @@ export function representResource({resource,body,normalized,tree,headings,anchor
   assert(!p.oversize_atomic||pending.length===1,'Oversize passage merged across blocks');
   current.passage_ids.push(passage_id);passages.push(p);pending=[];
  }
+ const usedRestricted=new Set();
  const sourceH1=tree.children.find(n=>n.type==='heading'&&n.depth===1);
  for(const n of tree.children){
   const locator=loc(n.position);
+  const raw=body.slice(locator.start_offset,locator.end_offset);
+  if(restricted.test(raw)){
+   const reviewed=restrictedReview.find(x=>x.resource_id===rid&&x.resource_revision===revision&&x.start_line===locator.start_line&&x.end_line===locator.end_line&&x.rationale);
+   assert(reviewed&&n.type!=='heading'&&n!==sourceH1,'Unreviewed restricted source block: '+rid+' lines '+locator.start_line+'-'+locator.end_line);
+   flush();usedRestricted.add(reviewed);omitted_blocks.push({type:n.type,locator,reason:'reviewed_public_governance_exclusion'});continue;
+  }
   if(n===sourceH1){flush();omitted_blocks.push({type:n.type,locator,reason:'resource_title'});continue}
   if(n.type==='heading'){
    flush();
@@ -100,6 +108,7 @@ export function representResource({resource,body,normalized,tree,headings,anchor
   if(size>350||pending.reduce((sum,b)=>sum+words(b.search_text),0)>=250)flush();
  }
  flush();
+ assert(usedRestricted.size===restrictedReview.length,'Stale restricted block review: '+rid);
  // All top-level nodes must be accounted for exactly once: title, heading,
  // structural omission, or block. No overlapping or dropped authored spans.
  const expected=tree.children.map(n=>loc(n.position));
