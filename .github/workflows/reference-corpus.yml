@@ -74,4 +74,7 @@ jobs:
           retention-days: 30
       - name: Verify source worktree
         if: always()
-        run: git diff --exit-code && test -z "$(git status --porcelain --untracked-files=normal)"
+        run: |
+          git status --short --untracked-files=normal
+          git diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=normal)"
