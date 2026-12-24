@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import {footerPages,indexableSupportingPages,supportingMetadata,supportingGraph} from './lib/presentation.mjs';
 import {documentContract,utilityContract,graphEvidence} from './lib/document-contract.mjs';
 import {verify} from './lib/sitemap.mjs';
+import {rows as sourceRows} from './lib/inventory.mjs';
+import {prepareReferencePublication,verifyReferencePublication,referenceAssets} from './lib/reference-publication.mjs';
 import {loadMetadata} from './lib/metadata.mjs';
 import {socialModel,cardPath,inspectHead,inspectCard} from './lib/social-head.mjs';
 import {observePageElements,summarizePageElements} from './lib/page-element-evidence.mjs';
@@ -28,6 +30,7 @@ const footerContract=$=>{
 };
 const supporting=indexableSupportingPages(origin);
 const allowed=new Set([...rows.map(r=>'dist/'+r.route+'index.html'),'dist/search/index.html',...footerPages.map(p=>'dist/'+p.route+'index.html'),'dist/assets/search.js','dist/assets/search-engine.mjs','dist/assets/presentation.js','dist/assets/search-index.json','dist/assets/search-index.bin',...[...rows,...supporting].map(r=>'dist/'+cardPath(r))]);if((process.env.O4_PRODUCTION==='1'||process.env.O4_CANDIDATE==='1')&&origin==='https://k41x0.github.io'&&base==='/SEO-Playbook')for(const name of ['measurement-config.json','measurement-contract.mjs','measurement-browser.mjs','measurement-entry.mjs'])allowed.add('dist/assets/'+name);
+for(const name of [...referenceAssets,'references.js'])allowed.add('dist/assets/'+name);
 for(const f of files)if(!allowed.has(f)&&!/^dist\/(?:assets\/(?:site\.css|katex\/(?:katex\.min\.css|fonts\/[\w.-]+\.woff2))|sitemap(?:-[a-z0-9-]+)?\.xml|404\.html|\.nojekyll|robots\.txt)$/.test(f))add('publication-allowlist',f);
 for(const [url,r] of urls){
  const f=path.join('dist',r.route,'index.html');
@@ -87,6 +90,10 @@ for(const p of footerPages){
  if(p.route==='editorial-policy/'&&$('main h2').map((_,e)=>$(e).text()).get().join('|')!=='The Rules: Evidence Before Ego|Research Methodology & Source Standards|Evidence, Claims & Uncertainty|How Knowledge Gets Documented|Editorial Review & Fact-Checking|AI-Assisted Research & Content Development|Editorial Independence & Integrity|Corrections, Updates & Content Maintenance|Publication Scope & Content Maturity')add('editorial-policy-contract',file);
  for(const issue of inspectHead($,model).failures)add(issue,file);
 }
+try{
+ const p=prepareReferencePublication(sourceRows,...['reference-source-registry.json','reference-marker-review.json','reference-corpus.schema.json'].map(name=>fs.readFileSync(name,'utf8')));
+ checks.references=verifyReferencePublication(p,fs.readFileSync('dist/references/index.html','utf8'),name=>fs.readFileSync('dist/assets/'+name,'utf8'),base);
+}catch(e){add('reference-publication-contract','references',String(e));}
 const rawIndex=fs.readFileSync('dist/assets/search-index.json'),compressedIndex=fs.readFileSync('dist/assets/search-index.bin');
 try{if(!gunzipSync(compressedIndex).equals(rawIndex)||compressedIndex.length>=rawIndex.length)add('search-compressed-index','search')}catch(e){add('search-compressed-index','search',String(e))}
 checks.searchTransport={rawBytes:rawIndex.length,compressedBytes:compressedIndex.length};

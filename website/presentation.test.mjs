@@ -261,7 +261,7 @@ test('reviewed Arc Chapter discovery fails closed for missing or reordered inven
 });
 
 // Supporting pages are deliberately scoped; FAQ is retired pending demonstrated reader need.
-test('supporting navigation excludes the retired FAQ scaffold',()=>{assert.deepEqual(footerPages.map(p=>p.route),['editorial-policy/','about/','disclaimer/','ecosystem/','privacy-policy/']);});
+test('supporting navigation excludes the retired FAQ scaffold',()=>{assert.deepEqual(footerPages.map(p=>p.route),['references/','editorial-policy/','about/','disclaimer/','ecosystem/','privacy-policy/']);});
 
 test('contextual chapter links outside discovery preserve authored content without duplicating discovery',async()=>{
  const r=rows.find(t=>t.id==='domain:05'),chapter=topics(r).find(t=>t.id==='topic:05.4'),href=url(chapter),source=await renderContent(r);

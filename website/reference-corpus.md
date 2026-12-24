@@ -26,3 +26,7 @@ Generation writes the complete review candidate to ignored `evidence/reference-c
 ## Release boundary
 
 Use the read-only reference validation workflow for generation, integrity, regression and byte reproducibility. Public presentation/build integration is separate and requires the reviewed corpus, supporting-page indexability and rendered/accessibility acceptance. No private inputs, external source full text, source monitoring or ranking guarantee.
+
+## Public presentation and exports
+
+The reviewed corpus is the sole generated input to `/references/`, an eligible supporting resource outside the knowledge inventory. The build emits source/mapping artifacts, a manifest and the JSON schema under `dist/assets/`. Static source and citing-resource links work without JavaScript; the local filter is progressive enhancement. Publication validation regenerates and byte-compares artifacts and checks every rendered source and resource link. No private input or new runtime dependency is introduced.
