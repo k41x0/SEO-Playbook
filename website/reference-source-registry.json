@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0.0",
+  "status": "initial-reviewed-identity-seed; full corpus review pending",
+  "sources": [
+    {
+      "source_id": "SRC-000001",
+      "title": "Search Engine Optimization (SEO) Starter Guide",
+      "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+      "match_urls": [
+        "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+      ],
+      "authors": [
+        "Google"
+      ],
+      "publisher": "Google Search Central"
+    },
+    {
+      "source_id": "SRC-000002",
+      "title": "In-depth Guide to How Google Search Works",
+      "url": "https://developers.google.com/search/docs/fundamentals/how-search-works",
+      "match_urls": [
+        "https://developers.google.com/search/docs/fundamentals/how-search-works"
+      ],
+      "authors": [
+        "Google"
+      ],
+      "publisher": "Google Search Central"
+    },
+    {
+      "source_id": "SRC-000003",
+      "title": "Google Search Essentials",
+      "url": "https://developers.google.com/search/docs/essentials",
+      "match_urls": [
+        "https://developers.google.com/search/docs/essentials"
+      ],
+      "authors": [
+        "Google"
+      ],
+      "publisher": "Google Search Central"
+    }
+  ]
+}
