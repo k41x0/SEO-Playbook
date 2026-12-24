@@ -1,0 +1,43 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import http from 'node:http';
+import assert from 'node:assert/strict';
+import {chromium} from 'playwright';
+import AxeBuilder from '@axe-core/playwright';
+const base=process.env.BASE??'/SEO-Playbook',root=path.resolve('dist');
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.bin':'application/octet-stream'};
+const server=http.createServer((req,res)=>{
+ const pathname=new URL(req.url,'http://localhost').pathname;
+ if(!pathname.startsWith(base+'/')){res.writeHead(404);res.end();return}
+ let f=path.resolve(root,pathname.slice(base.length+1));
+ if(f!==root&&!f.startsWith(root+path.sep)){res.writeHead(403);res.end();return}
+ if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');
+ if(!fs.existsSync(f)){res.writeHead(404);res.end();return}
+ res.setHeader('Content-Type',mime[path.extname(f)]??'application/octet-stream');res.end(fs.readFileSync(f));
+});
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+let browser;const samples=[];
+try{
+ browser=await chromium.launch();
+ for(const width of [390,1280]){
+  const ctx=await browser.newContext({viewport:{width,height:844}});
+  try{
+   const page=await ctx.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+   await page.goto('http://127.0.0.1:'+server.address().port+base+'/search/?qa-profile=1');
+   const submit=async(scope,q)=>{await page.locator('#query').fill('');await page.locator('#search-kind').selectOption(scope);await page.locator('#query').fill(q);await page.locator('#search button[type=submit]').click();await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('results; showing')||document.querySelector('#status').textContent.startsWith('No matching'));};
+   await submit('resource','04.7');
+   assert.ok((await page.locator('#results li a').first().getAttribute('href')).includes('/information-retrieval/'));
+   const first=await page.locator('#results li a').first().textContent();assert.match(first,/BM25/i);
+   await submit('passage','"information retrieval"');assert.ok(await page.locator('#results li').count()>0);
+   const urls=await page.locator('#results li > a').evaluateAll(a=>a.map(x=>x.getAttribute('href')));assert.ok(urls.some(x=>x.includes('#')));assert.equal(new Set(urls.map(x=>x.split('#')[0])).size,urls.length);
+   await submit('reference','SRC-000001');assert.match(await page.locator('#results li a').first().getAttribute('href'),/#src-000001$/);
+   await submit('resource','zzzx-no-match-zzzx');assert.equal(await page.locator('#results li').count(),0);
+   await submit('resource','semantic');assert.ok(await page.locator('#results mark').count()>0);
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+   const axe=await new AxeBuilder({page}).analyze();assert.deepEqual(axe.violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>v.id),[]);
+   assert.deepEqual(errors,[]);
+   samples.push({width,resource:true,passage:true,reference:true,no_result:true,highlight:true,overflow:false,axe:axe.violations.map(v=>({id:v.id,impact:v.impact}))});
+  }finally{await ctx.close()}
+ }
+ fs.writeFileSync('evidence/structured-search/browser.json',JSON.stringify(samples,null,2)+'\n');console.log('SEARCH_BROWSER '+JSON.stringify(samples));
+}finally{await browser?.close();server.close()}

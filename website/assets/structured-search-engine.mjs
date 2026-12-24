@@ -1,0 +1,116 @@
+// SP-028 model-free, precomputed inverted retrieval. Existing document
+// tokenizer and BM25 weights are retained for baseline parity.
+import {tokenize} from './search-engine.mjs';
+export const WEIGHTS=Object.freeze({title:4,label:3,description:2,headings:2,text:1});
+const fields=Object.keys(WEIGHTS),cmp=(a,b)=>a<b?-1:a>b?1:0;
+const norm=s=>String(s??'').normalize('NFKC').toLowerCase();
+const own=(o,k)=>Object.hasOwn(o,k)?o[k]:undefined;
+const technical=s=>[...new Set(norm(s).match(/[\p{L}\p{N}]+(?:[._/=\-–][\p{L}\p{N}]+)+/gu)??[])];
+const exactKeys=r=>[r.id,...(/^(?:topic|domain):/.test(r.id)?[r.id.split(':')[1]]:[])].map(norm);
+export function buildIndex(records,kind){
+ if(!['resource','passage','reference'].includes(kind)||!Array.isArray(records)||new Set(records.map(r=>r.id)).size!==records.length)throw Error('Invalid search inventory');
+ const postings=Object.create(null),exact=Object.create(null),compoundPostings=Object.create(null);
+ const lengths=[],avg=Object.fromEntries(fields.map(f=>[f,0]));
+ for(let i=0;i<records.length;i++){
+  const r=records[i];if(typeof r.id!=='string'||!r.title||!r.url)throw Error('Invalid search record');
+  const row=[];
+  for(let fi=0;fi<fields.length;fi++){
+   const f=fields[fi],tokens=tokenize(r[f]),counts=new Map();
+   row.push(tokens.length);avg[f]+=tokens.length;
+   for(const token of tokens)counts.set(token,(counts.get(token)??0)+1);
+   for(const [token,tf] of counts){
+    const p=postings[token]??(postings[token]=fields.map(()=>[]));
+    p[fi].push(i,tf);
+   }
+  }
+  lengths.push(row);
+  for(const key of exactKeys(r))(exact[key]??(exact[key]=[])).push(i);
+  for(const t of technical(fields.map(f=>r[f]??'').join(' ')))(compoundPostings[t]??(compoundPostings[t]=[])).push(i);
+ }
+ for(const f of fields)avg[f]=avg[f]/Math.max(1,records.length)||1;
+ return {schema_version:'1.0.0',kind,records,lengths,avg,postings,exact,compoundPostings,vocabulary:Object.keys(postings).sort(cmp)};
+}
+const inArc=(r,arc)=>!arc||r.arc===arc||r.arcs?.includes(arc);
+const exactQuery=q=>norm(q).trim().match(/^(?:(?:chapter|arc)\s+|(?:topic|domain):)?(\d{2}(?:\.\d+)?)$/)?.[1]??norm(q).trim().match(/^src-\d{6,}$/)?.[0]??null;
+const phraseIn=(tokens,phrase)=>{
+ if(!phrase.length)return false;
+ for(let i=0;i+phrase.length<=tokens.length;i++)if(phrase.every((t,j)=>tokens[i+j]===t))return true;
+ return false;
+};
+export function rankIndexed(index,query,arc='',options={}){
+ const terms=[...new Set(tokenize(query))],phrase=terms.join(' '),n=index.records.length;
+ if(!terms.length)return [];
+ const quoted=options.legacy?[]:[...String(query).matchAll(/"([^"]+)"/g)].map(m=>tokenize(m[1])).filter(x=>x.length);
+ const number=options.legacy?String(query).trim().match(/^(?:(?:chapter|arc)\s+)?(\d{2}(?:\.\d+)?)$/i)?.[1]:exactQuery(query);
+ const exact=new Set(number?own(index.exact,number)??[]:[]);
+ const score=new Map();
+ const add=(i,v)=>{if(inArc(index.records[i],arc))score.set(i,(score.get(i)??0)+v)};
+ // Field/term accumulation order matches the legacy implementation exactly.
+ for(let fi=0;fi<fields.length;fi++){
+  const f=fields[fi],w=WEIGHTS[f];
+  for(const t of terms){
+   const list=own(index.postings,t)?.[fi];if(!list?.length)continue;
+   const df=list.length/2,idf=Math.log(1+(n-df+.5)/(df+.5));
+   for(let j=0;j<list.length;j+=2){
+    const i=list[j],tf=list[j+1],length=index.lengths[i][fi];
+    add(i,w*idf*tf*2.2/(tf+1.2*(.25+.75*length/index.avg[f])));
+   }
+  }
+ }
+ // Deliberately preserve the legacy title boost, including its substring
+ // behavior; explicit quoted phrases below use contiguous token matching.
+ if(terms.length>1)for(let i=0;i<n;i++)if(tokenize(index.records[i].title).join(' ').includes(phrase))add(i,5);
+ for(const i of exact)if(inArc(index.records[i],arc)&&!score.has(i))score.set(i,0);
+ const compounds=new Map();
+ if(!options.legacy)for(const t of technical(query))for(const i of own(index.compoundPostings,t)??[])compounds.set(i,(compounds.get(i)??0)+1);
+ return [...score].filter(([i,s])=>(s>0||exact.has(i))&&quoted.every(p=>fields.some(f=>phraseIn(tokenize(index.records[i][f]),p))))
+  .map(([i,s])=>({r:index.records[i],score:s,exact:exact.has(i),compoundMatches:compounds.get(i)??0,index:i}))
+  .sort((a,b)=>Number(b.exact)-Number(a.exact)||b.score-a.score||b.compoundMatches-a.compoundMatches||a.r.title.localeCompare(b.r.title)||a.index-b.index);
+}
+export function groupPassages(matches){
+ const seen=new Set(),out=[];
+ for(const m of matches){if(seen.has(m.r.resource_id))continue;seen.add(m.r.resource_id);out.push(m)}
+ return out;
+}
+export function prefixSuggestions(index,prefix,limit=6){
+ const q=norm(prefix).trim();if(!/^[\p{L}\p{N}]{2,32}$/u.test(q))return [];
+ const a=index.vocabulary;let lo=0,hi=a.length;
+ while(lo<hi){const mid=(lo+hi)>>1;if(a[mid]<q)lo=mid+1;else hi=mid}
+ const out=[];for(let i=lo;i<a.length&&a[i].startsWith(q)&&out.length<limit;i++)if(a[i]!==q)out.push(a[i]);return out;
+}
+// Optimal-string-alignment distance: insertion, deletion, substitution,
+// adjacent transposition; bounded by a conservative length policy.
+export function editDistance(a,b){
+ const x=Array.from(a),y=Array.from(b),d=Array.from({length:x.length+1},(_,i)=>Array(y.length+1).fill(i));
+ for(let j=0;j<=y.length;j++)d[0][j]=j;
+ for(let i=1;i<=x.length;i++)for(let j=1;j<=y.length;j++){
+  d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+Number(x[i-1]!==y[j-1]));
+  if(i>1&&j>1&&x[i-1]===y[j-2]&&x[i-2]===y[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);
+ }
+ return d[x.length][y.length];
+}
+export function typoSuggestions(index,query,limit=6){
+ const q=norm(query).trim();if(!/^\p{L}{4,32}$/u.test(q)||own(index.postings,q))return [];
+ const len=Array.from(q).length,max=len<8?1:2,found=[];
+ for(const t of index.vocabulary){
+  if(!/^\p{L}{4,34}$/u.test(t)||Math.abs(Array.from(t).length-len)>max)continue;
+  const distance=editDistance(q,t);if(distance<=max)found.push({t,distance});
+ }
+ return found.sort((a,b)=>a.distance-b.distance||cmp(a.t,b.t)).slice(0,limit).map(x=>x.t);
+}
+export function snippetParts(record,query){
+ const body=String(record.text||record.description||'').replace(/\s+/g,' ').trim();
+ const terms=new Set(tokenize(query)),matches=[];
+ // Locate original UTF-16 offsets; never use normalized-string offsets
+ // to slice authored text. NFKC matching is per token.
+ for(const m of body.matchAll(/[\p{L}\p{N}]+(?:\.[0-9]+)*/gu))if(tokenize(m[0]).some(t=>terms.has(t)))matches.push([m.index,m.index+m[0].length]);
+ const start=Math.max(0,(matches[0]?.[0]??0)-65),end=Math.min(body.length,start+240),out=[];
+ let cursor=start;if(start)out.push({text:'…',match:false});
+ for(const [a,b] of matches){
+  if(a<start||b>end)continue;
+  if(a>cursor)out.push({text:body.slice(cursor,a),match:false});
+  out.push({text:body.slice(a,b),match:true});cursor=b;
+ }
+ if(cursor<end)out.push({text:body.slice(cursor,end),match:false});
+ if(end<body.length)out.push({text:'…',match:false});return out;
+}
