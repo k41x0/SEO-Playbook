@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {buildReferenceCorpus,assertCorpusIntegrity,renderReferencePreview} from './lib/reference-corpus.mjs';
+import {buildReferenceCorpus,assertCorpusIntegrity,assertCorpusReady,renderReferencePreview} from './lib/reference-corpus.mjs';
 const empty={schema_version:'1.0.0',sources:[]};
 const make=(body,id='topic:01.1',f='01-Test/01.1-Test.md')=>({id,f,body,type:'topic',title:'Test',route:'test/test/'});
 test('numbered entries retain multi-source and internal targets, exact URL and dates',()=>{
@@ -74,4 +74,21 @@ test('reviewed non-citation exclusions are exact and revision-bound',()=>{
   const d=assertCorpusIntegrity(buildReferenceCorpus([r],empty,review));
   assert.equal(d.counts.excluded_non_citation_markers,1);assert.equal(d.counts.unresolved_markers,0);
   assert.throws(()=>buildReferenceCorpus([{...r,body:r.body+'Changed\n'}],empty,review),/Stale or unused/);
+});
+
+test('reviewed identity gate rejects new titles or formal reuse of excluded context',()=>{
+  const registry={schema_version:'1.0.0',status:'reviewed-citation-inventory',sources:[{source_id:'SRC-000001',title:'A',url:'https://example.org/a',match_urls:['https://example.org/a'],observed_titles_by_url:{'https://example.org/a':['A']}}],excluded_contextual_urls:[{url:'https://example.org/example',titles:[],disposition:'illustrative_example_url',reason:'Illustration'}]};
+  const r=make('# Test\n\nClaim [1]. See https://example.org/example.\n\n## References\n\n1. [A](https://example.org/a).\n');
+  const c=assertCorpusReady(buildReferenceCorpus([r],registry));
+  assert.equal(c.counts.reviewed_non_source_context_urls,1);
+  assert.equal(c.counts.source_review_items,0);
+  assert.throws(()=>assertCorpusReady(buildReferenceCorpus([{...r,body:r.body.replace('[A]','[New title]')}],registry)),/review is incomplete/);
+  assert.throws(()=>assertCorpusReady(buildReferenceCorpus([{...r,body:r.body+'2. https://example.org/example\n'}],registry)),/review is incomplete/);
+});
+test('numbered reference mapping identity survives preceding prose changes',()=>{
+  const r=make('# Test\n\nClaim [1].\n\n## References\n\n1. [A](https://example.org/a).\n');
+  const before=buildReferenceCorpus([r],empty);
+  const after=buildReferenceCorpus([{...r,body:r.body.replace('Claim','Longer preceding prose. Claim')}],empty);
+  assert.equal(before.reference_mappings[0].reference_id,after.reference_mappings[0].reference_id);
+  assert.notEqual(before.resources[0].resource_revision,after.resources[0].resource_revision);
 });

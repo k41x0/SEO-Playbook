@@ -2,15 +2,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {rows,base,origin} from './lib/inventory.mjs';
-import {buildReferenceCorpus,assertCorpusIntegrity,renderReferencePreview} from './lib/reference-corpus.mjs';
+import {buildReferenceCorpus,assertCorpusIntegrity,assertCorpusReady,renderReferencePreview} from './lib/reference-corpus.mjs';
 const output='evidence/reference-corpus';
 const args=process.argv.slice(2);
-if(args.some(x=>!['--check'].includes(x))||args.length>1)throw Error('Usage: node generate-reference-corpus.mjs [--check]');
+if(args.some(x=>!['--check','--require-ready'].includes(x))||new Set(args).size!==args.length)throw Error('Usage: node generate-reference-corpus.mjs [--check] [--require-ready]');
 const registry=JSON.parse(fs.readFileSync('reference-source-registry.json','utf8'));
 const reviewPolicy=JSON.parse(fs.readFileSync('reference-marker-review.json','utf8'));
 const corpus=assertCorpusIntegrity(buildReferenceCorpus(rows,registry,reviewPolicy));
 const source_commit=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
 if(corpus.review.resource_issues.some(x=>x.kind==='prohibited_link'))throw Error('Restricted URL detected; do not generate artifacts');
+if(args.includes('--require-ready'))assertCorpusReady(corpus);
 const snapshot={...corpus,source_commit};
 const outputs={
   'corpus.json':JSON.stringify(snapshot,null,2)+'\n',
