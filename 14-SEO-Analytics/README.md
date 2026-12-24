@@ -138,7 +138,7 @@ Domain 14 is the general measurement and interpretation layer connecting special
 
 ## Global Concept Registry
 
-The architecture reuses the existing registry anchor **GC-031** for Domain 14's general advanced SEO analytics and reporting scope. Its canonical owner is Domain 14; current ownership status and topic-level mappings are maintained in the k41-core Global Concept Registry. No new global concept IDs were required for the ten-topic corpus or the scoped editorial corrections.
+This Arc covers general advanced SEO analytics and reporting. The ten Chapters retain their respective measurement, diagnosis, reporting, and evaluation responsibilities.
 
 ## Development Sequence
 

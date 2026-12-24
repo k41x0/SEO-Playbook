@@ -12,10 +12,9 @@ const blob=s=>crypto.createHash('sha1').update('blob '+Buffer.byteLength(s)+'\0'
 const json=x=>JSON.stringify(x,null,2)+'\n';
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
 const restricted=/(?:K41-Origin|k41x0)\/k41-core|concept-registry\.md|\bGC-\d{3}\b/i;
-const restrictedReview=JSON.parse(fs.readFileSync('granular-restricted-review.json','utf8'));
 const inputNames=['reference-source-registry.json','reference-marker-review.json','reference-corpus.schema.json'];
 const schemaName='granular-knowledge.schema.json';
-const implementationNames=['granular-restricted-review.json','lib/granular-core.mjs','lib/content.mjs','lib/inventory.mjs','lib/identity.mjs','lib/reference-corpus.mjs','lib/reference-publication.mjs','generate-granular-knowledge.mjs','package-lock.json','identity.json',schemaName];
+const implementationNames=['lib/granular-core.mjs','lib/content.mjs','lib/inventory.mjs','lib/identity.mjs','lib/reference-corpus.mjs','lib/reference-publication.mjs','generate-granular-knowledge.mjs','package-lock.json','identity.json',schemaName];
 const args=process.argv.slice(2);
 if(args.length>1||args.some(x=>x!=='--check'))throw Error('Usage: node generate-granular-knowledge.mjs [--check]');
 const inputs=inputNames.map(n=>fs.readFileSync(n,'utf8'));
@@ -29,7 +28,6 @@ const group=records=>{
  for(const x of records){if(!out.has(x.resource_id))throw Error('Unknown resource in reference corpus');out.get(x.resource_id).push(x)}
  return out;
 };
-if(!Array.isArray(restrictedReview.blocks)||restrictedReview.blocks.some(x=>!byResource.has(x.resource_id)))throw Error('Invalid restricted block review');
 const markers=group(corpus.citation_marker_audit),mappings=group(corpus.reference_mappings),excluded=group(corpus.excluded_non_citation_markers);
 const artifacts=new Map(),resources={},sectionRoutes={},passageRoutes={},sourceRoutes={},counts={resources:0,sections:0,passages:0,source_blocks:0,omitted_blocks:0,citation_markers:0,citation_occurrences:0,reference_links:0,oversize_atomic_passages:0};
 for(const row of [...rows].sort((a,b)=>cmp(a.id,b.id))){
@@ -41,7 +39,7 @@ for(const row of [...rows].sort((a,b)=>cmp(a.id,b.id))){
  if(!observed||observed.source!==source)throw Error('Renderer/parser mismatch: '+row.id);
  const anchors=new Map();
  for(const e of $('[id]').toArray()){const id=$(e).attr('id');anchors.set(id,(anchors.get(id)??0)+1)}
- const record=representResource({resource:r,body:row.body,normalized:source,tree,headings:observed.headings,anchorExists:a=>anchors.get(a)===1,markers:markers.get(row.id),mappings:mappings.get(row.id),excluded:excluded.get(row.id),hash,origin,base,restrictedReview:restrictedReview.blocks.filter(x=>x.resource_id===row.id)});
+ const record=representResource({resource:r,body:row.body,normalized:source,tree,headings:observed.headings,anchorExists:a=>anchors.get(a)===1,markers:markers.get(row.id),mappings:mappings.get(row.id),excluded:excluded.get(row.id),hash,origin,base});
  const file='resources/'+row.id.replace(':','-')+'.json';
  const body=json(record);
  if(restricted.test(body))throw Error('Restricted data in '+file);

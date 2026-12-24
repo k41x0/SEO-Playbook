@@ -14,4 +14,6 @@ SP-027 marker occurrences resolve to each exact reference mapping, including mul
 
 Phase 4 candidate integration does not authorize public artifact deployment or Phase 5 ranking changes. Full corpus execution, independent schema validation, rendered-anchor parity across all resources and fixture execution in the locked environment remain acceptance checks. Phase 5 consumes the public-derived shards only after these checks. Private ingestion/enrichment remains deferred under SP-028.
 
-Restricted governance blocks already present in authored public Markdown require a revision- and line-bound review disposition before omission. The generator fails on unreviewed restricted text; omissions carry locators only, not copied private identifiers. This is not an editorial correction or a claim that the original public source has been sanitized.
+### Public-boundary remediation candidate
+
+Full AST scan identified six authored blocks already carrying private registry identifiers. The branch removes only those internal identifiers and replaces the Arc 14 governance paragraph with its public scope summary. All heading anchors, citations and technical explanations remain intact. This candidate source correction is subject to owner review; original authority and private ownership records remain unchanged. The granular output continues to reject restricted patterns rather than omit technical blocks or weaken raw source integrity. Public source revisions change for the six affected resources; recheck source pins at private enrichment.
