@@ -126,7 +126,7 @@
    const field=search.querySelector('input'),submit=search.querySelector('button[type=submit]');
    const launch=document.createElement('button');launch.type='button';launch.className='global-search-trigger';launch.dataset.globalSearchTrigger='';
    launch.setAttribute('aria-haspopup','dialog');launch.setAttribute('aria-keyshortcuts','Control+K Meta+K /');
-   launch.setAttribute('aria-label','Search the Playbook');
+   // Use the visible label as the button's accessible name; the shortcut is decorative.
    const label=document.createElement('span');label.textContent='Search for anything...';
    const hint=document.createElement('kbd');hint.textContent='/';hint.setAttribute('aria-hidden','true');
    launch.append(label,hint);launch.addEventListener('click',()=>void open('',launch));

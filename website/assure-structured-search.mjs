@@ -27,7 +27,13 @@ try{
    await page.goto(origin+'/');
    assert.equal(await page.locator('#global-search-overlay[open]').count(),0);
    const hero=page.locator('#home-search');assert.ok(await hero.evaluate(e=>Math.abs(e.getBoundingClientRect().width-e.parentElement.getBoundingClientRect().width)<2));
-   await hero.locator('[data-global-search-trigger]').click();await page.locator('#global-search-overlay[open] input').waitFor();assert.equal(new URL(page.url()).pathname,base+'/');
+   // Catch label-in-name violations on the closed homepage, not only inside the modal.
+   const heroTrigger=hero.getByRole('button',{name:'Search for anything...',exact:true});
+   await heroTrigger.waitFor({state:'visible'});
+   if(width===1280)await page.locator('.top-search').getByRole('button',{name:'Search for anything...',exact:true}).waitFor({state:'visible'});
+   const homeAxe=await new AxeBuilder({page}).analyze();
+   assert.deepEqual(homeAxe.violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)})),[]);
+   await heroTrigger.click();await page.locator('#global-search-overlay[open] input').waitFor();assert.equal(new URL(page.url()).pathname,base+'/');
    await page.locator('#global-search-overlay input').press('Escape');await page.waitForFunction(()=>!new URL(location.href).searchParams.has('search-overlay-open'));
    await page.keyboard.press('/');await page.locator('#global-search-overlay[open] input').waitFor();assert.equal(await page.evaluate(()=>document.activeElement===document.querySelector('#global-search-overlay input')),true);
    await page.locator('#global-search-overlay input').press('Escape');await page.waitForFunction(()=>!new URL(location.href).searchParams.has('search-overlay-open'));
