@@ -30,7 +30,7 @@ const footerContract=$=>{
 };
 const supporting=indexableSupportingPages(origin);
 const allowed=new Set([...rows.map(r=>'dist/'+r.route+'index.html'),'dist/search/index.html',...footerPages.map(p=>'dist/'+p.route+'index.html'),'dist/assets/search.js','dist/assets/search-engine.mjs','dist/assets/presentation.js','dist/assets/search-index.json','dist/assets/search-index.bin',...[...rows,...supporting].map(r=>'dist/'+cardPath(r))]);if((process.env.O4_PRODUCTION==='1'||process.env.O4_CANDIDATE==='1')&&origin==='https://k41x0.github.io'&&base==='/SEO-Playbook')for(const name of ['measurement-config.json','measurement-contract.mjs','measurement-browser.mjs','measurement-entry.mjs'])allowed.add('dist/assets/'+name);
-for(const name of [...referenceAssets,'references.js'])allowed.add('dist/assets/'+name);
+for(const name of [...referenceAssets,'references.js',...(process.env.SP028_LEGACY==='1'?[]:['search-redirect.js'])])allowed.add('dist/assets/'+name);
 if(fs.existsSync('dist/assets/structured-search-manifest.json'))for(const name of ['structured-discovery.json','structured-discovery.bin','structured-resource.json','structured-resource.bin','structured-passage.json','structured-passage.bin','structured-reference.json','structured-reference.bin','structured-search-manifest.json','structured-search-engine.mjs','structured-search.js','structured-search-transport.mjs','structured-search-overlay.js'])allowed.add('dist/assets/'+name);
 for(const f of files)if(!allowed.has(f)&&!/^dist\/(?:assets\/(?:site\.css|katex\/(?:katex\.min\.css|fonts\/[\w.-]+\.woff2))|sitemap(?:-[a-z0-9-]+)?\.xml|404\.html|\.nojekyll|robots\.txt)$/.test(f))add('publication-allowlist',f);
 for(const [url,r] of urls){
@@ -75,9 +75,8 @@ for(const [url,r] of urls){
  checks.mathStylesheetPages=(checks.mathStylesheetPages||0)+Number(mathCss);
 }
 const searchHtml=load(fs.readFileSync('dist/search/index.html','utf8'));if(searchHtml('meta[name=robots]').attr('content')!=='noindex')add('search-indexability','search');
-if(!footerContract(searchHtml))add('footer-navigation-contract','search');
-if(!utilityContract(searchHtml))add('utility-contract','search');for(const issue of inspectHead(searchHtml).failures)add(issue,'search');
-if(fs.existsSync('dist/404.html')){const errorHtml=load(fs.readFileSync('dist/404.html','utf8'));if(!footerContract(errorHtml))add('footer-navigation-contract','404');if(!utilityContract(errorHtml))add('utility-contract','404');for(const issue of inspectHead(errorHtml).failures)add(issue,'404')}
+if(process.env.SP028_LEGACY==='1'){if(!footerContract(searchHtml))add('footer-navigation-contract','search');if(!utilityContract(searchHtml))add('utility-contract','search');for(const issue of inspectHead(searchHtml).failures)add(issue,'search')}else if(searchHtml('form,#search,#results').length||searchHtml('script[src="'+base+'/assets/search-redirect.js"]').length!==1)add('retired-search-route-contract','search');
+ if(fs.existsSync('dist/404.html')){const errorHtml=load(fs.readFileSync('dist/404.html','utf8'));if(!footerContract(errorHtml))add('footer-navigation-contract','404');if(!utilityContract(errorHtml))add('utility-contract','404');for(const issue of inspectHead(errorHtml).failures)add(issue,'404')}
 for(const p of footerPages){
  const file='dist/'+p.route+'index.html';
  if(!fs.existsSync(file)){add('missing-supporting-page',file);continue}
@@ -102,7 +101,7 @@ if(fs.existsSync('dist/assets/structured-search-manifest.json')){
  try{const sm=JSON.parse(fs.readFileSync('dist/assets/structured-search-manifest.json','utf8'));
  for(const [name,meta] of Object.entries(sm.artifacts)){if(!/^structured-[a-z-]+\.(?:json|bin|mjs|js)$/.test(name))throw Error('Invalid artifact name');const bytes=fs.readFileSync('dist/assets/'+name);if(bytes.length!==meta.bytes||crypto.createHash('sha256').update(bytes).digest('hex')!==meta.sha256)throw Error('Artifact hash mismatch '+name)}
  for(const scope of ['resource','passage','reference','discovery'])if(!gunzipSync(fs.readFileSync('dist/assets/structured-'+scope+'.bin')).equals(fs.readFileSync('dist/assets/structured-'+scope+'.json')))throw Error('Search transport mismatch '+scope);
- if(searchHtml('#search-kind').length!==1||searchHtml('#search-completions').length!==1)throw Error('Search UI missing');
+ if(!fs.existsSync('dist/assets/structured-search-overlay.js')||!fs.existsSync('dist/assets/structured-search-transport.mjs'))throw Error('Overlay UI missing');
  checks.structuredSearch=sm.counts;
  }catch(e){add('structured-search-contract','search',String(e))}
 }else if(process.env.SP028_LEGACY!=='1')add('structured-search-missing','search');
@@ -145,7 +144,7 @@ const server=http.createServer((req,res)=>{let u=new URL(req.url,'http://localho
 await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
 try{browser=await chromium.launch({headless:true});checks.browser=[];for(const url of browserUrls){
  const context=await browser.newContext({viewport:{width:390,height:844},javaScriptEnabled:true});const page=await context.newPage();await page.goto('http://127.0.0.1:'+server.address().port+url);const axe=await new AxeBuilder({page}).analyze();const metrics=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth,resources:performance.getEntriesByType('resource').map(x=>({name:x.name,bytes:x.encodedBodySize})),main:!!document.querySelector('main')?.textContent.trim()}));const nojs=await browser.newContext({javaScriptEnabled:false});const np=await nojs.newPage();await np.goto('http://127.0.0.1:'+server.address().port+url);const nojsMain=await np.locator('main').textContent();checks.browser.push({url,violations:axe.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.length})),metrics,nojsMain:!!nojsMain?.trim()});await nojs.close();await context.close();
- } const sp=await browser.newPage();await sp.goto('http://127.0.0.1:'+server.address().port+base+'/search/');await sp.locator('#query').fill('semantic');await sp.locator('#search button').click();await sp.locator('#results a').first().waitFor({timeout:10000});checks.search=true;await sp.close();}catch(e){add('browser-test-error',mode,String(e))}finally{await browser?.close();server.close()}
+ } const sp=await browser.newPage();if(process.env.SP028_LEGACY==='1'){await sp.goto('http://127.0.0.1:'+server.address().port+base+'/search/');await sp.locator('#query').fill('semantic');await sp.locator('#search button').click();await sp.locator('#results a').first().waitFor({timeout:10000})}else{await sp.goto('http://127.0.0.1:'+server.address().port+base+'/?search-overlay-open=true');await sp.locator('#global-search-overlay input').fill('semantic');await sp.locator('.search-overlay-option[href]').first().waitFor({timeout:15000})}checks.search=true;await sp.close();}catch(e){add('browser-test-error',mode,String(e))}finally{await browser?.close();server.close()}
 for(const b of checks.browser||[]){if(!b.nojsMain)add('nojs-main',b.url);if(b.metrics.overflow)add('mobile-overflow',b.url);for(const v of b.violations)if(['critical','serious'].includes(v.impact))add('accessibility-'+v.id,b.url,v.nodes);}
 if(!checks.browser?.length||JSON.stringify(checks.browser.map(b=>b.url))!==JSON.stringify(browserUrls)||checks.search!==true)add('browser-coverage',mode);
 const counts={};for(const i of issues)counts[i.type]=(counts[i.type]||0)+1;
