@@ -50,7 +50,7 @@ try{
    // Exercise module-relative transport from a nested Chapter, not just /search/.
    const chapter=await page.locator('#results > li > a').first().getAttribute('href');
    await page.goto(new URL(chapter,origin+'/').href);
-   if(width<768)await page.locator('.mobile-search-control summary').click();else await page.locator('.top-search input').click();
+   if(width<768)await page.locator('.mobile-search-control summary').click();else await page.locator('.top-search [data-global-search-trigger]').click();
    const dialog=page.locator('#global-search-overlay');await dialog.waitFor({state:'visible'});
    const overlayInput=dialog.locator('input');await overlayInput.fill('04.7');
    const hit=dialog.locator('.search-overlay-option[href]').first();await hit.waitFor({state:'visible',timeout:15000});assert.match(await hit.textContent(),/BM25/i);
@@ -58,7 +58,7 @@ try{
    await overlayInput.press('ArrowDown');assert.ok(await overlayInput.getAttribute('aria-activedescendant'));
    assert.equal(await dialog.evaluate(e=>e.scrollWidth>e.clientWidth),false);
    const overlayAxe=await new AxeBuilder({page}).analyze();assert.deepEqual(overlayAxe.violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>v.id),[]);
-   await overlayInput.press('Escape');await dialog.waitFor({state:'hidden'});assert.equal(await page.evaluate(()=>new URL(location.href).searchParams.has('search-overlay-open')),false);
+   await overlayInput.press('Escape');await dialog.waitFor({state:'hidden'});await page.waitForFunction(()=>!new URL(location.href).searchParams.has('search-overlay-open'));
    await page.goto(origin+'/?search-overlay-open=true&search-overlay-input=BM25');await page.locator('#global-search-overlay[open] .search-overlay-option[href]').first().waitFor({timeout:15000});
    assert.equal(await page.evaluate(()=>new URL(location.href).searchParams.has('search-overlay-input')),false);
    await page.locator('#search-overlay-view-all').click();await page.waitForURL(u=>u.pathname.endsWith('/search/'));await page.locator('#results > li > a').first().waitFor({timeout:15000});
