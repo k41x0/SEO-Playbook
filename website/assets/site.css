@@ -1712,7 +1712,10 @@ html{scroll-padding-top:var(--docs-scroll-offset,1rem)}
 .search-overlay-input::-webkit-search-cancel-button{display:none}
 .search-overlay-icon-button{flex:none;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--muted);cursor:pointer}
 .search-overlay-icon-button:hover{background:var(--selected);color:var(--text)}
+.search-overlay-clear{color:var(--muted)}
+.search-overlay-close{border:1px solid var(--border);background:var(--canvas);color:var(--text)}
 .search-overlay-header .search-overlay-icon-button+button{margin-inline-start:-12px}
+.search-overlay-icon-button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .search-overlay-status{margin:0;color:var(--muted);font-size:14px;flex:none}
 .search-overlay-listbox{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;gap:14px}
 .search-overlay-scroller{min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable;padding:0 4px}
@@ -1755,9 +1758,11 @@ html{scroll-padding-top:var(--docs-scroll-offset,1rem)}
 :is(body,.page-root) .top-search.search-trigger-enhanced .global-search-trigger:hover{border-color:var(--blue);background:var(--selected)}
 .page-root .hero-search.search-trigger-enhanced{cursor:pointer}
 
-/* Lightweight controls keep all retrieval scopes in the same dialog. */
-.search-overlay-controls{display:flex;gap:.5rem;flex:none;min-width:0}
-.search-overlay-controls select{min-width:0;max-width:60%;padding:.35rem .5rem;background:var(--canvas);color:var(--text);border:1px solid var(--border);border-radius:6px;font:inherit;font-size:.85rem}
+/* Atlas branding is informational; no public AI answering service is connected. */
+.search-overlay-atlas{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;flex-wrap:wrap;flex:none;padding:.25rem 0}
+.search-overlay-atlas-title{font-size:1rem;font-weight:650;color:var(--text)}
+.search-overlay-atlas-note{font-size:.75rem;color:var(--muted)}
+.search-overlay-help{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .search-overlay-context{display:block;color:var(--muted);font-weight:400;font-size:.8rem;line-height:1.5;margin-top:.25rem}
 .search-overlay button.search-overlay-all{background:transparent;border:0;color:var(--blue);cursor:pointer;text-align:left}
 
@@ -1766,7 +1771,6 @@ html{scroll-padding-top:var(--docs-scroll-offset,1rem)}
 /* The search launch target occupies the whole homepage search bar. */
 .page-root #home-search{position:relative;width:100%;max-width:100%;min-width:0;margin-inline:0}
 .page-root #home-search.search-trigger-enhanced{padding:0;gap:0}
-.page-root #home-search.search-trigger-enhanced>svg{position:absolute;left:1rem;top:50%;transform:translateY(-50%);pointer-events:none}
-.page-root #home-search.search-trigger-enhanced .global-search-trigger{flex:1 1 auto;min-width:0;min-height:3.25rem;padding:.75rem 1rem .75rem 3rem;font-size:1.05rem}
+.page-root #home-search.search-trigger-enhanced .global-search-trigger{flex:1 1 auto;min-width:0;min-height:3.25rem;padding:.75rem 1rem;font-size:1.05rem}
 :is(body,.page-root) .top-search.search-trigger-enhanced .global-search-trigger{flex:1 1 auto;min-width:0}
 .global-search-trigger:focus-visible{outline:2px solid var(--blue);outline-offset:2px}

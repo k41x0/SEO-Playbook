@@ -149,6 +149,8 @@ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='do
    assert.equal($('header .top-search').attr('aria-label'),'Search from navigation');
    assert.equal($('.knowledge-content>h2').first().text(),'Understand Search. Question the Noise.');
    const heroSearch=$('#home-search');
+   assert.equal(heroSearch.find('svg').length,0);
+   assert.equal($('header .top-search input').attr('placeholder'),'Search or ask k41 Atlas');
    assert.equal(heroSearch.length,1);
    assert.equal(heroSearch.attr('action'),url(rows[0])+'search/');
    assert.equal(heroSearch.attr('aria-label'),'Search the Playbook');
