@@ -123,13 +123,13 @@ assert.ok(groupPassages(rankIndexed(indices.passage,'BM25')).length);
 const timingQueries=['BM25','semantic search','robots.txt','HTTP/2','TF-IDF','heading hierarchy','search intent','ranking','canonicalization','retrieval'];
 const measure=fn=>{const samples=[];for(let i=0;i<5;i++){const t=performance.now();for(let j=0;j<10;j++)for(const q of timingQueries)fn(q);samples.push((performance.now()-t)/(10*timingQueries.length))}return samples.sort((a,b)=>a-b)[2]};
 const report={wire:wireStats,scope:'deterministic parity/coverage and local Node microbenchmark, not judged relevance or browser latency',parity_cases:parity,exact_resources:exact,exact_references:sourceRecords.length,index:indexManifest,legacy_gzip_bytes:fs.statSync('dist/assets/search-index.bin').size,node_median_ms_per_query:{legacy:measure(q=>rank(old,q)),inverted:measure(q=>rankIndexed(indices.resource,q,'',{legacy:true}))}};
-const file='dist/search/index.html';
+const file='evidence/structured-search/standalone-control.html';
 const evidenceDir='evidence/structured-search';
 if(!check)fs.mkdirSync(evidenceDir,{recursive:true});
-let html=fs.readFileSync(file,'utf8');
+let html=fs.readFileSync(evidenceDir+'/legacy-search.html','utf8').replace(' data-search-overlay','');
 const selectMarkup='<div id="search-completions" role="group" aria-label="Autocomplete suggestions" hidden></div><p id="search-completion-status" role="status"></p><label for="search-kind">Search scope</label><select id="search-kind"><option value="resource">Chapters and Arcs</option><option value="passage">Sections and passages</option><option value="reference">Reference sources</option></select>';
 if(!html.includes('id="search-kind"')){
- if(!check)fs.writeFileSync(evidenceDir+'/legacy-search.html',html);
+ // Standalone controls are local benchmark fixtures only; never published.
  assert.ok(html.includes('<label for="arc-filter">'));assert.ok(html.includes('<p id="status" role="status"></p>'));
  html=html.replace('id="query" type="search"','id="query" type="search" autocomplete="off" aria-controls="search-completions"').replace('<label for="arc-filter">',selectMarkup+'<label for="arc-filter">').replace('<p id="status" role="status"></p>','<p id="status" role="status"></p><div id="search-suggestions" role="group" aria-label="Suggested search terms"></div>').replace('src="'+base+'/assets/search.js"','src="'+base+'/assets/structured-search.js"');
 }
