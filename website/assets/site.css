@@ -1747,3 +1747,9 @@ html{scroll-padding-top:var(--docs-scroll-offset,1rem)}
 .global-search-trigger kbd{flex:none;padding:0 .4rem;border:1px solid var(--border);border-radius:4px;color:var(--muted);font:inherit;font-size:.8rem}
 :is(body,.page-root) .top-search.search-trigger-enhanced .global-search-trigger:hover{border-color:var(--blue);background:var(--selected)}
 .page-root .hero-search.search-trigger-enhanced{cursor:pointer}
+
+/* Lightweight controls keep all retrieval scopes in the same dialog. */
+.search-overlay-controls{display:flex;gap:.5rem;flex:none;min-width:0}
+.search-overlay-controls select{min-width:0;max-width:60%;padding:.35rem .5rem;background:var(--canvas);color:var(--text);border:1px solid var(--border);border-radius:6px;font:inherit;font-size:.85rem}
+.search-overlay-context{display:block;color:var(--muted);font-weight:400;font-size:.8rem;line-height:1.5;margin-top:.25rem}
+.search-overlay button.search-overlay-all{background:transparent;border:0;color:var(--blue);cursor:pointer;text-align:left}
