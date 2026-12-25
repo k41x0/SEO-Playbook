@@ -8,13 +8,16 @@ if(workspace){
  const split=value=>value.split(' ').filter(Boolean);
  const rows=groups.flatMap(group=>[...group.querySelectorAll('[data-reference-source]')].map(el=>({el,group,list:group.querySelector('.reference-list'),arcs:split(el.dataset.referenceArcs),resources:split(el.dataset.referenceResources),websites:split(el.dataset.referenceWebsites),type:el.dataset.referenceType,formal:Number(el.dataset.referenceFormal)})));
  const originalOrder=new Map(rows.map((r,i)=>[r.el,i]));
+ let appliedSort='az';
  function resourceOptions(){
+  if(arc.value&&resource.value&&resource.selectedOptions[0]?.dataset.arc!==arc.value)resource.value='';
   for(const opt of resource.options){const available=!opt.value||!arc.value||opt.dataset.arc===arc.value;opt.hidden=!available;opt.disabled=!available;}
   if(resource.selectedOptions[0]?.disabled)resource.value='';
  }
  function apply(){
   resourceOptions();
   const byCitation=sort.value==='cited',descending=sort.value==='za';
+  if(sort.value!==appliedSort){
   if(byCitation){
    const ordered=[...rows].sort((a,b)=>b.formal-a.formal||originalOrder.get(a.el)-originalOrder.get(b.el));
    for(const row of ordered)ranked.append(row.el);
@@ -25,6 +28,8 @@ if(workspace){
    const orderedGroups=descending?[...groups.filter(g=>g.dataset.referenceGroup!=='Other')].reverse().concat(groups.filter(g=>g.dataset.referenceGroup==='Other')):groups;
    for(const group of orderedGroups){results.insertBefore(group,ranked);alphabet.querySelector('ul').append(letters.get(group.dataset.referenceGroup));}
    ranked.hidden=true;
+  }
+  appliedSort=sort.value;
   }
   let visible=0;const groupCounts=new Map();
   for(const row of rows){
@@ -54,7 +59,7 @@ if(workspace){
    const button=e.target.closest('[data-reference-copy]');if(!button)return;
    const id=button.closest('[data-reference-source]').id;
    const url=new URL(location.href);url.search='';url.hash=id;
-   try{await navigator.clipboard.writeText(url.href);copyStatus.textContent='Link copied to '+id.toUpperCase()+'.';}
+   try{await navigator.clipboard.writeText(url.href);button.textContent='Copied';copyStatus.textContent='Link copied to '+id.toUpperCase()+'.';setTimeout(()=>{button.textContent='Copy link';},1800);}
    catch{copyStatus.textContent='Unable to copy. Use the source permalink instead.';}
   });
  }
