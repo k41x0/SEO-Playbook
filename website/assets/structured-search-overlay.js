@@ -11,7 +11,7 @@ const icon=(name)=>{
 };
 const element=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
 const button=(cls,label,glyph)=>{const b=element('button',cls);b.type='button';b.setAttribute('aria-label',label);b.append(icon(glyph));return b};
-export function createSearchOverlay(onClose){
+export function createSearchOverlay(onClose,onNavigate){
  const dialog=element('dialog','search-overlay');dialog.id='global-search-overlay';dialog.setAttribute('aria-label','Search SEO Playbook');
  const frame=element('div','search-overlay-frame'),header=element('div','search-overlay-header');
  const input=element('input','search-overlay-input');input.type='search';input.maxLength=300;input.placeholder='Search for anything...';input.autocomplete='off';input.setAttribute('aria-label','Search the Playbook');input.setAttribute('role','combobox');input.setAttribute('aria-autocomplete','list');input.setAttribute('aria-controls','global-search-options');input.setAttribute('aria-expanded','false');
@@ -33,7 +33,11 @@ export function createSearchOverlay(onClose){
  function group(label){const g=element('div','search-overlay-group');g.setAttribute('role','group');g.setAttribute('aria-label',label);const h=element('div','search-overlay-heading',label);h.setAttribute('aria-hidden','true');g.append(h);scroller.append(g);return g}
  function row(g,id,title,glyph,href){
   const e=element(href?'a':'button','search-overlay-option');e.id=id;e.setAttribute('role','option');e.setAttribute('aria-selected','false');e.tabIndex=-1;
-  if(href)e.href=href;else e.type='button';
+  if(href){e.href=href;e.addEventListener('click',event=>{
+   if(event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return;
+   event.preventDefault();const target=new URL(e.href,location.href);
+   onNavigate(target);
+  })}else e.type='button';
   e.append(element('span','search-overlay-label',title),icon(glyph));g.append(e);return e;
  }
  function showAll(){all.hidden=shown>=hits.length;all.textContent=expanded?'Show more results ('+(hits.length-shown)+' remaining)':'View all search results ('+hits.length+')'}
@@ -47,7 +51,7 @@ export function createSearchOverlay(onClose){
   }
   shown=Math.min(limit,hits.length);showAll();collect();
  }
- function expand(){if(shown>=hits.length)return;const prev=shown;if(!expanded){expanded=true;resultGroup?.remove();resultGroup=null;shown=0}appendHits(expanded&&prev===6?20:prev+20);select(options.findIndex(e=>e.id==='overlay-result-'+prev));input.focus()}
+ function expand(){if(shown>=hits.length)return;const prev=shown,first=!expanded;if(first){expanded=true;resultGroup?.remove();resultGroup=null;shown=0}appendHits(first?20:prev+20);select(options.findIndex(e=>e.id==='overlay-result-'+prev));input.focus()}
  all.addEventListener('click',expand);
  async function fillArcs(){
   if(arcLoaded)return;
