@@ -105,6 +105,10 @@
     if(!pending)pending=import(moduleURL.href).then(m=>m.createSearchOverlay(()=>{
      if(suppressClose){suppressClose=false;return}
      if(isOpenURL()){if(history.state?.k41SearchOverlayEntry===true)history.back();else cleanURL();}
+    },target=>{
+     suppressClose=true;instance.close();if(isOpenURL())cleanURL();
+     if(target.origin===location.origin&&target.pathname===location.pathname&&target.search===location.search&&target.hash===location.hash){const id=decodeURIComponent(target.hash.slice(1));document.getElementById(id)?.scrollIntoView()}
+     else location.assign(target.href);
     })).catch(e=>{pending=null;throw e});
     instance=await pending;if(seq!==opening)return;
     if(!fromURL&&!isOpenURL()){const u=urlState();u.searchParams.set('search-overlay-open','true');history.pushState({...history.state,k41SearchOverlayEntry:true},'',u)}
