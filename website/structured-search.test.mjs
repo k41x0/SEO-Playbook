@@ -43,3 +43,16 @@ test('lossless compact wire and live completion preserve exact scores',()=>{
  assert.ok(autocomplete(packed,'find retr').includes('find retrieval'));
  assert.deepEqual(autocomplete(packed,'"retr'),[]);
 });
+
+test('snippet window stops after the visible match and postings can skip unmatched body',()=>{
+ const r={text:'a '.repeat(500)+'BM25 '+('retrieval '.repeat(4000)),description:'Fallback'};
+ const a=snippetParts(r,'BM25 retrieval');
+ assert.equal(a[0].text,'…');assert.equal(a.at(-1).text,'…');
+ assert.ok(a.some(x=>x.match&&x.text==='BM25'));
+ assert.ok(a.map(x=>x.text).join('').length<=242);
+ const no=snippetParts({text:'other '.repeat(500)},'retrieval',false);
+ assert.ok(no.every(x=>!x.match));assert.equal(no.map(x=>x.text).join('').length,241);
+ const index=buildIndex([{id:'a',title:'BM25',url:'/a',text:'Other'},{id:'b',title:'Other',url:'/b',text:'BM25'}],'resource');
+ assert.equal(rankIndexed(index,'BM25').find(x=>x.r.id==='a').textMatch,false);
+ assert.equal(rankIndexed(index,'BM25').find(x=>x.r.id==='b').textMatch,true);
+});

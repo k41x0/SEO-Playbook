@@ -55,10 +55,10 @@ async function addRelated(li,r,seq){
  }catch{}
 }
 function renderMore(){
- for(const {r} of matches.slice(shown,shown+20)){
+ for(const {r,textMatch} of matches.slice(shown,shown+20)){
   const li=document.createElement('li'),a=document.createElement('a'),context=document.createElement('small'),p=document.createElement('p');
   context.textContent=r.label??'';a.href=r.url;a.textContent=r.title;
-  for(const part of snippetParts(r,activeQuery)){if(part.match){const m=document.createElement('mark');m.textContent=part.text;p.append(m)}else p.append(document.createTextNode(part.text))}
+  for(const part of snippetParts(r,activeQuery,textMatch)){if(part.match){const m=document.createElement('mark');m.textContent=part.text;p.append(m)}else p.append(document.createTextNode(part.text))}
   li.append(context,a,p);
   if(r.source_ids?.length){const note=document.createElement('p');note.textContent='Referenced sources: ';for(const [i,id] of r.source_ids.entries()){if(i)note.append(document.createTextNode(', '));const source=document.createElement('a');source.href=new URL('../references/#'+id.toLowerCase(),location.href);source.textContent=id;note.append(source)}li.append(note)}
   results.append(li);void addRelated(li,r,request);

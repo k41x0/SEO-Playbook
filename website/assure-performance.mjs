@@ -57,7 +57,7 @@ try{
      await page.locator('#results a').first().waitFor({timeout:30000});
      const phases=await page.evaluate(()=>Object.fromEntries(performance.getEntriesByType('measure').filter(e=>e.name.startsWith('search:')).map(e=>[e.name,e.duration])));
      if(!Number.isFinite(phases['search:submit-to-dom']))report.issues.push({route,repeat,query,error:'missing search phase evidence'});
-     report.search.push({repeat,query,phases,submitToResultMs:await page.evaluate(s=>performance.now()-s,start),resources:await page.evaluate(()=>performance.getEntriesByType('resource').filter(e=>/search-index\.(json|bin)$/.test(e.name)).map(e=>({duration:e.duration,encoded:e.encodedBodySize,transfer:e.transferSize})))});
+     report.search.push({repeat,query,phases,submitToResultMs:await page.evaluate(s=>performance.now()-s,start),resources:await page.evaluate(()=>performance.getEntriesByType('resource').filter(e=>/(?:search-index|structured-(?:resource|passage|reference|discovery))\.(json|bin)$/.test(e.name)).map(e=>({duration:e.duration,encoded:e.encodedBodySize,transfer:e.transferSize})))});
     }
    }
   }finally{await context.close()}

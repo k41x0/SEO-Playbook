@@ -75,7 +75,7 @@ export function rankIndexed(index,query,arc='',options={}){
  const quoted=options.legacy?[]:[...String(query).matchAll(/"([^"]+)"/g)].map(m=>tokenize(m[1])).filter(x=>x.length);
  const number=options.legacy?String(query).trim().match(/^(?:(?:chapter|arc)\s+)?(\d{2}(?:\.\d+)?)$/i)?.[1]:exactQuery(query);
  const exact=new Set(number?own(index.exact,number)??[]:[]);
- const score=new Map();
+ const score=new Map(),bodyMatches=new Set();
  const add=(i,v)=>{if(inArc(index.records[i],arc))score.set(i,(score.get(i)??0)+v)};
  // Field/term accumulation order matches the legacy implementation exactly.
  for(let fi=0;fi<fields.length;fi++){
@@ -86,6 +86,7 @@ export function rankIndexed(index,query,arc='',options={}){
    for(let j=0;j<list.length;j+=2){
     const i=list[j],tf=list[j+1],length=index.lengths[i][fi];
     add(i,w*idf*tf*2.2/(tf+1.2*(.25+.75*length/index.avg[f])));
+    if(f==='text')bodyMatches.add(i);
    }
   }
  }
@@ -96,7 +97,7 @@ export function rankIndexed(index,query,arc='',options={}){
  const compounds=new Map();
  if(!options.legacy)for(const t of technical(query))for(const i of own(index.compoundPostings,t)??[])compounds.set(i,(compounds.get(i)??0)+1);
  return [...score].filter(([i,s])=>(s>0||exact.has(i))&&quoted.every(p=>fields.some(f=>phraseIn(tokenize(index.records[i][f]),p))))
-  .map(([i,s])=>({r:index.records[i],score:s,exact:exact.has(i),compoundMatches:compounds.get(i)??0,index:i}))
+  .map(([i,s])=>({r:index.records[i],score:s,exact:exact.has(i),compoundMatches:compounds.get(i)??0,textMatch:bodyMatches.has(i),index:i}))
   .sort((a,b)=>Number(b.exact)-Number(a.exact)||b.score-a.score||b.compoundMatches-a.compoundMatches||a.r.title.localeCompare(b.r.title)||a.index-b.index);
 }
 export function groupPassages(matches){
@@ -130,14 +131,21 @@ export function typoSuggestions(index,query,limit=6){
  }
  return found.sort((a,b)=>a.distance-b.distance||cmp(a.t,b.t)).slice(0,limit).map(x=>x.t);
 }
-export function snippetParts(record,query){
+export function snippetParts(record,query,textMatch=true){
  const body=String(record.text||record.description||'').replace(/\s+/g,' ').trim();
  const terms=new Set(tokenize(query)),matches=[];
- // Locate original UTF-16 offsets; never use normalized-string offsets
- // to slice authored text. NFKC matching is per token.
- for(const m of body.matchAll(/[\p{L}\p{N}]+(?:\.[0-9]+)*/gu))if(tokenize(m[0]).some(t=>terms.has(t)))matches.push([m.index,m.index+m[0].length]);
- const start=Math.max(0,(matches[0]?.[0]??0)-65),end=Math.min(body.length,start+240),out=[];
- let cursor=start;if(start)out.push({text:'…',match:false});
+ // Original UTF-16 offsets are retained. Once the first matched token
+ // determines the visible window, do not tokenize the rest of the document.
+ // A postings-backed negative text match safely skips the scan for body text.
+ let start=0,end=Math.min(body.length,240),found=false;
+ if(textMatch||!record.text)for(const m of body.matchAll(/[\p{L}\p{N}]+(?:\.[0-9]+)*/gu)){
+  if(found&&m.index>=end)break;
+  const raw=m[0],simple=raw.toLowerCase();
+  if(!terms.has(simple)&&!tokenize(raw).some(t=>terms.has(t)))continue;
+  if(!found){start=Math.max(0,m.index-65);end=Math.min(body.length,start+240);found=true}
+  const b=m.index+raw.length;if(b<=end)matches.push([m.index,b]);
+ }
+ const out=[];let cursor=start;if(start)out.push({text:'…',match:false});
  for(const [a,b] of matches){
   if(a<start||b>end)continue;
   if(a>cursor)out.push({text:body.slice(cursor,a),match:false});
