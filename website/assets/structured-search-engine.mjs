@@ -30,6 +30,38 @@ export function buildIndex(records,kind){
  for(const f of fields)avg[f]=avg[f]/Math.max(1,records.length)||1;
  return {schema_version:'1.0.0',kind,records,lengths,avg,postings,exact,compoundPostings,vocabulary:Object.keys(postings).sort(cmp)};
 }
+// Wire format is selected by actual gzip size; no scoring information is lost.
+// Each nonempty field stores [field index, posting count, delta document IDs, tf].
+function encodePosting(fields){
+ let bytes='';
+ const put=x=>{if(!Number.isSafeInteger(x)||x<0)throw Error('Invalid posting integer');while(x>=128){bytes+=String.fromCharCode((x%128)|128);x=Math.floor(x/128)}bytes+=String.fromCharCode(x)};
+ for(let f=0;f<fields.length;f++){const p=fields[f];if(!p.length)continue;put(f);put(p.length/2);let prev=0;for(let j=0;j<p.length;j+=2){put(p[j]-prev);put(p[j+1]);prev=p[j]}}
+ return btoa(bytes);
+}
+export function decodePosting(value){
+ const bytes=atob(value),out=fields.map(()=>[]);let i=0;
+ const get=()=>{let n=0,m=1;while(i<bytes.length){const x=bytes.charCodeAt(i++);n+=(x&127)*m;if(x<128)return n;m*=128;if(m>2**49)throw Error('Posting integer overflow')}throw Error('Truncated posting')};
+ while(i<bytes.length){const f=get(),len=get();if(f>=fields.length||out[f].length||len<1)throw Error('Invalid posting field');let id=0;for(let j=0;j<len;j++){id+=get();const tf=get();if(!tf)throw Error('Invalid frequency');out[f].push(id,tf)}}
+ return out;
+}
+export function compactIndex(index){
+ const {vocabulary,exact,...rest}=index;
+ return {...rest,wire_format:'delta-varint-v1',postings:Object.fromEntries(Object.entries(index.postings).map(([token,p])=>[token,encodePosting(p)]))};
+}
+export function hydrateIndex(index){
+ if(index.schema_version!=='1.0.0'||!['resource','passage','reference'].includes(index.kind))throw Error('Search contract mismatch');
+ if(index.wire_format===undefined)return index;
+ if(index.wire_format!=='delta-varint-v1')throw Error('Unknown search wire format');
+ const exact=Object.create(null);
+ for(const [i,r] of index.records.entries())for(const k of exactKeys(r))(exact[k]??(exact[k]=[])).push(i);
+ return {...index,exact,vocabulary:Object.keys(index.postings).sort(cmp),decoded:new Map()};
+}
+function termPosting(index,t){
+ const value=own(index.postings,t);
+ if(typeof value!=='string')return value;
+ if(!index.decoded.has(t))index.decoded.set(t,decodePosting(value));
+ return index.decoded.get(t);
+}
 const inArc=(r,arc)=>!arc||r.arc===arc||r.arcs?.includes(arc);
 const exactQuery=q=>norm(q).trim().match(/^(?:(?:chapter|arc)\s+|(?:topic|domain):)?(\d{2}(?:\.\d+)?)$/)?.[1]??norm(q).trim().match(/^src-\d{6,}$/)?.[0]??null;
 const phraseIn=(tokens,phrase)=>{
@@ -49,7 +81,7 @@ export function rankIndexed(index,query,arc='',options={}){
  for(let fi=0;fi<fields.length;fi++){
   const f=fields[fi],w=WEIGHTS[f];
   for(const t of terms){
-   const list=own(index.postings,t)?.[fi];if(!list?.length)continue;
+   const list=termPosting(index,t)?.[fi];if(!list?.length)continue;
    const df=list.length/2,idf=Math.log(1+(n-df+.5)/(df+.5));
    for(let j=0;j<list.length;j+=2){
     const i=list[j],tf=list[j+1],length=index.lengths[i][fi];
@@ -113,4 +145,11 @@ export function snippetParts(record,query){
  }
  if(cursor<end)out.push({text:body.slice(cursor,end),match:false});
  if(end<body.length)out.push({text:'…',match:false});return out;
+}
+
+export function autocomplete(index,query,limit=6){
+ const q=String(query).normalize('NFKC'),m=q.match(/(^|\s)([\p{L}\p{N}]{2,32})$/u);
+ if(!m||q.includes('"'))return [];
+ const before=q.slice(0,q.length-m[2].length);
+ return prefixSuggestions(index,m[2],limit).map(t=>before+t);
 }

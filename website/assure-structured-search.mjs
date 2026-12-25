@@ -35,10 +35,16 @@ try{
    await submit('resource','retreival');assert.equal(await page.locator('#results li').count(),0);
    assert.ok(await page.locator('#search-suggestions button').filter({hasText:/^retrieval$/}).count()>0);
    await submit('resource','semantic');assert.ok(await page.locator('#results mark').count()>0);
+   await page.locator('#query').fill('retr');await page.locator('#search-completions button').first().waitFor({state:'visible'});
+   assert.ok(await page.locator('#search-completions button').count()>0);
+   const completionAxe=await new AxeBuilder({page}).analyze();assert.deepEqual(completionAxe.violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),[]);
+   await page.locator('#query').press('Escape');assert.equal(await page.locator('#search-completions').isVisible(),false);
+   await submit('resource','04.7');await page.locator('#results li').first().locator('details summary').waitFor({state:'visible'});
+   await page.locator('#results li').first().locator('details summary').click();assert.ok(await page.locator('#results li').first().locator('details a').count()>0);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
    const axe=await new AxeBuilder({page}).analyze();assert.deepEqual(axe.violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),[]);
    assert.deepEqual(errors,[]);
-   samples.push({width,resource:true,passage:true,reference:true,no_result:true,highlight:true,overflow:false,axe:axe.violations.map(v=>({id:v.id,impact:v.impact}))});
+   samples.push({width,resource:true,passage:true,reference:true,no_result:true,highlight:true,autocomplete:true,related:true,overflow:false,axe:axe.violations.map(v=>({id:v.id,impact:v.impact}))});
   }finally{await ctx.close()}
  }
  fs.writeFileSync('evidence/structured-search/browser.json',JSON.stringify(samples,null,2)+'\n');console.log('SEARCH_BROWSER '+JSON.stringify(samples));

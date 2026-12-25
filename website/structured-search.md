@@ -17,3 +17,7 @@ Use the locked website Node environment from website/. Generate and byte-check P
 ## Acceptance
 
 Automated parity, exact ID coverage, representative integration/browser checks and microbenchmark are functional evidence, not independent relevance judgments. The approved 100 judged queries, MRR/nDCG/Recall comparison, controlled browser latency and transfer budget review are still required before changing the production default. Related-resource discovery and advanced ranking optimization remain separate candidate work. No deployment, private enrichment, baseline evaluation or canonical cutover.
+
+## Compact transport and discovery
+
+Lossless delta-varint posting codec competes with original JSON by measured gzip size; the smaller transport wins per scope, with complete posting equivalence checked. Vocabulary and exact keys can be reconstructed; packed postings decode lazily. A separate discovery bundle supports debounced live prefix completion with native keyboard-accessible buttons and explicit editorial related-Chapter links extracted from final authored body/related-section hyperlinks. No generated private graph. The legacy production build remains the control pending evaluation.

@@ -5,7 +5,10 @@ import {execFileSync} from 'node:child_process';
 import {gzipSync} from 'node:zlib';
 import assert from 'node:assert/strict';
 import {performance} from 'node:perf_hooks';
-import {buildIndex,rankIndexed,groupPassages} from './assets/structured-search-engine.mjs';
+import {load} from 'cheerio';
+import {observeLinks} from './lib/link-evidence.mjs';
+import {rows,origin as siteOrigin,base as siteBase} from './lib/inventory.mjs';
+import {buildIndex,rankIndexed,groupPassages,compactIndex,hydrateIndex,decodePosting} from './assets/structured-search-engine.mjs';
 import {prepare,rank,tokenize} from './assets/search-engine.mjs';
 
 const check=process.argv.includes('--check');
@@ -54,17 +57,54 @@ for(const s of references.sources){
  sourceRecords.push({id:s.source_id,title:s.title,label:s.publisher??sourceHost,description:'Cited or linked in '+related.length+' knowledge resources.',headings:Object.values(s.observed_titles_by_url).flat().join(' '),text:[s.title,s.publisher,s.url,...(s.match_urls??[]),...(s.attribution_as_cited??[]),...related.map(r=>r.title)].filter(Boolean).join('\n'),url:base+'/references/#'+s.source_id.toLowerCase(),source_url:s.url,arcs:[...new Set(related.map(r=>r.arc).filter(Boolean))].sort(),resource_ids:[...cited].sort()});
 }
 assert.equal(sourceRecords.length,manifest.counts.source_routes??Object.keys(route.by_source).length);
+// Related-resource discovery is restricted to authored contextual/related
+// hyperlinks observed in final HTML, never inferred private graph edges.
+const sourceByPath=new Map(rows.map(r=>[siteBase+'/'+r.route,r]));
+const relatedById=new Map();
+for(const r of rows.filter(r=>r.type==='topic')){
+ const $=load(fs.readFileSync('dist/'+r.route+'index.html','utf8'));
+ const observed=observeLinks($,r,sourceByPath,siteOrigin,siteBase);
+ assert.equal(observed.privateReferences.length,0);
+ const targets=new Map();
+ for(const x of observed.observations){
+  if(!['body-link','related'].includes(x.kind)||!x.anchor||x.targetId===r.id||resourceMap.get(x.targetId)?.type!=='topic')continue;
+  const target=resourceMap.get(x.targetId),old=targets.get(x.targetId);
+  const candidate={id:x.targetId,title:target.label,url:target.url,anchor:x.anchor,relationship:x.kind,source_section:x.section};
+  if(!old||old.relationship!=='related'&&x.kind==='related')targets.set(x.targetId,candidate);
+ }
+ relatedById.set(r.id,[...targets.values()].sort((a,b)=>Number(b.relationship==='related')-Number(a.relationship==='related')||a.id.localeCompare(b.id)).slice(0,5));
+}
 const indices={resource:buildIndex(records,'resource'),passage:buildIndex(passageRecords,'passage'),reference:buildIndex(sourceRecords,'reference')};
 const restricted=/(?:K41-Origin|k41x0)\/k41-core|concept-registry\.md|\bGC-\d{3}\b/i;
-const outputs=new Map();
+const outputs=new Map(),wireStats={};
 for(const [kind,index] of Object.entries(indices)){
- const payload=Buffer.from(JSON.stringify(index));
- assert.ok(!restricted.test(payload.toString()),'Restricted data in search '+kind);
+ const original=Buffer.from(JSON.stringify(index));
+ assert.ok(!restricted.test(original.toString()),'Restricted data in search '+kind);
+ const compact=Buffer.from(JSON.stringify(compactIndex(index)));
+ const rawZip=gzipSync(original,{level:9}),compactZip=gzipSync(compact,{level:9});
+ const useCompact=compactZip.length<rawZip.length;
+ const payload=useCompact?compact:original,zipped=useCompact?compactZip:rawZip;
+ const restored=hydrateIndex(JSON.parse(payload));
+ assert.deepEqual(restored.records,index.records);
+ assert.deepEqual(restored.vocabulary,index.vocabulary);
+ // Complete lossless posting reconciliation, not just sampled queries.
+ if(useCompact){
+  for(const term of index.vocabulary){
+   assert.deepEqual(decodePosting(restored.postings[term]),index.postings[term],kind+': '+term);
+  }
+ }
+ wireStats[kind]={original_gzip:rawZip.length,optimized_gzip:zipped.length,original_json:original.length,optimized_json:payload.length,format:useCompact?'delta-varint-v1':'json-v1'};
  outputs.set('structured-'+kind+'.json',payload);
- outputs.set('structured-'+kind+'.bin',gzipSync(payload,{level:9}));
+ outputs.set('structured-'+kind+'.bin',zipped);
 }
+// Small, independent autocomplete and editorial adjacency payload, loaded
+// on typing or result display; never require a full passage index to suggest.
+const suggest=Buffer.from(JSON.stringify({schema_version:'1.0.0',vocabularies:Object.fromEntries(Object.entries(indices).map(([k,i])=>[k,i.vocabulary.filter(t=>/^[\p{L}\p{N}]{2,32}$/u.test(t))])),related:Object.fromEntries(relatedById)}));
+assert.ok(!restricted.test(suggest.toString()));
+outputs.set('structured-discovery.json',suggest);
+outputs.set('structured-discovery.bin',gzipSync(suggest,{level:9}));
 for(const name of ['structured-search-engine.mjs','structured-search.js'])outputs.set(name,fs.readFileSync('assets/'+name));
-const indexManifest={schema_version:'1.0.0',status:'candidate',granular_snapshot_sha256:manifest.snapshot_sha256,reference_snapshot_sha256:manifest.reference_snapshot_sha256,counts:{resources:records.length,passages:passageRecords.length,references:sourceRecords.length,all_passage_roles:roleCounts},artifacts:Object.fromEntries([...outputs].map(([n,b])=>[n,{sha256:sha(b),bytes:b.length}]))};
+const indexManifest={schema_version:'1.0.0',status:'candidate',granular_snapshot_sha256:manifest.snapshot_sha256,reference_snapshot_sha256:manifest.reference_snapshot_sha256,counts:{resources:records.length,passages:passageRecords.length,references:sourceRecords.length,all_passage_roles:roleCounts,related_resources:relatedById.size,related_edges:[...relatedById.values()].reduce((n,x)=>n+x.length,0)},wire:wireStats,artifacts:Object.fromEntries([...outputs].map(([n,b])=>[n,{sha256:sha(b),bytes:b.length}]))};
 outputs.set('structured-search-manifest.json',Buffer.from(JSON.stringify(indexManifest,null,2)+'\n'));
 // The baseline is evaluated on exactly the same (corrected) public records.
 // This is parity and coverage evidence, not a relevance-judgment benchmark.
@@ -82,13 +122,16 @@ for(const s of sourceRecords)assert.equal(rankIndexed(indices.reference,s.id)[0]
 assert.ok(groupPassages(rankIndexed(indices.passage,'BM25')).length);
 const timingQueries=['BM25','semantic search','robots.txt','HTTP/2','TF-IDF','heading hierarchy','search intent','ranking','canonicalization','retrieval'];
 const measure=fn=>{const samples=[];for(let i=0;i<5;i++){const t=performance.now();for(let j=0;j<10;j++)for(const q of timingQueries)fn(q);samples.push((performance.now()-t)/(10*timingQueries.length))}return samples.sort((a,b)=>a-b)[2]};
-const report={scope:'deterministic parity/coverage and local Node microbenchmark, not judged relevance or browser latency',parity_cases:parity,exact_resources:exact,exact_references:sourceRecords.length,index:indexManifest,legacy_gzip_bytes:fs.statSync('dist/assets/search-index.bin').size,node_median_ms_per_query:{legacy:measure(q=>rank(old,q)),inverted:measure(q=>rankIndexed(indices.resource,q,'',{legacy:true}))}};
+const report={wire:wireStats,scope:'deterministic parity/coverage and local Node microbenchmark, not judged relevance or browser latency',parity_cases:parity,exact_resources:exact,exact_references:sourceRecords.length,index:indexManifest,legacy_gzip_bytes:fs.statSync('dist/assets/search-index.bin').size,node_median_ms_per_query:{legacy:measure(q=>rank(old,q)),inverted:measure(q=>rankIndexed(indices.resource,q,'',{legacy:true}))}};
 const file='dist/search/index.html';
+const evidenceDir='evidence/structured-search';
+if(!check)fs.mkdirSync(evidenceDir,{recursive:true});
 let html=fs.readFileSync(file,'utf8');
 const selectMarkup='<label for="search-kind">Search scope</label><select id="search-kind"><option value="resource">Chapters and Arcs</option><option value="passage">Sections and passages</option><option value="reference">Reference sources</option></select>';
 if(!html.includes('id="search-kind"')){
+ if(!check)fs.writeFileSync(evidenceDir+'/legacy-search.html',html);
  assert.ok(html.includes('<label for="arc-filter">'));assert.ok(html.includes('<p id="status" role="status"></p>'));
- html=html.replace('<label for="arc-filter">',selectMarkup+'<label for="arc-filter">').replace('<p id="status" role="status"></p>','<p id="status" role="status"></p><div id="search-suggestions" role="group" aria-label="Suggested search terms"></div>').replace('src="'+base+'/assets/search.js"','src="'+base+'/assets/structured-search.js"');
+ html=html.replace('<label for="arc-filter">',selectMarkup+'<label for="arc-filter">').replace('<p id="status" role="status"></p>','<p id="status" role="status"></p><div id="search-suggestions" role="group" aria-label="Suggested search terms"></div><div id="search-completions" role="group" aria-label="Autocomplete suggestions" hidden></div>').replace('src="'+base+'/assets/search.js"','src="'+base+'/assets/structured-search.js"');
 }
 assert.ok(html.includes('src="'+base+'/assets/structured-search.js"'));
 if(check){
@@ -100,4 +143,4 @@ if(check){
  fs.mkdirSync('evidence/structured-search',{recursive:true});
  fs.writeFileSync('evidence/structured-search/report.json',JSON.stringify(report,null,2)+'\n');
 }
-console.log('STRUCTURED_SEARCH '+JSON.stringify({counts:indexManifest.counts,parity_cases:parity,exact_resources:exact,exact_references:sourceRecords.length,legacy_gzip_bytes:report.legacy_gzip_bytes,bytes:Object.fromEntries([...outputs].filter(([n])=>n.endsWith('.bin')).map(([n,b])=>[n,b.length])),node_median_ms_per_query:report.node_median_ms_per_query}));
+console.log('STRUCTURED_SEARCH '+JSON.stringify({counts:indexManifest.counts,parity_cases:parity,exact_resources:exact,exact_references:sourceRecords.length,legacy_gzip_bytes:report.legacy_gzip_bytes,wire:wireStats,bytes:Object.fromEntries([...outputs].filter(([n])=>n.endsWith('.bin')).map(([n,b])=>[n,b.length])),node_median_ms_per_query:report.node_median_ms_per_query}));

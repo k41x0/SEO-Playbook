@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {prepare,rank} from './assets/search-engine.mjs';
-import {buildIndex,rankIndexed,groupPassages,prefixSuggestions,typoSuggestions,editDistance,snippetParts} from './assets/structured-search-engine.mjs';
+import {buildIndex,rankIndexed,groupPassages,prefixSuggestions,typoSuggestions,editDistance,snippetParts,compactIndex,hydrateIndex,autocomplete} from './assets/structured-search-engine.mjs';
 const records=[
 {id:'topic:04.7',arc:'04',title:'BM25 retrieval',label:'BM25',headings:'Ranking model',description:'Field weights',text:'probabilistic retrieval BM25. robots.txt HTTP/2'},
 {id:'topic:03.1',arc:'03',title:'Ranking',label:'Ranking',headings:'Ranking systems',text:'retrieval and ranking'},
@@ -34,4 +34,12 @@ test('passage grouping, conservative recovery and safe highlighting data',()=>{
  const s=snippetParts({text:'<script> ＢＭ２５ and retrieval'},'BM25 retrieval');
  assert.ok(s.some(x=>x.match&&x.text==='ＢＭ２５'));assert.ok(s.some(x=>x.match&&x.text==='retrieval'));
  assert.equal(s.map(x=>x.text).join(''),'<script> ＢＭ２５ and retrieval');
+});
+
+test('lossless compact wire and live completion preserve exact scores',()=>{
+ const original=buildIndex(records,'resource'),packed=hydrateIndex(JSON.parse(JSON.stringify(compactIndex(original))));
+ for(const q of ['04.7','retrieval','robots.txt','"exact phrase"','ranking'])assert.deepEqual(rankIndexed(packed,q),rankIndexed(original,q));
+ assert.deepEqual(packed.vocabulary,original.vocabulary);
+ assert.ok(autocomplete(packed,'find retr').includes('find retrieval'));
+ assert.deepEqual(autocomplete(packed,'"retr'),[]);
 });
