@@ -211,12 +211,14 @@ input,button{font:inherit}input[type=search]{max-width:100%;padding:.5rem .65rem
  .page-root .hero-search button{padding:.6rem .75rem}
 }
 
-/* Homepage linework — documentation-inspired, decorative, no content or layout markup changes. */
+/* Homepage and utility linework — shared decorative presentation, no content or markup changes. */
+.page-utility .utility-frame,
 .page-root .page-frame{
  position:relative;
  isolation:isolate;
  border-inline:1px solid rgba(48,54,61,.6);
 }
+.page-utility .utility-frame::before,
 .page-root .page-frame::before{
  content:"";
  position:absolute;
@@ -232,7 +234,10 @@ input,button{font:inherit}input[type=search]{max-width:100%;padding:.5rem .65rem
  -webkit-mask-image:radial-gradient(ellipse at 85% 20%,#000 0%,transparent 74%);
  mask-image:radial-gradient(ellipse at 85% 20%,#000 0%,transparent 74%);
 }
+.page-utility .utility-frame > main,
 .page-root .page-frame > main{position:relative;z-index:1}
+.page-utility main > h1::before,
+.page-utility .search-workspace > h1::before,
 .page-root main > h1::before{
  content:"";
  display:block;
@@ -272,7 +277,9 @@ input,button{font:inherit}input[type=search]{max-width:100%;padding:.5rem .65rem
  padding-inline-start:1.25rem;
 }
 @media(max-width:700px){
+ .page-utility .utility-frame,
  .page-root .page-frame{border-inline:0}
+ .page-utility .utility-frame::before,
  .page-root .page-frame::before{
   width:100%;
   height:20rem;
@@ -763,7 +770,10 @@ html{scroll-padding-top:var(--docs-scroll-offset,1rem)}
 :is(body,.page-root) .local-clock{grid-column:4;grid-row:1}
 :is(body,.page-root) .site-brand{letter-spacing:-.025em}
 /* Editorial hero typography; first title and introduction are given a clear visual rhythm. */
+.page-utility .utility-frame,
 .page-root .page-frame{padding-top:clamp(2.25rem,5vw,4.5rem)}
+.page-utility main>h1,
+.page-utility .search-workspace>h1,
 .page-root main>h1{
  max-width:23ch;
  font-size:clamp(2.25rem,4vw,3.5rem);
@@ -779,6 +789,8 @@ html{scroll-padding-top:var(--docs-scroll-offset,1rem)}
  margin:0 0 1.35rem;
  text-wrap:balance;
 }
+.page-utility .knowledge-content>p,
+.page-utility .search-workspace>p,
 .page-root .knowledge-content>p{max-width:68ch;line-height:1.8}
 .page-root .hero-search{margin-bottom:clamp(2rem,3.5vw,3rem)}
 :is(.page-domain,.page-topic) .page-frame>main{
@@ -898,7 +910,10 @@ html{scroll-padding-top:var(--docs-scroll-offset,1rem)}
  .site-header .header-inner{padding-inline:1rem}
  :is(body,.page-root) .home-repository{grid-column:2;grid-row:1}
  :is(body,.page-root) .local-clock{grid-column:3;grid-row:1}
+ .page-utility .utility-frame,
  .page-root .page-frame{padding-top:2rem}
+ .page-utility main>h1,
+ .page-utility .search-workspace>h1,
  .page-root main>h1{font-size:clamp(2rem,7vw,2.75rem)}
  :is(.page-domain,.page-topic) .page-frame>main{
   padding-top:2rem;
@@ -1630,3 +1645,18 @@ html{scroll-padding-top:var(--docs-scroll-offset,1rem)}
 .reference-citing,.reference-alternates ul{padding-inline-start:1.2rem;margin:.25rem 0;font-size:.9rem}
 .reference-alternates{margin:.5rem 0;font-size:.875rem}
 .reference-downloads{border-top:1px solid var(--border);padding-top:1rem}
+
+/* Utility pages share the homepage frame and editorial rhythm. The existing
+   directory and search workspaces retain their own semantics and behavior. */
+.page-utility .utility-frame{padding-bottom:clamp(1.5rem,4vw,3.5rem)}
+.page-utility .utility-frame>main{max-width:100%;margin-inline:0}
+.page-utility .knowledge-content{max-width:var(--reading);margin-inline:0}
+.page-utility .knowledge-content>p{margin-bottom:1rem}
+.page-utility .knowledge-content h2{border-color:var(--border)}
+.page-utility .search-workspace{width:100%;max-width:52rem;margin-inline:0}
+.page-utility .search-workspace select{width:100%;border:1px solid var(--border);border-radius:var(--radius)}
+.page-utility .search-input-row>button{flex:none}
+.page-utility .search-workspace #results li{border-radius:var(--radius)}
+@media(max-width:600px){
+ .page-utility .utility-frame{padding-inline:1rem;padding-bottom:1.25rem}
+}
