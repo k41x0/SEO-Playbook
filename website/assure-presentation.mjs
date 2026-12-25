@@ -54,7 +54,22 @@ try{
    const geo=await p.evaluate(()=>{const m=document.querySelector('main'),content=document.querySelector('.knowledge-content'),h=document.querySelector('h1');return {overflow:document.documentElement.scrollWidth>innerWidth,mainWidth:m.getBoundingClientRect().width,contentWidth:content.getBoundingClientRect().width,h1Visible:h.getBoundingClientRect().width>0,sidebar:document.querySelector('.domain-sidebar details')?.open??null,toc:document.querySelector('.toc details')?.open??null,columns:getComputedStyle(m).gridTemplateColumns}});
    if(geo.overflow||!geo.h1Visible||geo.mainWidth<=0||geo.contentWidth<=0)add(r.id,'viewport-geometry',{width,...geo});
    if(r.type==='domain'&&geo.toc!==null)add(r.id,'unexpected-arc-toc',width);
-   if(r.type==='topic'&&width>=1200){
+   if(r.type!=='root'){
+    const measure=await p.evaluate(()=>{
+     const m=document.querySelector('main'),h=m.querySelector(':scope>h1'),c=m.querySelector(':scope>.knowledge-content'),toc=m.querySelector(':scope>nav.toc');
+     const b=m.getBoundingClientRect(),cs=getComputedStyle(m),hb=h.getBoundingClientRect(),cb=c.getBoundingClientRect(),cc=getComputedStyle(c);
+     const right=toc&&innerWidth>=1200?toc.getBoundingClientRect().left:b.right-parseFloat(cs.paddingRight);
+     const left=b.left+parseFloat(cs.paddingLeft);
+     const proseLeft=cb.left+parseFloat(cc.paddingLeft),proseRight=cb.right-parseFloat(cc.paddingRight);
+     const paragraphs=[...c.querySelectorAll(':scope>p')].slice(0,2);
+     return {articleWidth:right-left,titleWidth:hb.width,contentWidth:cb.width,aligned:Math.abs(hb.left-left)<2&&Math.abs(cb.left-left)<2,
+      fills:Math.abs(hb.right-right)<2&&Math.abs(cb.right-right)<2,
+      paragraphsFull:paragraphs.every(e=>{const x=e.getBoundingClientRect();return Math.abs(x.left-proseLeft)<2&&Math.abs(x.right-proseRight)<2}),
+      titleWrap:getComputedStyle(h).textWrapStyle!=='balance'};
+    });
+    if(!measure.aligned||!measure.fills||!measure.paragraphsFull||!measure.titleWrap)add(r.id,'full-article-measure',{width,...measure});
+   }
+   if(r.type==='topic'&&width>=1200&&geo.toc!==null){
     const rail=await p.evaluate(()=>{
      const main=document.querySelector('main'),toc=main?.querySelector(':scope>nav.toc');
      if(!toc)return null;

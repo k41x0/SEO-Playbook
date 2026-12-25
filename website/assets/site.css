@@ -18,7 +18,7 @@ a:hover{text-decoration-thickness:2px}
 main,nav,header,footer,.knowledge-content,.scroll,.page-frame>*{min-width:0;max-width:100%}
 main{width:100%;margin:auto;max-width:var(--reading)}
 .page-root main,.page-domain main{max-width:76rem}
-.page-domain .knowledge-content{max-width:var(--reading)}
+:is(.page-domain,.page-topic) .knowledge-content{width:100%;max-width:100%;min-width:0}
 .page-root .knowledge-content{max-width:100%}.page-root .knowledge-content>:not(.knowledge-discovery){max-width:100%}
 .page-root .domain-discovery{max-width:100%}
 h1,h2,h3,h4,h5,h6{color:var(--ink);line-height:1.28;overflow-wrap:anywhere}
@@ -73,7 +73,7 @@ input,button{font:inherit}input[type=search]{max-width:100%;padding:.5rem .65rem
  .page-domain main{margin:0}.page-topic main{margin-inline:auto}
 }
 @media(min-width:1200px){
- .page-topic main{max-width:100%;display:grid;grid-template-columns:minmax(0,var(--reading)) minmax(0,var(--toc));column-gap:var(--gap);justify-content:center;align-items:start}
+ .page-topic main:has(>nav.toc){max-width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,var(--toc));column-gap:var(--gap);justify-content:center;align-items:start}
  .page-topic .breadcrumbs{grid-column:1/-1}
  .page-topic main>h1{grid-column:1;grid-row:2}
  .page-topic .toc{grid-column:2;grid-row:2/4;position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;scrollbar-gutter:stable;margin:0}
@@ -679,7 +679,7 @@ html{scroll-padding-top:var(--docs-scroll-offset,1rem)}
 }
 :is(.page-domain,.page-topic) .page-frame{display:contents}
 :is(.page-domain,.page-topic) .page-frame>main{
- grid-column:2;grid-row:3;width:100%;min-width:0;max-width:76rem;
+ grid-column:2;grid-row:3;width:100%;min-width:0;max-width:none;
  padding:clamp(1rem,3vw,2.5rem);margin:0 auto;
 }
 :is(.page-domain,.page-topic)>.site-footer{
@@ -722,7 +722,7 @@ html{scroll-padding-top:var(--docs-scroll-offset,1rem)}
  :is(.page-domain,.page-topic){display:block}
  :is(.page-domain,.page-topic) .page-frame{display:block;width:100%;max-width:100%;padding:0}
  :is(.page-domain,.page-topic) .page-frame>main{
-  width:100%;max-width:76rem;margin:0 auto;padding:clamp(1rem,3vw,2rem);
+  width:100%;max-width:none;margin:0 auto;padding:clamp(1rem,3vw,2rem);
  }
  :is(.page-domain,.page-topic)>.site-footer{width:100%;margin-top:2rem}
  :is(.page-domain,.page-topic) .page-frame>.domain-sidebar{
@@ -815,14 +815,17 @@ html{scroll-padding-top:var(--docs-scroll-offset,1rem)}
  mask-image:linear-gradient(to left,rgba(0,0,0,.75),transparent);
 }
 :is(.page-domain,.page-topic) .page-frame>main>h1{
- max-width:25ch;
+ width:100%;
+ min-width:0;
+ max-width:100%;
  padding:0;
  margin:0 0 clamp(1.25rem,2.1vw,2rem);
  font-size:clamp(2.05rem,3.3vw,3.25rem);
  line-height:1.14;
  letter-spacing:-.038em;
  font-weight:750;
- text-wrap:balance;
+ text-wrap:wrap;
+ overflow-wrap:anywhere;
 }
 :is(.page-domain,.page-topic) .page-frame>main>h1::before{
  content:"";
@@ -832,18 +835,20 @@ html{scroll-padding-top:var(--docs-scroll-offset,1rem)}
  margin-bottom:clamp(1.1rem,2vw,1.75rem);
  background:linear-gradient(to right,var(--blue),rgba(88,166,255,.12));
 }
-.page-domain .knowledge-content{
- max-width:min(100%,75ch);
+:is(.page-domain,.page-topic) .knowledge-content{
+ width:100%;
+ max-width:100%;
+ min-width:0;
 }
 .page-domain .knowledge-content>h2:first-child{
  margin:.1rem 0 clamp(.95rem,1.7vw,1.3rem);
  padding:0;
  border:0;
- max-width:34ch;
+ max-width:100%;
  font-size:clamp(1.45rem,2.1vw,1.85rem);
  line-height:1.3;
  letter-spacing:-.025em;
- text-wrap:balance;
+ text-wrap:wrap;
 }
 .page-domain .knowledge-content>h2:first-child + p{
  font-size:clamp(1.035rem,1.25vw,1.125rem);
@@ -1175,25 +1180,24 @@ html{scroll-padding-top:var(--docs-scroll-offset,1rem)}
 
 
 /* Desktop Arc/Chapter content-to-sidebar proximity.
-   Keep the article reading measure and right TOC, but stop centering the whole
-   main container inside the right-hand rail. Mobile layout is unchanged. */
+   Fill the available article rail while preserving the sidebar and TOC. */
 @media(min-width:960px){
  :is(.page-domain,.page-topic){
   --docs-rail-width:clamp(14.5rem,19vw,18rem);
  }
  :is(.page-domain,.page-topic) .page-frame>main{
   margin-inline:0;
-  max-width:88rem;
+  max-width:none;
   padding-inline:clamp(1rem,1.75vw,2rem);
  }
  .page-topic .page-frame>main{
   justify-content:start;
   column-gap:clamp(1.25rem,2vw,1.75rem);
  }
- /* Without a sidebar, return the reading layout to a balanced center. */
+ /* Without a sidebar, use the entire released content area. */
  :is(.page-domain,.page-topic).docs-sidebar-hidden .page-frame>main{
-  margin-inline:auto;
-  max-width:76rem;
+  margin-inline:0;
+  max-width:none;
  }
  .page-topic.docs-sidebar-hidden .page-frame>main{
   justify-content:center;
@@ -1320,7 +1324,7 @@ html{scroll-padding-top:var(--docs-scroll-offset,1rem)}
   max-width:none;
   margin:0;
   padding:clamp(2rem,3.3vw,3.5rem) var(--docs-article-pad) clamp(.95rem,1.8vw,1.6rem);
-  text-wrap:balance;
+  text-wrap:wrap;
  }
  :is(.page-domain,.page-topic) .page-frame>main:has(>nav.toc)>.knowledge-content{
   grid-column:1;
@@ -1330,13 +1334,12 @@ html{scroll-padding-top:var(--docs-scroll-offset,1rem)}
   min-width:0;
   padding:0 var(--docs-article-pad) 3rem;
  }
- /* Better use of the available column without turning paragraphs into
-    120-character lines on ultrawide monitors. Components may span it fully. */
+ /* Prose fills the complete article column; the TOC remains separate. */
  :is(.page-domain,.page-topic) main:has(>nav.toc)>.knowledge-content>p,
  :is(.page-domain,.page-topic) main:has(>nav.toc)>.knowledge-content>ul,
  :is(.page-domain,.page-topic) main:has(>nav.toc)>.knowledge-content>ol,
  :is(.page-domain,.page-topic) main:has(>nav.toc)>.knowledge-content>blockquote{
-  max-width:88ch;
+  max-width:100%;
  }
  :is(.page-domain,.page-topic) .page-frame>main:has(>nav.toc)>nav.toc{
   grid-column:2;
@@ -1810,3 +1813,15 @@ html{scroll-padding-top:var(--docs-scroll-offset,1rem)}
  .page-root .domain-discovery[data-arc-explorer-ready] .arc-explorer-chevron,.page-root .domain-discovery[data-arc-explorer-ready] .arc-explorer-toggle[aria-expanded=true] .arc-explorer-chevron{transform:rotate(-45deg)}
  .page-root .domain-discovery[data-arc-explorer-ready] .arc-explorer-panel{grid-column:3;grid-row:1/span var(--arc-count);align-self:start;margin:0 0 0 .9rem}
 }
+
+/* Full-width prose on knowledge pages. Preserve the intrinsic scroll containers
+   for wide tables, code and equations rather than clipping their content. */
+:is(.page-domain,.page-topic) .knowledge-content>p,
+:is(.page-domain,.page-topic) .knowledge-content>h2,
+:is(.page-domain,.page-topic) .knowledge-content>h3,
+:is(.page-domain,.page-topic) .knowledge-content>ul,
+:is(.page-domain,.page-topic) .knowledge-content>ol,
+:is(.page-domain,.page-topic) .knowledge-content>blockquote{
+ max-width:100%;min-width:0;overflow-wrap:anywhere;
+}
+:is(.page-domain,.page-topic) .knowledge-content>p{ text-wrap:wrap; }

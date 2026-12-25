@@ -338,9 +338,9 @@ test('mobile GitHub stats retain visible labels and equal-width three-card grid'
 test('desktop Arc and Chapter main content sits close to the navigation rail',()=>{
  const css=fs.readFileSync(new URL('./assets/site.css',import.meta.url),'utf8');
  assert.match(css,/@media\(min-width:960px\)\{\s*:is\(\.page-domain,\.page-topic\)\{\s*--docs-rail-width:clamp\(14\.5rem,19vw,18rem\)/);
- assert.match(css,/:is\(\.page-domain,\.page-topic\) \.page-frame>main\{\s*margin-inline:0;\s*max-width:88rem;/);
+ assert.match(css,/:is\(\.page-domain,\.page-topic\) \.page-frame>main\{\s*margin-inline:0;\s*max-width:none;/);
  assert.match(css,/\.page-topic \.page-frame>main\{\s*justify-content:start;/);
- assert.match(css,/:is\(\.page-domain,\.page-topic\)\.docs-sidebar-hidden \.page-frame>main\{\s*margin-inline:auto;/);
+ assert.match(css,/:is\(\.page-domain,\.page-topic\)\.docs-sidebar-hidden \.page-frame>main\{\s*margin-inline:0;\s*max-width:none;/);
 });
 
 
@@ -403,4 +403,13 @@ test('Arc and Chapter sidebar keeps current Arc chapters beside independent nati
  assert.match(css,/\.sidebar-all-arcs>summary/);
  assert.match(css,/\.sidebar-current-arc a\[aria-current="page"\]/);
  assert.match(css,/\.sidebar-chapter-links li a\[aria-current="page"\]/);
+});
+
+
+test('knowledge page typography uses the full article measure without removing the TOC',()=>{
+ const css=fs.readFileSync(new URL('./assets/site.css',import.meta.url),'utf8');
+ assert.doesNotMatch(css,/max-width:(?:25ch|34ch|88ch|min\(100%,75ch\))/);
+ assert.match(css,/:is\(\.page-domain,\.page-topic\) \.knowledge-content\{\s*width:100%;\s*max-width:100%;/);
+ assert.match(css,/:is\(\.page-domain,\.page-topic\) \.page-frame>main>h1\{\s*width:100%;\s*min-width:0;\s*max-width:100%;/);
+ assert.match(css,/grid-template-columns:minmax\(0,1fr\) var\(--docs-toc-rail\)/);
 });
