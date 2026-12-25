@@ -19,7 +19,7 @@ main,nav,header,footer,.knowledge-content,.scroll,.page-frame>*{min-width:0;max-
 main{width:100%;margin:auto;max-width:var(--reading)}
 .page-root main,.page-domain main{max-width:76rem}
 .page-domain .knowledge-content{max-width:var(--reading)}
-.page-root .knowledge-content{max-width:none}.page-root .knowledge-content>:not(.knowledge-discovery){max-width:var(--reading)}
+.page-root .knowledge-content{max-width:100%}.page-root .knowledge-content>:not(.knowledge-discovery){max-width:100%}
 .page-root .domain-discovery{max-width:100%}
 h1,h2,h3,h4,h5,h6{color:var(--ink);line-height:1.28;overflow-wrap:anywhere}
 h1{font-size:clamp(1.85rem,3.2vw,2.25rem);font-weight:700;letter-spacing:-.025em;margin:.4rem 0 1.35rem}
@@ -100,7 +100,7 @@ input,button{font:inherit}input[type=search]{max-width:100%;padding:.5rem .65rem
 @media(hover:hover){.arc-card:not([data-preview-dismissed]):hover{z-index:6}.arc-card:not([data-preview-dismissed]):hover .arc-preview{visibility:visible;opacity:1;pointer-events:auto}}
 .arc-touch-hint{display:none;font-size:.875rem;color:var(--muted)}
 .arc-touch-preview .arc-touch-hint{display:block}
-.page-utility .knowledge-content{max-width:var(--reading)}
+.page-utility .knowledge-content{max-width:100%}
 
 /* Authored Chapter cards: descriptions remain visible without JavaScript. */
 .topic-discovery[data-authored-navigation] .chapter-card{margin:.8rem 0;padding:1rem;border:1px solid var(--border);border-radius:var(--radius);background:#fff;min-width:0}
@@ -127,7 +127,7 @@ input,button{font:inherit}input[type=search]{max-width:100%;padding:.5rem .65rem
 .page-root button{background:var(--accent);border-color:var(--accent);color:#fff}
 .page-root .page-frame{padding-block:clamp(1.5rem,4vw,3.5rem)}
 .page-root main{max-width:100%}
-.page-root main>h1{font-size:clamp(2rem,4vw,3rem);max-width:24ch;margin-bottom:1.5rem}
+.page-root main>h1{font-size:clamp(2rem,4vw,3rem);max-width:100%;margin-bottom:1.5rem}
 .page-root .knowledge-content h2{border-color:var(--border)}
 .page-root .domain-discovery>ul{grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}
 .page-root .arc-card{background:var(--surface);border-radius:var(--radius);box-shadow:none;transition:none}
@@ -148,12 +148,12 @@ input,button{font:inherit}input[type=search]{max-width:100%;padding:.5rem .65rem
 .page-root .top-search{grid-column:1/-1;grid-row:2;max-width:48rem;position:relative;margin:1.5rem auto 2rem;gap:.6rem}
 .page-root .top-search input{padding:.85rem 4.5rem .85rem 1rem;font-size:1rem}
 .page-root .search-shortcut{position:absolute;right:6.1rem;top:50%;transform:translateY(-50%);font-size:.75rem;color:var(--muted);border:1px solid var(--border);border-radius:4px;padding:.1rem .35rem;pointer-events:none}
-.page-root main>h1{max-width:36ch;margin-inline:auto;text-align:center}
+.page-root main>h1{max-width:100%;margin-inline:auto;text-align:center}
 .page-root .knowledge-content>:not(.knowledge-discovery){margin-inline:auto}
 .page-root .knowledge-content>h2:first-child{text-align:center;border:0;margin-top:1rem}
 .page-root .domain-discovery{margin-top:3rem}
 .page-root .domain-discovery h2{font-size:1.65rem}
-.page-root .domain-discovery>p{max-width:72ch}
+.page-root .domain-discovery>p{max-width:100%}
 .page-root .domain-discovery a.arc-card-link{padding:1.25rem 1.25rem .65rem}
 .page-root .arc-preview{padding:0 1.25rem 1.25rem}
 .page-root .arc-title{font-size:1.15rem}
@@ -169,7 +169,7 @@ input,button{font:inherit}input[type=search]{max-width:100%;padding:.5rem .65rem
 .page-root .local-clock{grid-column:3;grid-row:1;display:block}
 .page-root .local-clock[hidden]{display:none}
 .page-root .home-repository{grid-column:4;grid-row:1;display:flex;align-items:center;justify-content:center;width:2rem;height:2rem}
-.page-root main>h1{max-width:72ch;margin:0 0 1.25rem;text-align:left;font-size:clamp(1.85rem,3vw,2.65rem)}
+.page-root main>h1{max-width:100%;margin:0 0 1.25rem;text-align:left;font-size:clamp(1.85rem,3vw,2.65rem)}
 .page-root .knowledge-content>:not(.knowledge-discovery){margin-inline:0}
 .page-root .knowledge-content>h2:first-child{margin:0 0 1rem;text-align:left;font-size:clamp(1.35rem,2vw,1.65rem);padding:0}
 .page-root .knowledge-content>p{line-height:1.75;margin-bottom:1rem}
@@ -769,29 +769,29 @@ html{scroll-padding-top:var(--docs-scroll-offset,1rem)}
 :is(body,.page-root) .home-repository{grid-column:3;grid-row:1}
 :is(body,.page-root) .local-clock{grid-column:4;grid-row:1}
 :is(body,.page-root) .site-brand{letter-spacing:-.025em}
-/* Editorial hero typography; first title and introduction are given a clear visual rhythm. */
+/* Full-frame editorial typography on the homepage and utility pages; natural responsive wrapping. */
 .page-utility .utility-frame,
 .page-root .page-frame{padding-top:clamp(2.25rem,5vw,4.5rem)}
 .page-utility main>h1,
 .page-utility .search-workspace>h1,
 .page-root main>h1{
- max-width:23ch;
+ max-width:100%;
  font-size:clamp(2.25rem,4vw,3.5rem);
  line-height:1.12;
  letter-spacing:-.04em;
  margin:0 0 clamp(1.1rem,2vw,1.7rem);
- text-wrap:balance;
+ text-wrap:wrap;
 }
 .page-root .knowledge-content>h2:first-child{
- max-width:32ch;
+ max-width:100%;
  font-size:clamp(1.4rem,2.3vw,1.9rem);
  line-height:1.28;
  margin:0 0 1.35rem;
- text-wrap:balance;
+ text-wrap:wrap;
 }
 .page-utility .knowledge-content>p,
 .page-utility .search-workspace>p,
-.page-root .knowledge-content>p{max-width:68ch;line-height:1.8}
+.page-root .knowledge-content>p{max-width:100%;line-height:1.8}
 .page-root .hero-search{margin-bottom:clamp(2rem,3.5vw,3rem)}
 :is(.page-domain,.page-topic) .page-frame>main{
  position:relative;
@@ -1630,7 +1630,7 @@ html{scroll-padding-top:var(--docs-scroll-offset,1rem)}
 .reference-workspace::before{content:"";position:absolute;top:-1px;left:0;width:4.5rem;height:2px;background:var(--blue)}
 .reference-workspace>h2{margin:0 0 .75rem;font-size:clamp(1.6rem,2.4vw,2rem);letter-spacing:-.02em}
 .reference-summary,.reference-meta,.reference-context-label,.reference-result-count,.reference-copy-status{color:var(--muted);font-size:.875rem}
-.reference-summary{max-width:72ch;margin-bottom:1.5rem}
+.reference-summary{max-width:100%;margin-bottom:1.5rem}
 .reference-explorer,.reference-results-pane{min-width:0}
 .reference-filter{margin:0 0 1.25rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);min-width:0}
 .reference-filter-panel>summary{font-weight:650;cursor:pointer;padding:.85rem 1rem}
@@ -1677,10 +1677,10 @@ html{scroll-padding-top:var(--docs-scroll-offset,1rem)}
    directory and search workspaces retain their own semantics and behavior. */
 .page-utility .utility-frame{padding-bottom:clamp(1.5rem,4vw,3.5rem)}
 .page-utility .utility-frame>main{max-width:100%;margin-inline:0}
-.page-utility .knowledge-content{max-width:var(--reading);margin-inline:0}
+.page-utility .knowledge-content{width:100%;max-width:100%;margin-inline:0}
 .page-utility .knowledge-content>p{margin-bottom:1rem}
 .page-utility .knowledge-content h2{border-color:var(--border)}
-.page-utility .search-workspace{width:100%;max-width:52rem;margin-inline:0}
+.page-utility .search-workspace{width:100%;max-width:100%;margin-inline:0}
 .page-utility .search-workspace select{width:100%;border:1px solid var(--border);border-radius:var(--radius)}
 .page-utility .search-input-row>button{flex:none}
 .page-utility .search-workspace #results li{border-radius:var(--radius)}
