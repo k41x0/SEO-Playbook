@@ -8,7 +8,7 @@ const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/jav
 const server=http.createServer((req,res)=>{
  const u=new URL(req.url,'http://localhost');
  if(!u.pathname.startsWith(base+'/')){res.writeHead(404);res.end();return}
- if(u.pathname===base+'/search/'&&u.searchParams.has('legacy')){res.setHeader('Content-Type',mime['.html']);res.end(legacy);return}
+ if(u.pathname===base+'/search/'){res.setHeader('Content-Type',mime['.html']);res.end(u.searchParams.has('legacy')?legacy:fs.readFileSync('evidence/structured-search/standalone-control.html'));return}
  let f=path.resolve(root,u.pathname.slice(base.length+1));
  if(f!==root&&!f.startsWith(root+path.sep)){res.writeHead(403);res.end();return}
  if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');
