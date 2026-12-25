@@ -26,7 +26,7 @@ try{
  browser=await chromium.launch();report.browser=browser.version();
  const math=rows.find(r=>fs.readFileSync(path.join(root,r.route,'index.html'),'utf8').includes('katex'));
  const longest=[...files].sort((a,b)=>b.raw-a.raw)[0];
- const routes=[...new Set([rows[0].route,rows.find(r=>r.type==='domain').route,rows.find(r=>r.type==='topic').route,longest.route,math?.route,'search/'].filter(r=>r!==undefined))];
+ const routes=[...new Set([rows[0].route,rows.find(r=>r.type==='domain').route,rows.find(r=>r.type==='topic').route,longest.route,math?.route].filter(r=>r!==undefined))];
  for(const route of routes)for(let repeat=1;repeat<=3;repeat++){
   const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});
   try{
@@ -44,20 +44,18 @@ try{
    });
    const failures=[];page.on('requestfailed',q=>failures.push(q.url()));page.on('response',q=>{if(q.status()>=400)failures.push(q.status()+':'+q.url())});page.on('pageerror',e=>failures.push(e.message));
    for(const cache of ['cold','warm']){
-    const response=await page.goto(origin+route+(route==='search/'?'?qa-profile':''),{waitUntil:'load'});await page.waitForTimeout(2000);
+    const response=await page.goto(origin+route,{waitUntil:'load'});await page.waitForTimeout(2000);
     const metrics=await page.evaluate(()=>{const n=performance.getEntriesByType('navigation')[0],r=performance.getEntriesByType('resource').map(e=>({name:new URL(e.name).pathname,encoded:e.encodedBodySize,transfer:e.transferSize,duration:e.duration}));return {ttfb:n.responseStart,fcp:performance.getEntriesByName('first-contentful-paint')[0]?.startTime??null,lcp:window.lab.lcp,cls:window.lab.cls,longTaskBlockingEstimate:window.lab.longTasks.reduce((s,t)=>s+Math.max(0,t.duration-50),0),html:{encoded:n.encodedBodySize,transfer:n.transferSize},resources:r}});
     report.samples.push({route,repeat,cache,status:response?.status(),...metrics,failures:[...failures]});
     if(response?.status()!==200||failures.length)report.issues.push({route,repeat,cache,failures});
    }
-   if(route==='search/'){
+   if(route===rows[0].route&&process.env.O4_COMPARE!=='1'){
+    await page.locator('.mobile-search-control summary').click();
+    const input=page.locator('#global-search-overlay input'),status=page.locator('.search-overlay-status');
     for(const query of ['semantic','ranking']){
-     await page.locator('#query').fill(query);
-     const start=await page.evaluate(()=>performance.now());
-     await page.locator('#search button').click();
-     await page.locator('#results a').first().waitFor({timeout:30000});
-     const phases=await page.evaluate(()=>Object.fromEntries(performance.getEntriesByType('measure').filter(e=>e.name.startsWith('search:')).map(e=>[e.name,e.duration])));
-     if(!Number.isFinite(phases['search:submit-to-dom']))report.issues.push({route,repeat,query,error:'missing search phase evidence'});
-     report.search.push({repeat,query,phases,submitToResultMs:await page.evaluate(s=>performance.now()-s,start),resources:await page.evaluate(()=>performance.getEntriesByType('resource').filter(e=>/(?:search-index|structured-(?:resource|passage|reference|discovery))\.(json|bin)$/.test(e.name)).map(e=>({duration:e.duration,encoded:e.encodedBodySize,transfer:e.transferSize})))});
+     await input.fill('');const start=await page.evaluate(()=>performance.now());await input.fill(query);
+     await page.waitForFunction(()=>/^\d+ results$/.test(document.querySelector('.search-overlay-status').textContent),null,{timeout:30000});
+     report.search.push({repeat,query,interface:'overlay',inputToResultMs:await page.evaluate(s=>performance.now()-s,start),resources:await page.evaluate(()=>performance.getEntriesByType('resource').filter(e=>/structured-(?:resource|passage|reference|discovery)\.(json|bin)$/.test(e.name)).map(e=>({duration:e.duration,encoded:e.encodedBodySize,transfer:e.transferSize})))});
     }
    }
   }finally{await context.close()}
