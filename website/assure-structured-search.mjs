@@ -31,7 +31,9 @@ try{
    await page.locator('#global-search-overlay input').press('Escape');await page.waitForFunction(()=>!new URL(location.href).searchParams.has('search-overlay-open'));
    await page.keyboard.press('/');await page.locator('#global-search-overlay[open] input').waitFor();assert.equal(await page.evaluate(()=>document.activeElement===document.querySelector('#global-search-overlay input')),true);
    await page.locator('#global-search-overlay input').press('Escape');await page.waitForFunction(()=>!new URL(location.href).searchParams.has('search-overlay-open'));
-   if(width<768)await page.locator('.mobile-search-control summary').click();else await page.locator('.top-search [data-global-search-trigger]').click();
+   const launcher=page.locator(width<768?'.mobile-search-control summary':'.top-search [data-global-search-trigger]');
+   const beforeOverflow=await page.evaluate(()=>document.body.style.overflow);
+   await launcher.click();
    const dialog=page.locator('#global-search-overlay');await dialog.waitFor({state:'visible'});
    const input=dialog.locator('input'),scope=dialog.locator('.search-overlay-scope'),status=dialog.locator('.search-overlay-status');
    const result=dialog.locator('.search-overlay-option[href]');
@@ -50,7 +52,11 @@ try{
    await input.press('ArrowDown');assert.ok(await input.getAttribute('aria-activedescendant'));
    const axe=await new AxeBuilder({page}).analyze();assert.deepEqual(axe.violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>v.id),[]);
    assert.equal(await dialog.evaluate(e=>e.scrollWidth>e.clientWidth),false);
+   // Regression: a single Escape must close even with a populated search input.
+   assert.equal(await input.inputValue(),'retr');
    await input.press('Escape');await dialog.waitFor({state:'hidden'});await page.waitForFunction(()=>!new URL(location.href).searchParams.has('search-overlay-open'));
+   assert.equal(await page.evaluate(()=>document.body.style.overflow),beforeOverflow);
+   assert.equal(await launcher.evaluate(e=>document.activeElement===e),true);
    await page.goto(new URL(chapter,origin+'/').href);
    await page.keyboard.press('Control+k');await dialog.waitFor({state:'visible'});await submit('resource','04.7');assert.match(await result.first().textContent(),/BM25/i);
    await page.goto(origin+'/search/#q=BM25');await dialog.waitFor({state:'visible'});await result.first().waitFor({timeout:20000});assert.equal(new URL(page.url()).pathname,base+'/');

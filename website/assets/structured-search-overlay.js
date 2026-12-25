@@ -89,6 +89,9 @@ export function createSearchOverlay(onClose,onNavigate){
  input.addEventListener('input',()=>{if(!composing)schedule()});
  input.addEventListener('keydown',e=>{
   if(e.isComposing||e.keyCode===229||composing)return;
+  // A populated search input may consume Escape to clear its value before
+  // the browser dispatches the dialog's native cancel event. Close explicitly.
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(dialog.open)dialog.close();return}
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();select(selected===-1?(e.key==='ArrowDown'?0:options.length-1):selected+(e.key==='ArrowDown'?1:-1))}
   else if(e.key==='Enter'){e.preventDefault();if(selected>=0)options[selected]?.click();else if(hits.length)options.find(e=>e.id==='overlay-result-0')?.click();else if(query)schedule(true)}
  });
