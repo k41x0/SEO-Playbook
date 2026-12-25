@@ -113,7 +113,15 @@ export function sideNavigation(r,groups){
  const current='<section class="sidebar-current-section" aria-label="Current Arc chapters"><p class="sidebar-current-arc">'+activeParent+'</p><div id="sidebar-chapters" class="sidebar-chapter-links">'+chapters+'</div></section>';
  return '<nav id="global-arc-sidebar" class="domain-sidebar" aria-label="Arc navigation"><details data-desktop-open="domain"><summary>Knowledge navigation</summary><div class="sidebar-content">'+home+arcs+current+'</div></details></nav>';
 }
-// Remove only generated card decoration and navigation wrappers for authored-fidelity checks.
+// Split only the literal public label; never infer a new navigation title.
+function chapterIndexLabel(label){
+ const m=label.match(/^((?:Chapter\s+)?\d{2}\.\d+)(\s+[—–:-]\s+)(.+)$/u);
+ if(!m)return '<span class="chapter-index-title">'+esc(label)+'</span>';
+ return '<span class="chapter-index-number">'+esc(m[1])+'</span><span class="chapter-index-separator">'+esc(m[2])+'</span><span class="chapter-index-title">'+esc(m[3])+'</span>';
+}
+const chapterIndexCount=children=>'<p class="chapter-index-count" data-generated-chapter-index-count="1">'+children.length+' '+(children.length===1?'Chapter':'Chapters')+'</p>';
+const chapterIndexList=groups=>groups.map(g=>(g.label?'<p class="nav-group">'+esc(g.label)+'</p>':'')+'<ul>'+g.items.map(t=>'<li class="chapter-index-entry"><a class="chapter-index-link" href="'+esc(url(t))+'">'+chapterIndexLabel(t.title)+'</a></li>').join('')+'</ul>').join('');
+// Remove only generated index decoration and navigation wrappers for authored-fidelity checks.
 export function restoreAuthoredContent($,scope){
  scope.find('[data-generated-navigation="1"], [data-generated-home-search="1"]').remove();
  scope.find('[data-generated-arc-preview], [data-generated-search-link]').remove();
@@ -123,7 +131,9 @@ export function restoreAuthoredContent($,scope){
   a.parent().removeAttr('class').removeAttr('role');
  });
  scope.find('[data-arc-explorer-list]').removeAttr('data-arc-explorer-list').removeAttr('role');
- scope.find('[data-generated-chapter-card="1"]').each((_,el)=>$(el).replaceWith($(el).contents()));
+ scope.find('[data-generated-chapter-index-count="1"]').remove();
+ scope.find('a[data-chapter-index-label="1"]').each((_,el)=>{const a=$(el);a.text(a.text()).removeAttr('data-chapter-index-label');});
+ scope.find('[data-generated-chapter-index-entry="1"]').each((_,el)=>$(el).replaceWith($(el).contents()));
  const authored=scope.find('[data-authored-navigation="1"]');
  if(authored.length)authored.replaceWith(authored.contents());
 }
@@ -158,7 +168,7 @@ export function presentContent(r,$,groups){
     '<p class="arc-explorer-count">'+chapters.length+' '+(chapters.length===1?'Chapter':'Chapters')+'</p><ol class="arc-explorer-chapters" role="list">'+chapterLinks+'</ol><a class="arc-explorer-open" href="'+esc(url(arc))+'">'+esc('Explore '+label)+'</a></section>');
   });
  }else if(authoredChapterEnds.has(r.id)){
-  // Use the same authored Chapter navigation contract for reviewed Arcs 01–04.
+  // Use the same authored Chapter navigation contract for reviewed Arcs 01–07.
   if(body('[id="knowledge-discovery"]').length)throw Error('Generated discovery ID conflicts with authored content: '+r.id);
   const heading=body.root().children('h2#knowledge-architecture'),endHeading=body.root().children('h2#'+authoredChapterEnds.get(r.id));
   if(heading.length!==1||endHeading.length!==1)throw Error('Authored Chapter section missing: '+r.id);
@@ -175,12 +185,19 @@ export function presentContent(r,$,groups){
   const chapterMarkup=source.slice(start,end);
   const starts=chapterHeadings.map((_,e)=>chapterMarkup.indexOf(body(e).toString())).get();
   if(starts.some((v,i)=>v<0||(i>0&&v<=starts[i-1])))throw Error('Authored Chapter markup mismatch: '+r.id);
-  const cards=starts.map((v,i)=>'<div class="chapter-card" data-generated-chapter-card="1">'+chapterMarkup.slice(v,starts[i+1]??chapterMarkup.length)+'</div>').join('');
-  body=load(source.slice(0,start)+'<nav id="knowledge-discovery" class="knowledge-discovery topic-discovery" aria-label="Chapter navigation" data-authored-navigation="1">'+chapterMarkup.slice(0,starts[0])+cards+'</nav>'+source.slice(end),null,false);
+  const entries=starts.map((v,i)=>'<div class="chapter-index-entry" data-generated-chapter-index-entry="1">'+chapterMarkup.slice(v,starts[i+1]??chapterMarkup.length)+'</div>').join('');
+  body=load(source.slice(0,start)+'<nav id="knowledge-discovery" class="knowledge-discovery topic-discovery chapter-index" aria-label="Chapter navigation" data-authored-navigation="1">'+chapterMarkup.slice(0,starts[0])+entries+'</nav>'+source.slice(end),null,false);
+  const index=body('#knowledge-discovery');
+  index.children('h2').after(chapterIndexCount(children));
+  index.find('.chapter-index-entry>h3>a').each((_,el)=>{
+   const a=body(el);
+   if(a.children().length)throw Error('Chapter index requires plain authored label: '+a.attr('href'));
+   a.attr('data-chapter-index-label','1').html(chapterIndexLabel(a.text()));
+  });
  }else if(r.type==='domain'){
-  const children=r.type==='root'?domains():topics(r);
-  const sets=r.type==='root'?[{label:null,items:children}]:(groups.get(r.id)||[{label:null,items:children}]);
-  const discovery='<nav class="knowledge-discovery '+(r.type==='root'?'domain-discovery':'topic-discovery')+'" aria-label="Knowledge navigation" data-generated-navigation="1"><h2 id="knowledge-discovery">'+(r.type==='root'?'Explore knowledge arcs':'Explore chapters')+'</h2>'+groupList(sets,r)+'</nav>';
+  const children=topics(r);
+  const sets=groups.get(r.id)||[{label:null,items:children}];
+  const discovery='<nav class="knowledge-discovery topic-discovery chapter-index" aria-label="Knowledge navigation" data-generated-navigation="1"><h2 id="knowledge-discovery">Explore chapters</h2>'+chapterIndexCount(children)+chapterIndexList(sets)+'</nav>';
   if(body('[id="knowledge-discovery"]').length)throw Error('Generated discovery ID conflicts with authored content: '+r.id);
   const h2=body.root().children('h2').toArray();
   const purpose=r.type==='root'?0:h2.findIndex(e=>body(e).text().trim()==='Domain Purpose');

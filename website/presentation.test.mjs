@@ -184,11 +184,19 @@ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='do
    assert.equal(authored.length,1);
    assert.equal($('[data-generated-navigation="1"]').length,0);
    assert.equal(authored.attr('id'),'knowledge-discovery');
-   assert.equal(authored.find('.chapter-card').length,count);
+   assert.equal(authored.find('.chapter-index-entry').length,count);
    assert.equal($('nav.toc').length,0);
    assert.deepEqual(authored.find('h3 a').map((_,e)=>$(e).attr('href')).get(),topics(r).map(url));
    for(const chapter of topics(r))assert.equal(authored.find('a[href="'+url(chapter)+'"]').length,1,r.id+': discovery link '+chapter.id);
-   assert.equal(authored.find('.chapter-card p').length>=count*2,true);
+   assert.equal(authored.find('.chapter-index-entry p').length>=count*2,true);
+   assert.ok(authored.hasClass('chapter-index'));
+   assert.equal(authored.children('.chapter-index-count').text(),count+' Chapters');
+   for(const chapter of topics(r)){
+    const a=authored.find('h3 a[href="'+url(chapter)+'"]');
+    assert.equal(a.text(),'Chapter '+chapter.title.replace(/^Chapter\s+/i,''));
+    assert.equal(a.find('.chapter-index-number').text(),'Chapter '+chapter.id.split(':')[1]);
+    assert.ok(a.parent().attr('id'));
+   }
    if(isArc01){
     for(const id of ['domain-purpose','approach','knowledge-structure','scope-boundaries','documentation-standards','content-navigation','relationships-between-topics'])assert.equal($('[id="'+id+'"]').length,1);
    }else if(isArc02){
@@ -197,26 +205,30 @@ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='do
     for(const id of ['the-two-sides-of-a-search-engine','why-search-engine-fundamentals-matter-for-seo','content-preparation','query-time-processing','references'])assert.equal($('[id="'+id+'"][data-legacy-anchor="1"]').length,1);
    }else if(isArc04){
     assert.equal($('.knowledge-content h2').map((_,e)=>$(e).text()).get().join('|'),'What Is Information Retrieval?|Knowledge Architecture|How Information Retrieval Methods Connect|Beyond Information Retrieval');
-    for(const card of authored.find('.chapter-card').toArray())assert.equal($(card).children('h3').length,1);
+    for(const card of authored.find('.chapter-index-entry').toArray())assert.equal($(card).children('h3').length,1);
     for(const id of ['domain-purpose','scope','knowledge-structure','information-retrieval-conceptual-model','canonical-ownership-cross-domain-integration'])assert.equal($('[id="'+id+'"]').length,1);
    }else if(isArc05){
     assert.equal($('.knowledge-content h2').map((_,e)=>$(e).text()).get().join('|'),'Understand What People Search For—and Why|Knowledge Architecture|How Keyword Research Connects|Beyond Keyword Research');
-    for(const card of authored.find('.chapter-card').toArray())assert.equal($(card).children('h3').length,1);
+    for(const card of authored.find('.chapter-index-entry').toArray())assert.equal($(card).children('h3').length,1);
     for(const id of ['domain-purpose','scope-and-ownership','domain-structure','research-principles','development-status','related-domains'])assert.equal($('[id="'+id+'"][data-legacy-anchor="1"]').length,1);
    }else if(isArc07){
     assert.equal($('.knowledge-content h2').map((_,e)=>$(e).text()).get().join('|'),'Understand the Page Before You Optimize It|Knowledge Architecture|How On-Page SEO Connects|Beyond On-Page SEO');
-    for(const card of authored.find('.chapter-card').toArray())assert.equal($(card).children('h3').length,1);
+    for(const card of authored.find('.chapter-index-entry').toArray())assert.equal($(card).children('h3').length,1);
     for(const id of ['language-and-canonical-versions','domain-purpose','scope-and-ownership','domain-structure','cross-domain-integration','research-and-documentation-principles','development-status','related-domains','references'])assert.equal($('[id="'+id+'"][data-legacy-anchor="1"]').length,1);
    }else if(isArc06){
      assert.equal($('.knowledge-content h2').map((_,e)=>$(e).text()).get().join('|'),'Understand What Search Engines Actually Show You|Knowledge Architecture|How SERP Features Connect|Beyond SERP Features');
-     for(const card of authored.find('.chapter-card').toArray())assert.equal($(card).children('h3').length,1);
+     for(const card of authored.find('.chapter-index-entry').toArray())assert.equal($(card).children('h3').length,1);
     for(const id of ['domain-purpose','scope-and-ownership','domain-structure','documentation-and-research-principles','related-domains','development-status'])assert.equal($('[id="'+id+'"][data-legacy-anchor="1"]').length,1);
    }else{
     assert.equal($('.knowledge-content h2').map((_,e)=>$(e).text()).get().join('|'),'How Do Search Engines Rank Results?|Knowledge Architecture|How Ranking Systems Connect|Beyond Search Engine Algorithms');
-    for(const card of authored.find('.chapter-card').toArray())assert.equal($(card).children('h3').length,1);
+    for(const card of authored.find('.chapter-index-entry').toArray())assert.equal($(card).children('h3').length,1);
    }
   }else if(r.type==='domain'){
-   assert.equal($('[data-generated-navigation="1"]').length,1);
+   const index=$('[data-generated-navigation="1"]');
+   assert.equal(index.length,1);assert.ok(index.hasClass('chapter-index'));
+   assert.equal(index.children('.chapter-index-count').text(),topics(r).length+' Chapters');
+   assert.deepEqual(index.find('a[href]').map((_,e)=>$(e).attr('href')).get().sort(),topics(r).map(url).sort());
+   for(const chapter of topics(r))assert.equal(index.find('a[href="'+url(chapter)+'"]').text(),chapter.title);
    assert.equal($('nav.toc').length,0);
   }
   if(r.id.startsWith('topic:06.')){
@@ -307,7 +319,7 @@ test('all supporting Markdown pages render without a knowledge inventory id',asy
 test('global topbar and documentation linework are scoped to presentation CSS',()=>{
  const css=fs.readFileSync(new URL('./assets/site.css',import.meta.url),'utf8');
  assert.match(css,/\.site-header \.header-inner\{\s*width:100%;\s*max-width:none;/);
- assert.match(css,/\.page-domain \.topic-discovery\[data-authored-navigation\] \.chapter-card::before/);
+ assert.match(css,/\.page-domain \.topic-discovery\.chapter-index\{/);
  assert.match(css,/:is\(\.page-domain,\.page-topic\) \.page-frame>main::before/);
  assert.match(css,/:is\(\.page-domain,\.page-topic\) \.knowledge-content>h2/);
 });

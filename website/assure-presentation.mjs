@@ -54,6 +54,17 @@ try{
    const geo=await p.evaluate(()=>{const m=document.querySelector('main'),content=document.querySelector('.knowledge-content'),h=document.querySelector('h1');return {overflow:document.documentElement.scrollWidth>innerWidth,mainWidth:m.getBoundingClientRect().width,contentWidth:content.getBoundingClientRect().width,h1Visible:h.getBoundingClientRect().width>0,sidebar:document.querySelector('.domain-sidebar details')?.open??null,toc:document.querySelector('.toc details')?.open??null,columns:getComputedStyle(m).gridTemplateColumns}});
    if(geo.overflow||!geo.h1Visible||geo.mainWidth<=0||geo.contentWidth<=0)add(r.id,'viewport-geometry',{width,...geo});
    if(r.type==='domain'&&geo.toc!==null)add(r.id,'unexpected-arc-toc',width);
+   if(r.type==='domain'){
+    const directory=await p.evaluate(()=>{
+     const d=document.querySelector('main .chapter-index'),entries=d?[...d.querySelectorAll('.chapter-index-entry')]:[];
+     if(!d)return null;
+     const rect=d.getBoundingClientRect(),style=getComputedStyle(d);
+     return {count:entries.length,transparent:style.backgroundColor==='rgba(0, 0, 0, 0)',borderless:style.borderTopWidth==='0px',overflow:d.scrollWidth>d.clientWidth+1,
+      linksVisible:entries.every(e=>{const a=e.querySelector('a[href]'),b=a?.getBoundingClientRect();return b&&b.width>0&&b.height>0&&b.left>=rect.left-1&&b.right<=rect.right+1}),
+      proseVisible:entries.every(e=>[...e.querySelectorAll('p')].every(x=>x.getBoundingClientRect().height>0&&x.scrollWidth<=x.clientWidth+1))};
+    });
+    if(!directory||directory.count!==topics(r).length||!directory.transparent||!directory.borderless||directory.overflow||!directory.linksVisible||!directory.proseVisible)add(r.id,'editorial-chapter-index',{width,...directory});
+   }
    if(r.type!=='root'){
     const measure=await p.evaluate(()=>{
      const m=document.querySelector('main'),h=m.querySelector(':scope>h1'),c=m.querySelector(':scope>.knowledge-content'),toc=m.querySelector(':scope>nav.toc');
@@ -129,7 +140,7 @@ try{
   await p.keyboard.press('Tab');if(!await p.locator('.skip').evaluate(e=>e===document.activeElement))add(r.id,'skip-focus',390);
   await p.keyboard.press('Enter');if(!await p.locator('main').evaluate(e=>e===document.activeElement))add(r.id,'skip-activation',390);
   if(['domain:01','domain:02','domain:03','domain:04','domain:05','domain:06','domain:07'].includes(r.id)){
-   const cards=p.locator('.chapter-card');if(await cards.count()!==topics(r).length)add(r.id,'chapter-card-count',390);
+   const cards=p.locator('.chapter-index-entry');if(await cards.count()!==topics(r).length)add(r.id,'chapter-index-count',390);
    for(const card of await cards.all())if(!await card.locator('p').first().isVisible())add(r.id,'chapter-description-hidden',390);
   }
   if(r.id==='domain:07'||r.id==='topic:07.5'){
@@ -202,7 +213,11 @@ try{
    const nav=n.locator('#knowledge-discovery'),links=nav.locator('.arc-explorer-link'),panels=nav.locator('.arc-explorer-panel');
    if(await links.count()!==rows.filter(t=>t.type==='domain').length||await nav.locator('.arc-explorer-chapters a').count()!==rows.filter(t=>t.type==='topic').length||!await panels.last().isVisible()||await nav.locator('.arc-explorer-toggle:visible').count()!==0)add(r.id,'nojs-arc-explorer',390);
   }
-  if(['domain:01','domain:02','domain:03','domain:04','domain:05','domain:06','domain:07'].includes(r.id)){const cards=n.locator('.chapter-card');if(await cards.count()!==topics(r).length||!await cards.first().locator('p').first().isVisible())add(r.id,'nojs-chapter-discovery',390)}
+   if(r.type==='domain'){
+    const index=n.locator('main .chapter-index'),entries=index.locator('.chapter-index-entry');
+    if(await entries.count()!==topics(r).length||!await entries.first().locator('a').first().isVisible())add(r.id,'nojs-chapter-discovery',390);
+    if(await index.getAttribute('data-authored-navigation')==='1'&&!await entries.first().locator('p').first().isVisible())add(r.id,'nojs-chapter-prose',390);
+   }
   if(r.type==='domain'||r.type==='topic'){
    const d=n.locator('.domain-sidebar>details');await d.locator('summary').click();
    if(!await d.evaluate(e=>e.open)||!await n.locator('#sidebar-chapters li>a').first().isVisible())add(r.id,'nojs-navigation',390);
