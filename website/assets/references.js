@@ -49,7 +49,7 @@ if(workspace){
  form.addEventListener('submit',e=>e.preventDefault());
  form.addEventListener('change',apply);
  form.addEventListener('reset',e=>{e.preventDefault();reset();});
- if(matchMedia('(max-width:959px)').matches)panel.open=false;
+ panel.open=false;
  form.hidden=false;workspace.dataset.referenceEnhanced='1';apply();
  window.addEventListener('hashchange',revealFragment);revealFragment();
  if(navigator.clipboard?.writeText){
