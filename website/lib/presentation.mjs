@@ -117,11 +117,12 @@ export function sideNavigation(r,groups){
 export function restoreAuthoredContent($,scope){
  scope.find('[data-generated-navigation="1"], [data-generated-home-search="1"]').remove();
  scope.find('[data-generated-arc-preview], [data-generated-search-link]').remove();
- scope.find('a[data-arc-card-link]').each((_,el)=>{
+ scope.find('a[data-arc-explorer-link]').each((_,el)=>{
   const a=$(el),label=a.find('.arc-number').text()+' — '+a.find('.arc-title').text();
-  a.text(label).removeAttr('data-arc-card-link').removeAttr('class').removeAttr('aria-describedby');
-  a.parent().removeAttr('class');
+  a.text(label).removeAttr('data-arc-explorer-link').removeAttr('class').removeAttr('aria-describedby');
+  a.parent().removeAttr('class').removeAttr('role');
  });
+ scope.find('[data-arc-explorer-list]').removeAttr('data-arc-explorer-list').removeAttr('role');
  scope.find('[data-generated-chapter-card="1"]').each((_,el)=>$(el).replaceWith($(el).contents()));
  const authored=scope.find('[data-authored-navigation="1"]');
  if(authored.length)authored.replaceWith(authored.contents());
@@ -141,15 +142,20 @@ export function presentContent(r,$,groups){
   // Wrap the exact serialized range, including inter-element whitespace, so unwrapping preserves authored fidelity.
   body=load(source.slice(0,start)+'<nav id="knowledge-discovery" class="knowledge-discovery domain-discovery" aria-label="Knowledge navigation" data-authored-navigation="1">'+source.slice(start,end)+'</nav>'+source.slice(end),null,false);
   const {metadata}=loadMetadata(rows),arcNav=body('#knowledge-discovery');
-  arcNav.find('ul > li').each((i,el)=>{
+  arcNav.children('ul').attr('data-arc-explorer-list','1').attr('role','list');
+  arcNav.children('ul').children('li').each((i,el)=>{
    const li=body(el),a=li.children('a'),arc=domains()[i],number=arc.id.split(':')[1],label='Arc '+number;
    const title=arc.title.replace(/^(?:Domain\s+|Arc\s+)?\d{2}\s*[—–:-]\s*/i,'');
-   const summary=metadata[arc.id]?.description,previewId='arc-preview-'+number;
-   if(a.length!==1||li.text().trim()!==a.text()||a.text()!==label+' — '+title||!summary?.trim()||body('#'+previewId).length)throw Error('Arc card source or metadata mismatch: '+arc.id);
-   li.attr('class','arc-card');
-   a.attr('class','arc-card-link').attr('data-arc-card-link','1').attr('aria-describedby',previewId)
+   const summary=metadata[arc.id]?.description,previewId='arc-preview-'+number,panelId='arc-explorer-panel-'+number,titleId='arc-explorer-title-'+number,chapters=topics(arc);
+   if(a.length!==1||li.text().trim()!==a.text()||a.text()!==label+' — '+title||!summary?.trim()||[previewId,panelId,titleId].some(id=>body('#'+id).length)||!chapters.length)throw Error('Arc explorer source or metadata mismatch: '+arc.id);
+   li.attr('class','arc-explorer-item').attr('role','listitem');
+   a.attr('class','arc-explorer-link').attr('data-arc-explorer-link','1').attr('aria-describedby',previewId)
     .html('<span class="arc-number">'+esc(label)+'</span> <span class="arc-title">'+esc(title)+'</span>');
-   li.append('<div class="arc-preview" id="'+previewId+'" data-generated-arc-preview="1">'+esc(summary)+'</div>');
+   // Render every destination once in its panel at build time. Only presentation state is enhanced.
+   const chapterLinks=chapters.map(chapter=>'<li><a href="'+esc(url(chapter))+'">'+esc('Chapter '+chapter.title.replace(/^Chapter\s+/i,''))+'</a></li>').join('');
+   li.append('<button type="button" class="arc-explorer-toggle" data-generated-arc-preview="1" aria-label="'+esc('Preview '+label+' — '+title)+'" title="'+esc('Preview '+label)+'" aria-expanded="true" aria-controls="'+panelId+'" hidden><span aria-hidden="true" class="arc-explorer-chevron"></span></button>'+
+    '<section class="arc-explorer-panel" id="'+panelId+'" aria-labelledby="'+titleId+'" data-generated-arc-preview="1"><div class="arc-explorer-eyebrow">'+esc(label)+'</div><h3 id="'+titleId+'">'+esc(title)+'</h3><p class="arc-explorer-description" id="'+previewId+'">'+esc(summary)+'</p>'+
+    '<p class="arc-explorer-count">'+chapters.length+' '+(chapters.length===1?'Chapter':'Chapters')+'</p><ol class="arc-explorer-chapters" role="list">'+chapterLinks+'</ol><a class="arc-explorer-open" href="'+esc(url(arc))+'">'+esc('Explore '+label)+'</a></section>');
   });
  }else if(authoredChapterEnds.has(r.id)){
   // Use the same authored Chapter navigation contract for reviewed Arcs 01–04.

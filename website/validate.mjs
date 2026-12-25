@@ -48,11 +48,12 @@ for(const [url,r] of urls){
  const links=$('a[href]').map((i,e)=>$(e).attr('href')).get();
  if(!footerContract($))add('footer-navigation-contract',url);
  if(r.type==='root'){
-  const cards=$('.domain-discovery .arc-card'),arcs=rows.filter(t=>t.type==='domain');
-  if(cards.length!==arcs.length)add('arc-card-count',url);
-  cards.each((i,el)=>{
-   const card=$(el),arc=arcs[i],a=card.children('a.arc-card-link'),number=arc?.id.split(':')[1],summary=card.children('.arc-preview');
-   if(!arc||a.length!==1||a.attr('href')!==base+'/'+arc.route||a.find('.arc-number').text()!=='Arc '+number||a.find('.arc-title').text()!==arc.title.replace(/^(?:Domain\s+|Arc\s+)?\d{2}\s*[—–:-]\s*/i,'')||summary.length!==1||summary.text()!==metadata[arc.id].description||a.attr('aria-describedby')!==summary.attr('id'))add('arc-card-contract',url,arc?.id);
+  const items=$('.domain-discovery .arc-explorer-item'),arcs=rows.filter(t=>t.type==='domain');
+  if(items.length!==arcs.length)add('arc-explorer-count',url);
+  items.each((i,el)=>{
+   const item=$(el),arc=arcs[i],a=item.children('a.arc-explorer-link'),number=arc?.id.split(':')[1],panel=item.children('.arc-explorer-panel'),summary=panel.children('.arc-explorer-description'),toggle=item.children('.arc-explorer-toggle');
+   if(!arc||a.length!==1||a.attr('href')!==base+'/'+arc.route||a.find('.arc-number').text()!=='Arc '+number||a.find('.arc-title').text()!==arc.title.replace(/^(?:Domain\s+|Arc\s+)?\d{2}\s*[—–:-]\s*/i,'')||summary.length!==1||summary.text()!==metadata[arc.id].description||a.attr('aria-describedby')!==summary.attr('id')||panel.length!==1||panel.is('[hidden]')||toggle.length!==1||!toggle.is('[hidden]')||toggle.attr('aria-controls')!==panel.attr('id')||panel.find('a.arc-explorer-open').attr('href')!==base+'/'+arc.route)add('arc-explorer-contract',url,arc?.id);
+   if(arc){const chapters=rows.filter(t=>t.type==='topic'&&t.parent===arc.route).sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true}));const actual=panel.find('.arc-explorer-chapters a').map((_,e)=>[$(e).attr('href'),$(e).text()]).get(),expected=chapters.flatMap(t=>[base+'/'+t.route,'Chapter '+t.title.replace(/^Chapter\s+/i,'')]);if(JSON.stringify(actual)!==JSON.stringify(expected))add('arc-explorer-chapter-coverage',url,arc.id)}
   });
  }
  const observed=observeLinks($,r,urls,origin,base);linkRecords.push(...observed.observations);for(const href of observed.privateReferences)add('private-link-reference',url,href);

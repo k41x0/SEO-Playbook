@@ -4,6 +4,36 @@
  const update=()=>{d.open=media.matches};update();media.addEventListener('change',update);
  }
 
+ // The explorer retains the authored link order and static panels in the DOM.
+ const explorer=document.querySelector('.page-root #knowledge-discovery[data-authored-navigation]');
+ if(explorer){
+  const list=explorer.querySelector(':scope > ul[data-arc-explorer-list]');
+  const items=list?[...list.children]:[];
+  const entries=items.map(item=>({item,button:item.querySelector(':scope > .arc-explorer-toggle'),panel:item.querySelector(':scope > .arc-explorer-panel')}));
+  if(entries.length&&entries.every(e=>e.button&&e.panel&&e.button.getAttribute('aria-controls')===e.panel.id)){
+   const desktop=matchMedia('(min-width:960px)');let active=0;
+   const setActive=index=>{
+    active=index;
+    entries.forEach(({item,button,panel},i)=>{
+     const selected=i===active;
+     if(!selected&&panel.contains(document.activeElement))button.focus({preventScroll:true});
+     button.setAttribute('aria-expanded',String(selected));panel.hidden=!selected;item.toggleAttribute('data-arc-selected',selected);
+    });
+   };
+   list.style.setProperty('--arc-count',String(entries.length));
+   entries.forEach(({item,button},i)=>{
+    item.style.setProperty('--arc-row',String(i+1));button.hidden=false;
+    button.addEventListener('click',()=>setActive(!desktop.matches&&active===i?-1:i));
+    button.addEventListener('keydown',event=>{
+     const next=event.key==='ArrowDown'?(i+1)%entries.length:event.key==='ArrowUp'?(i+entries.length-1)%entries.length:event.key==='Home'?0:event.key==='End'?entries.length-1:null;
+     if(next===null)return;event.preventDefault();entries[next].button.focus();if(desktop.matches)setActive(next);
+    });
+   });
+   setActive(0);explorer.setAttribute('data-arc-explorer-ready','1');
+   desktop.addEventListener('change',()=>{if(desktop.matches&&active<0)setActive(0)});
+  }
+ }
+
  const navToggle=document.querySelector('[data-layout-sidebar-toggle]');
  const navPanel=document.getElementById('global-arc-sidebar');
  const crumbBar=document.querySelector('.nav-crumb-bar');

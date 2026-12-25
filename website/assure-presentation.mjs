@@ -16,7 +16,7 @@ for(const r of rows){
  const html=fs.readFileSync('dist/'+r.route+'index.html','utf8'),$=load(html),original=(await renderContent(r)).html(),main=$('.knowledge-content');
  const generated=main.find('[data-generated-navigation="1"]');
  const authored=main.find('[data-authored-navigation="1"]');
- const discovery=generated.add(authored).find('a[href]').map((_,e)=>$(e).attr('href')).get(),expected=r.type==='root'?rows.filter(t=>t.type==='domain').map(url):r.type==='domain'?topics(r).map(url):[];
+ const discovery=generated.add(authored).find('a[href]').map((_,e)=>$(e).attr('href')).get(),expected=r.type==='root'?rows.filter(t=>t.type==='domain').flatMap(arc=>[url(arc),...topics(arc).map(url),url(arc)]):r.type==='domain'?topics(r).map(url):[];
  if(JSON.stringify([...discovery].sort())!==JSON.stringify([...expected].sort()))add(r.id,'discovery-coverage',discovery);
  if(r.type==='domain'||r.type==='topic'){
   const parent=r.type==='domain'?r:rows.find(t=>t.type==='domain'&&t.route===r.parent);
@@ -159,17 +159,34 @@ try{
    if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))add(r.id,'mobile-menu-overflow',390);
    await p.locator('.mobile-more-control summary').click();
    await p.setViewportSize({width:1280,height:800});await p.goto(origin+url(r));
-   const card=p.locator('.arc-card').first(),link=card.locator('a'),preview=card.locator('.arc-preview');
-   if(!await preview.isVisible())add(r.id,'arc-summary-visible',1280);
+   const explorer=p.locator('#knowledge-discovery'),toggles=explorer.locator('.arc-explorer-toggle'),panels=explorer.locator('.arc-explorer-panel');
+   await p.waitForFunction(()=>document.querySelector('#knowledge-discovery')?.hasAttribute('data-arc-explorer-ready'));
+   if(await panels.count()!==rows.filter(t=>t.type==='domain').length)add(r.id,'arc-explorer-count',1280);
+   if(!await panels.first().isVisible()||await panels.nth(1).isVisible())add(r.id,'arc-explorer-default',1280);
+   await toggles.nth(3).click();
+   if(await panels.first().isVisible()||!await panels.nth(3).isVisible()||await toggles.nth(3).getAttribute('aria-expanded')!=='true')add(r.id,'arc-explorer-selection',1280);
+   const geometry=await explorer.evaluate(e=>{const l=e.querySelector('.arc-explorer-link').getBoundingClientRect(),p=e.querySelector('.arc-explorer-panel:not([hidden])').getBoundingClientRect();return {right:p.left>l.right,aligned:Math.abs(p.top-l.top)<3,overflow:e.scrollWidth>e.clientWidth+1}});
+   if(!geometry.right||!geometry.aligned||geometry.overflow)add(r.id,'arc-explorer-desktop-geometry',geometry);
+   await toggles.nth(3).press('ArrowDown');
+   if(!await panels.nth(4).isVisible()||!await toggles.nth(4).evaluate(e=>document.activeElement===e))add(r.id,'arc-explorer-keyboard',1280);
    if(!await p.locator('.local-clock').isVisible())add(r.id,'local-clock-visible',1280);
    const touch=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true}),mobile=await touch.newPage();
-   await mobile.goto(origin+url(r));const tap=mobile.locator('.arc-card-link').first(),target=await tap.getAttribute('href');
-   if(!await mobile.locator('.arc-preview').first().isVisible())add(r.id,'arc-summary-mobile',390);
+   await mobile.goto(origin+url(r));const mobileExplorer=mobile.locator('#knowledge-discovery'),mobileToggles=mobileExplorer.locator('.arc-explorer-toggle'),mobilePanels=mobileExplorer.locator('.arc-explorer-panel');
+   await mobileToggles.nth(1).tap();
+   if(await mobilePanels.first().isVisible()||!await mobilePanels.nth(1).isVisible())add(r.id,'arc-explorer-mobile-disclosure',390);
+   await mobileToggles.nth(1).tap();
+   if(await mobilePanels.nth(1).isVisible())add(r.id,'arc-explorer-mobile-collapse',390);
+   await mobileToggles.first().tap();
+   const tap=mobileExplorer.locator('.arc-explorer-link').first(),target=await tap.getAttribute('href');
    await Promise.all([mobile.waitForURL(u=>u.pathname===target),tap.tap()]);
    await touch.close();
   }
   await context.close();
   const nojs=await browser.newContext({viewport:{width:390,height:844},javaScriptEnabled:false}),n=await nojs.newPage();await n.goto(origin+url(r));if(!(await n.locator('.knowledge-content').textContent())?.trim())add(r.id,'nojs-content',390);
+  if(r.type==='root'){
+   const nav=n.locator('#knowledge-discovery'),links=nav.locator('.arc-explorer-link'),panels=nav.locator('.arc-explorer-panel');
+   if(await links.count()!==rows.filter(t=>t.type==='domain').length||await nav.locator('.arc-explorer-chapters a').count()!==rows.filter(t=>t.type==='topic').length||!await panels.last().isVisible()||await nav.locator('.arc-explorer-toggle:visible').count()!==0)add(r.id,'nojs-arc-explorer',390);
+  }
   if(['domain:01','domain:02','domain:03','domain:04','domain:05','domain:06','domain:07'].includes(r.id)){const cards=n.locator('.chapter-card');if(await cards.count()!==topics(r).length||!await cards.first().locator('p').first().isVisible())add(r.id,'nojs-chapter-discovery',390)}
   if(r.type==='domain'||r.type==='topic'){
    const d=n.locator('.domain-sidebar>details');await d.locator('summary').click();

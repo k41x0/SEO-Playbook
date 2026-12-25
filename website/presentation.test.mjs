@@ -160,13 +160,19 @@ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='do
    assert.equal($('head title').text(),'SEO Playbook: Probably Not Another SEO Guru Guide by k41');
    assert.equal($('main h1').text(),'SEO Playbook: Probably Not Another SEO Guru Guide by k41');
    assert.equal($('head meta[name=description]').attr('content'),'SEO Playbook by k41 is an evidence-driven knowledge base for search engine optimization (SEO), search engines, information retrieval, and AI-powered search.');
-   assert.deepEqual(authored.find('a[href]').map((_,e)=>$(e).attr('href')).get(),rows.filter(t=>t.type==='domain').map(url));
-   assert.equal(authored.find('a[href="'+url(rows.find(t=>t.id==='domain:01'))+'"]').length,1);
+   assert.deepEqual(authored.find('a[data-arc-explorer-link]').map((_,e)=>$(e).attr('href')).get(),rows.filter(t=>t.type==='domain').map(url));
+   assert.equal(authored.find('a[data-arc-explorer-link][href="'+url(rows.find(t=>t.id==='domain:01'))+'"]').length,1);
    for(const arc of rows.filter(t=>t.type==='domain')){
-    const number=arc.id.split(':')[1],a=authored.find('a[href="'+url(arc)+'"]');
+    const number=arc.id.split(':')[1],a=authored.find('a[data-arc-explorer-link][href="'+url(arc)+'"]');
     assert.equal(a.find('.arc-number').text(),'Arc '+number);
     assert.equal(a.find('.arc-title').text(),arc.title.replace(/^(?:Domain\s+|Arc\s+)?\d{2}\s*[—–:-]\s*/i,''));
     assert.equal($('#'+a.attr('aria-describedby')).text(),metadata[arc.id].description);
+    const item=a.parent(),toggle=item.children('.arc-explorer-toggle'),panel=item.children('.arc-explorer-panel');
+    assert.equal(toggle.attr('aria-controls'),panel.attr('id'));assert.ok(toggle.is('[hidden]'));assert.ok(!panel.is('[hidden]'));
+    assert.deepEqual(panel.find('.arc-explorer-chapters a').map((_,e)=>$(e).attr('href')).get(),topics(arc).map(url));
+    assert.deepEqual(panel.find('.arc-explorer-chapters a').map((_,e)=>$(e).text()).get(),topics(arc).map(t=>'Chapter '+t.title.replace(/^Chapter\s+/i,'')));
+    assert.equal(panel.find('.arc-explorer-count').text(),topics(arc).length+' '+(topics(arc).length===1?'Chapter':'Chapters'));
+    assert.equal(panel.find('a.arc-explorer-open').attr('href'),url(arc));
    }
   }
   if(['domain:01','domain:02','domain:03','domain:04','domain:05','domain:06','domain:07'].includes(r.id)){
