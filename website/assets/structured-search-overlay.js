@@ -43,14 +43,16 @@ export function createSearchOverlay(onClose){
    const discovery=loadDiscovery().catch(()=>null);
    try{
     const index=await loadIndex('resource');if(seq!==request||!dialog.open)return;
-    const hits=rankIndexed(index,q);const d=await discovery;if(seq!==request||!dialog.open)return;
+    const hits=rankIndexed(index,q);
+    if(hits.length){const g=group('Knowledge results');for(const [i,{r}] of hits.slice(0,6).entries())row(g,'overlay-result-'+i,r.title,'open',r.url)}
+    status.textContent=hits.length?hits.length+' results':'No matching results.';showAll(q,hits.length);collect();
+    const d=await discovery;if(seq!==request||!dialog.open)return;
     let terms=[];
     if(d&&/(^|\s)[\p{L}\p{N}]{2,32}$/u.test(q)&&!q.includes('"'))terms=autocomplete({vocabulary:d.vocabularies.resource},q,5);
     if(!hits.length)terms=[...new Set([...terms,...prefixSuggestions(index,q),...typoSuggestions(index,q)])].slice(0,5);
     terms=terms.filter(t=>t!==q);
-    if(terms.length){const g=group('Search suggestions');for(const [i,t] of terms.entries()){const e=row(g,'overlay-suggestion-'+i,t,'complete');e.addEventListener('click',()=>{input.value=t;input.focus();schedule(true)})}}
-    if(hits.length){const g=group('Knowledge results');for(const [i,{r}] of hits.slice(0,6).entries())row(g,'overlay-result-'+i,r.title,'open',r.url)}
-    status.textContent=hits.length?hits.length+' results':'No matching results.';showAll(q,hits.length);collect();
+    if(terms.length){const active=options[selected]?.id;const g=group('Search suggestions');scroller.prepend(g);for(const [i,t] of terms.entries()){const e=row(g,'overlay-suggestion-'+i,t,'complete');e.addEventListener('click',()=>{input.value=t;input.focus();schedule(true)})}collect();if(active)select(options.findIndex(e=>e.id===active))}
+
    }catch{if(seq===request&&dialog.open){status.textContent='Search unavailable. Open the full search page or try again.';showAll(q,0);collect()}}
   };
   if(immediate)void run();else timer=setTimeout(run,200);
