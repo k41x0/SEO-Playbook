@@ -99,9 +99,7 @@
   const urlState=()=>new URL(location.href);
   const isOpenURL=()=>urlState().searchParams.get('search-overlay-open')==='true';
   function cleanURL(){const u=urlState();u.searchParams.delete('search-overlay-open');u.searchParams.delete('search-overlay-input');const state={...history.state};delete state.k41SearchOverlayEntry;history.replaceState(state,'',u)}
-  async function open(q='',opener=trigger(),fromURL=false){
-   const seq=++opening;
-   try{
+  function prepare(){
     if(!pending)pending=import(moduleURL.href).then(m=>m.createSearchOverlay(()=>{
      if(suppressClose){suppressClose=false;return}
      if(isOpenURL()){if(history.state?.k41SearchOverlayEntry===true)history.back();else cleanURL();}
@@ -109,8 +107,13 @@
      suppressClose=true;instance.close();if(isOpenURL())cleanURL();
      if(target.origin===location.origin&&target.pathname===location.pathname&&target.search===location.search&&target.hash===location.hash){const id=decodeURIComponent(target.hash.slice(1));document.getElementById(id)?.scrollIntoView()}
      else location.assign(target.href);
-    })).catch(e=>{pending=null;throw e});
-    instance=await pending;if(seq!==opening)return;
+    })).then(value=>{instance=value;return value}).catch(e=>{pending=null;throw e});
+    return pending;
+  }
+  async function open(q='',opener=trigger(),fromURL=false){
+   const seq=++opening;
+   try{
+    if(!instance)await prepare();if(seq!==opening)return;
     if(!fromURL&&!isOpenURL()){const u=urlState();u.searchParams.set('search-overlay-open','true');history.pushState({...history.state,k41SearchOverlayEntry:true},'',u)}
     // Direct links may supply a query. Never put typed queries into the page URL.
     if(urlState().searchParams.has('search-overlay-input')){const u=urlState();u.searchParams.delete('search-overlay-input');history.replaceState(history.state,'',u)}
@@ -128,6 +131,8 @@
    const hint=document.createElement('kbd');hint.textContent='/';hint.setAttribute('aria-hidden','true');
    launch.append(label,hint);launch.addEventListener('click',()=>void open('',launch));
    field.hidden=true;submit.hidden=true;search.append(launch);search.classList.add('search-trigger-enhanced');
+   search.addEventListener('click',e=>{if(!launch.contains(e.target)){e.preventDefault();void open('',launch)}});
+   search.addEventListener('submit',e=>{e.preventDefault();void open(field.value,launch)});
   }
   const summary=mobileSearch?.querySelector('summary');if(summary){summary.setAttribute('aria-haspopup','dialog');summary.addEventListener('click',e=>{e.preventDefault();void open('',summary)})}
   document.addEventListener('keydown',e=>{
@@ -138,7 +143,7 @@
   });
   function sync(){if(isOpenURL()){if(!instance?.isOpen){const u=urlState();let q=u.searchParams.get('search-overlay-input')??'';if(u.hash.startsWith('#q=')){try{q=decodeURIComponent(u.hash.slice(3))}catch{}u.hash=''}u.searchParams.delete('search-overlay-input');history.replaceState(history.state,'',u);void open(q,trigger(),true)}}
    else{opening++;if(instance?.isOpen){suppressClose=true;instance.close()}}}
-  window.addEventListener('popstate',sync);if(isOpenURL())sync();
+  window.addEventListener('popstate',sync);if(isOpenURL())sync();else void prepare().catch(()=>{});
  }else{
   for(const search of searches)search.addEventListener('submit',event=>{event.preventDefault();const query=search.querySelector('input').value.trim();if(query)fallback(search,query)});
   document.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){
