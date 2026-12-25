@@ -29,9 +29,9 @@ export const footerPages=[
   "indexable": true,
   "source": "REFERENCES.md",
   "title": "References",
-  "h1": "SEO References & Research Sources | k41",
-  "documentTitle": "SEO References & Research Sources | k41",
-  "description": "Explore the research papers, technical standards, official documentation, and other sources referenced throughout SEO Playbook by k41."
+  "h1": "SEO Playbook: References & Research Sources | k41",
+  "documentTitle": "SEO Playbook: References & Research Sources | k41",
+  "description": "Explore SEO research papers, official search engine documentation, technical standards, and research sources cited throughout SEO Playbook by k41."
  },
  {
   "route": "editorial-policy/",

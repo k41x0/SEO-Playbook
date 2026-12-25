@@ -1,11 +1,15 @@
-# SEO References & Research Sources | k41
+# SEO Playbook: References & Research Sources | k41
 
-**Evidence before ego.** SEO Playbook by k41 connects its explanations of search, information retrieval, technical SEO, and AI-powered discovery to research papers, technical standards, official documentation, and other cited sources. This directory makes those sources easier to find and trace back to the Chapters that use them.
+**SEO advice is everywhere. Evidence is a little harder to find.**
 
-## How to use these references
+Explore the research papers, official search engine documentation, technical standards, and other sources referenced throughout SEO Playbook by k41.
 
-Browse by title or filter by source name, website, or citing resource. Open the original source to read it in context, or follow a Chapter link to see how the Playbook uses it. Alternate links are retained where the authored references identify the same source; a shared title alone is not proof that two editions or documents are identical.
+This reference directory connects the published knowledge of search engine optimization (SEO), search engine technology, information retrieval, and AI-powered search to its original research sources.
 
-Citation numbers, access dates, versions, and qualifications belong to the original reference context. A link is a starting point for verification, not a guarantee that a source is current or that every claim is established. The [Editorial Policy](EDITORIAL-POLICY.md) explains how the Playbook treats evidence, uncertainty, and corrections.
+## How to Use These References
 
-**Follow the evidence. Read the source. Question the conclusion.**
+Browse the reference directory by source title, website, or citing resource. Open original publications, discover relevant research, and follow associated Chapter links to explore how each source is used throughout SEO Playbook.
+
+Alternate source links are retained where supported by the original citation context.
+
+**Explore the knowledge. Trace the references. Read the original sources.**
