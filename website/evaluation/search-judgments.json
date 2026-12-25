@@ -1,0 +1,1087 @@
+{
+  "schema_version": "1.0.0",
+  "status": "initial_single_assessor_sparse_judgments",
+  "authored_at": "2026-12-25",
+  "source_revision": "556ac2928737404bc22dab3f6c510a89cc2a2a2b",
+  "method": "Manually authored scope-based judgments before further tuning, using public resource inventory, inspected headings and reviewed source registry. Grades 3 primary, 2 directly supporting. Unjudged items treated as zero only for this finite fixture. Not exhaustive pooled judgments, not independently assessed; do not interpret as corpus-wide recall or human validation. Reference mode has no legacy comparable source-ranking baseline. Section metrics use grouped resource IDs with separate target-heading checks. Typo/prefix report raw query and explicit suggestion-assisted path separately. Retain frozen fixture, separate future unseen held-out judgments.",
+  "queries": [
+    {
+      "id": "Q001",
+      "category": "exact",
+      "query": "Arc 01",
+      "scope": "resource",
+      "judgments": {
+        "domain:01": 3
+      },
+      "rationale": "Explicit inventory identifier; exact destination required."
+    },
+    {
+      "id": "Q002",
+      "category": "exact",
+      "query": "04",
+      "scope": "resource",
+      "judgments": {
+        "domain:04": 3
+      },
+      "rationale": "Explicit inventory identifier; exact destination required."
+    },
+    {
+      "id": "Q003",
+      "category": "exact",
+      "query": "Arc 07",
+      "scope": "resource",
+      "judgments": {
+        "domain:07": 3
+      },
+      "rationale": "Explicit inventory identifier; exact destination required."
+    },
+    {
+      "id": "Q004",
+      "category": "exact",
+      "query": "10",
+      "scope": "resource",
+      "judgments": {
+        "domain:10": 3
+      },
+      "rationale": "Explicit inventory identifier; exact destination required."
+    },
+    {
+      "id": "Q005",
+      "category": "exact",
+      "query": "Arc 16",
+      "scope": "resource",
+      "judgments": {
+        "domain:16": 3
+      },
+      "rationale": "Explicit inventory identifier; exact destination required."
+    },
+    {
+      "id": "Q006",
+      "category": "exact",
+      "query": "01.1",
+      "scope": "resource",
+      "judgments": {
+        "topic:01.1": 3
+      },
+      "rationale": "Explicit inventory identifier; exact destination required."
+    },
+    {
+      "id": "Q007",
+      "category": "exact",
+      "query": "Chapter 02.4",
+      "scope": "resource",
+      "judgments": {
+        "topic:02.4": 3
+      },
+      "rationale": "Explicit inventory identifier; exact destination required."
+    },
+    {
+      "id": "Q008",
+      "category": "exact",
+      "query": "02.10",
+      "scope": "resource",
+      "judgments": {
+        "topic:02.10": 3
+      },
+      "rationale": "Explicit inventory identifier; exact destination required."
+    },
+    {
+      "id": "Q009",
+      "category": "exact",
+      "query": "Chapter 03.5",
+      "scope": "resource",
+      "judgments": {
+        "topic:03.5": 3
+      },
+      "rationale": "Explicit inventory identifier; exact destination required."
+    },
+    {
+      "id": "Q010",
+      "category": "exact",
+      "query": "03.11",
+      "scope": "resource",
+      "judgments": {
+        "topic:03.11": 3
+      },
+      "rationale": "Explicit inventory identifier; exact destination required."
+    },
+    {
+      "id": "Q011",
+      "category": "exact",
+      "query": "Chapter 04.4",
+      "scope": "resource",
+      "judgments": {
+        "topic:04.4": 3
+      },
+      "rationale": "Explicit inventory identifier; exact destination required."
+    },
+    {
+      "id": "Q012",
+      "category": "exact",
+      "query": "04.7",
+      "scope": "resource",
+      "judgments": {
+        "topic:04.7": 3
+      },
+      "rationale": "Explicit inventory identifier; exact destination required."
+    },
+    {
+      "id": "Q013",
+      "category": "exact",
+      "query": "Chapter 04.12",
+      "scope": "resource",
+      "judgments": {
+        "topic:04.12": 3
+      },
+      "rationale": "Explicit inventory identifier; exact destination required."
+    },
+    {
+      "id": "Q014",
+      "category": "exact",
+      "query": "05.5",
+      "scope": "resource",
+      "judgments": {
+        "topic:05.5": 3
+      },
+      "rationale": "Explicit inventory identifier; exact destination required."
+    },
+    {
+      "id": "Q015",
+      "category": "exact",
+      "query": "Chapter 07.5",
+      "scope": "resource",
+      "judgments": {
+        "topic:07.5": 3
+      },
+      "rationale": "Explicit inventory identifier; exact destination required."
+    },
+    {
+      "id": "Q016",
+      "category": "exact",
+      "query": "09.6",
+      "scope": "resource",
+      "judgments": {
+        "topic:09.6": 3
+      },
+      "rationale": "Explicit inventory identifier; exact destination required."
+    },
+    {
+      "id": "Q017",
+      "category": "exact",
+      "query": "Chapter 10.6",
+      "scope": "resource",
+      "judgments": {
+        "topic:10.6": 3
+      },
+      "rationale": "Explicit inventory identifier; exact destination required."
+    },
+    {
+      "id": "Q018",
+      "category": "exact",
+      "query": "11.4",
+      "scope": "resource",
+      "judgments": {
+        "topic:11.4": 3
+      },
+      "rationale": "Explicit inventory identifier; exact destination required."
+    },
+    {
+      "id": "Q019",
+      "category": "exact",
+      "query": "Chapter 13.7",
+      "scope": "resource",
+      "judgments": {
+        "topic:13.7": 3
+      },
+      "rationale": "Explicit inventory identifier; exact destination required."
+    },
+    {
+      "id": "Q020",
+      "category": "exact",
+      "query": "16.5",
+      "scope": "resource",
+      "judgments": {
+        "topic:16.5": 3
+      },
+      "rationale": "Explicit inventory identifier; exact destination required."
+    },
+    {
+      "id": "Q021",
+      "category": "technical",
+      "query": "BM25",
+      "scope": "resource",
+      "judgments": {
+        "topic:04.7": 3,
+        "topic:04.6": 2,
+        "topic:04.10": 2
+      },
+      "rationale": "Primary specialist subject and selected directly supporting chapter scopes; partial relevance inventory."
+    },
+    {
+      "id": "Q022",
+      "category": "technical",
+      "query": "TF-IDF",
+      "scope": "resource",
+      "judgments": {
+        "topic:04.6": 3,
+        "topic:04.3": 2
+      },
+      "rationale": "Primary specialist subject and selected directly supporting chapter scopes; partial relevance inventory."
+    },
+    {
+      "id": "Q023",
+      "category": "technical",
+      "query": "robots.txt",
+      "scope": "resource",
+      "judgments": {
+        "topic:10.4": 3,
+        "topic:10.3": 2
+      },
+      "rationale": "Primary specialist subject and selected directly supporting chapter scopes; partial relevance inventory."
+    },
+    {
+      "id": "Q024",
+      "category": "technical",
+      "query": "rel=canonical",
+      "scope": "resource",
+      "judgments": {
+        "topic:10.6": 3,
+        "topic:10.2": 2
+      },
+      "rationale": "Primary specialist subject and selected directly supporting chapter scopes; partial relevance inventory."
+    },
+    {
+      "id": "Q025",
+      "category": "technical",
+      "query": "HTTP/2",
+      "scope": "resource",
+      "judgments": {
+        "topic:10.7": 3,
+        "topic:10.10": 2,
+        "topic:02.10": 2
+      },
+      "rationale": "Primary specialist subject and selected directly supporting chapter scopes; partial relevance inventory."
+    },
+    {
+      "id": "Q026",
+      "category": "technical",
+      "query": "H1–H6",
+      "scope": "resource",
+      "judgments": {
+        "topic:07.5": 3,
+        "topic:07.8": 2
+      },
+      "rationale": "Primary specialist subject and selected directly supporting chapter scopes; partial relevance inventory."
+    },
+    {
+      "id": "Q027",
+      "category": "technical",
+      "query": "nDCG",
+      "scope": "resource",
+      "judgments": {
+        "topic:04.12": 3,
+        "topic:03.12": 2
+      },
+      "rationale": "Primary specialist subject and selected directly supporting chapter scopes; partial relevance inventory."
+    },
+    {
+      "id": "Q028",
+      "category": "technical",
+      "query": "MRR",
+      "scope": "resource",
+      "judgments": {
+        "topic:04.12": 3,
+        "topic:04.11": 2
+      },
+      "rationale": "Primary specialist subject and selected directly supporting chapter scopes; partial relevance inventory."
+    },
+    {
+      "id": "Q029",
+      "category": "technical",
+      "query": "PageRank",
+      "scope": "resource",
+      "judgments": {
+        "topic:03.5": 3,
+        "topic:11.1": 2
+      },
+      "rationale": "Primary specialist subject and selected directly supporting chapter scopes; partial relevance inventory."
+    },
+    {
+      "id": "Q030",
+      "category": "technical",
+      "query": "hreflang",
+      "scope": "resource",
+      "judgments": {
+        "topic:13.3": 3,
+        "topic:13.4": 2
+      },
+      "rationale": "Primary specialist subject and selected directly supporting chapter scopes; partial relevance inventory."
+    },
+    {
+      "id": "Q031",
+      "category": "technical",
+      "query": "JSON-LD",
+      "scope": "resource",
+      "judgments": {
+        "topic:10.11": 3,
+        "topic:06.3": 2
+      },
+      "rationale": "Primary specialist subject and selected directly supporting chapter scopes; partial relevance inventory."
+    },
+    {
+      "id": "Q032",
+      "category": "technical",
+      "query": "INP",
+      "scope": "resource",
+      "judgments": {
+        "topic:10.10": 3
+      },
+      "rationale": "Primary specialist subject and selected directly supporting chapter scopes; partial relevance inventory."
+    },
+    {
+      "id": "Q033",
+      "category": "technical",
+      "query": "X-Robots-Tag",
+      "scope": "resource",
+      "judgments": {
+        "topic:10.6": 3,
+        "topic:10.4": 2
+      },
+      "rationale": "Primary specialist subject and selected directly supporting chapter scopes; partial relevance inventory."
+    },
+    {
+      "id": "Q034",
+      "category": "technical",
+      "query": "XML sitemap",
+      "scope": "resource",
+      "judgments": {
+        "topic:10.5": 3,
+        "topic:02.3": 2
+      },
+      "rationale": "Primary specialist subject and selected directly supporting chapter scopes; partial relevance inventory."
+    },
+    {
+      "id": "Q035",
+      "category": "technical",
+      "query": "RDF triples",
+      "scope": "resource",
+      "judgments": {
+        "topic:09.6": 3,
+        "topic:09.4": 2
+      },
+      "rationale": "Primary specialist subject and selected directly supporting chapter scopes; partial relevance inventory."
+    },
+    {
+      "id": "Q036",
+      "category": "technical",
+      "query": "reciprocal rank fusion",
+      "scope": "resource",
+      "judgments": {
+        "topic:04.10": 3,
+        "topic:04.9": 2
+      },
+      "rationale": "Primary specialist subject and selected directly supporting chapter scopes; partial relevance inventory."
+    },
+    {
+      "id": "Q037",
+      "category": "technical",
+      "query": "SERP title link",
+      "scope": "resource",
+      "judgments": {
+        "topic:06.2": 3,
+        "topic:07.3": 2
+      },
+      "rationale": "Primary specialist subject and selected directly supporting chapter scopes; partial relevance inventory."
+    },
+    {
+      "id": "Q038",
+      "category": "technical",
+      "query": "query expansion",
+      "scope": "resource",
+      "judgments": {
+        "topic:04.8": 3,
+        "topic:02.7": 2
+      },
+      "rationale": "Primary specialist subject and selected directly supporting chapter scopes; partial relevance inventory."
+    },
+    {
+      "id": "Q039",
+      "category": "technical",
+      "query": "inverted index",
+      "scope": "resource",
+      "judgments": {
+        "topic:04.4": 3,
+        "topic:02.6": 2
+      },
+      "rationale": "Primary specialist subject and selected directly supporting chapter scopes; partial relevance inventory."
+    },
+    {
+      "id": "Q040",
+      "category": "technical",
+      "query": "Google Business Profile",
+      "scope": "resource",
+      "judgments": {
+        "topic:13.7": 3,
+        "topic:13.5": 2
+      },
+      "rationale": "Primary specialist subject and selected directly supporting chapter scopes; partial relevance inventory."
+    },
+    {
+      "id": "Q041",
+      "category": "natural",
+      "query": "how does a search engine discover new URLs",
+      "scope": "resource",
+      "judgments": {
+        "topic:02.3": 3,
+        "topic:02.4": 2,
+        "topic:10.5": 2
+      },
+      "rationale": "Editorial subject responsibility and related explanatory scope, not engine result order."
+    },
+    {
+      "id": "Q042",
+      "category": "natural",
+      "query": "how do crawlers decide what to fetch",
+      "scope": "resource",
+      "judgments": {
+        "topic:02.4": 3,
+        "topic:10.3": 2
+      },
+      "rationale": "Editorial subject responsibility and related explanatory scope, not engine result order."
+    },
+    {
+      "id": "Q043",
+      "category": "natural",
+      "query": "why is my page excluded from the index",
+      "scope": "resource",
+      "judgments": {
+        "topic:10.6": 3,
+        "topic:02.6": 2,
+        "topic:10.3": 2
+      },
+      "rationale": "Editorial subject responsibility and related explanatory scope, not engine result order."
+    },
+    {
+      "id": "Q044",
+      "category": "natural",
+      "query": "why does Google display a different page title",
+      "scope": "resource",
+      "judgments": {
+        "topic:06.2": 3,
+        "topic:07.3": 2
+      },
+      "rationale": "Editorial subject responsibility and related explanatory scope, not engine result order."
+    },
+    {
+      "id": "Q045",
+      "category": "natural",
+      "query": "how should headings be structured for accessibility",
+      "scope": "resource",
+      "judgments": {
+        "topic:07.5": 3,
+        "topic:07.8": 2
+      },
+      "rationale": "Editorial subject responsibility and related explanatory scope, not engine result order."
+    },
+    {
+      "id": "Q046",
+      "category": "natural",
+      "query": "how to tell what a searcher wants",
+      "scope": "resource",
+      "judgments": {
+        "topic:05.5": 3,
+        "topic:05.6": 2
+      },
+      "rationale": "Editorial subject responsibility and related explanatory scope, not engine result order."
+    },
+    {
+      "id": "Q047",
+      "category": "natural",
+      "query": "group keywords that share the same intent",
+      "scope": "resource",
+      "judgments": {
+        "topic:05.7": 3,
+        "topic:05.9": 2
+      },
+      "rationale": "Editorial subject responsibility and related explanatory scope, not engine result order."
+    },
+    {
+      "id": "Q048",
+      "category": "natural",
+      "query": "what makes an internal link useful to a reader",
+      "scope": "resource",
+      "judgments": {
+        "topic:11.4": 3,
+        "topic:11.1": 2
+      },
+      "rationale": "Editorial subject responsibility and related explanatory scope, not engine result order."
+    },
+    {
+      "id": "Q049",
+      "category": "natural",
+      "query": "find pages with no incoming internal links",
+      "scope": "resource",
+      "judgments": {
+        "topic:11.6": 3,
+        "topic:11.7": 2
+      },
+      "rationale": "Editorial subject responsibility and related explanatory scope, not engine result order."
+    },
+    {
+      "id": "Q050",
+      "category": "natural",
+      "query": "how to identify a person or organization with an ambiguous name",
+      "scope": "resource",
+      "judgments": {
+        "topic:09.3": 3,
+        "topic:09.2": 2
+      },
+      "rationale": "Editorial subject responsibility and related explanatory scope, not engine result order."
+    },
+    {
+      "id": "Q051",
+      "category": "natural",
+      "query": "how to evaluate a retrieval system when relevance is graded",
+      "scope": "resource",
+      "judgments": {
+        "topic:04.12": 3,
+        "topic:04.11": 2
+      },
+      "rationale": "Editorial subject responsibility and related explanatory scope, not engine result order."
+    },
+    {
+      "id": "Q052",
+      "category": "natural",
+      "query": "why repeating a term does not keep increasing relevance proportionally",
+      "scope": "resource",
+      "judgments": {
+        "topic:04.7": 3,
+        "topic:04.6": 2
+      },
+      "rationale": "Editorial subject responsibility and related explanatory scope, not engine result order."
+    },
+    {
+      "id": "Q053",
+      "category": "natural",
+      "query": "combine lexical and dense retrieval results",
+      "scope": "resource",
+      "judgments": {
+        "topic:04.10": 3,
+        "topic:04.9": 2
+      },
+      "rationale": "Editorial subject responsibility and related explanatory scope, not engine result order."
+    },
+    {
+      "id": "Q054",
+      "category": "natural",
+      "query": "how to plan content updates and retirement",
+      "scope": "resource",
+      "judgments": {
+        "topic:08.9": 3,
+        "topic:08.10": 2
+      },
+      "rationale": "Editorial subject responsibility and related explanatory scope, not engine result order."
+    },
+    {
+      "id": "Q055",
+      "category": "natural",
+      "query": "how to audit backlinks and assess their quality",
+      "scope": "resource",
+      "judgments": {
+        "topic:12.5": 3,
+        "topic:12.6": 2
+      },
+      "rationale": "Editorial subject responsibility and related explanatory scope, not engine result order."
+    },
+    {
+      "id": "Q056",
+      "category": "natural",
+      "query": "how to target different languages and countries",
+      "scope": "resource",
+      "judgments": {
+        "topic:13.3": 3,
+        "topic:13.4": 2
+      },
+      "rationale": "Editorial subject responsibility and related explanatory scope, not engine result order."
+    },
+    {
+      "id": "Q057",
+      "category": "natural",
+      "query": "how to diagnose a drop in organic search performance",
+      "scope": "resource",
+      "judgments": {
+        "topic:14.7": 3,
+        "topic:14.6": 2,
+        "topic:14.4": 2
+      },
+      "rationale": "Editorial subject responsibility and related explanatory scope, not engine result order."
+    },
+    {
+      "id": "Q058",
+      "category": "natural",
+      "query": "how to measure whether SEO caused an improvement",
+      "scope": "resource",
+      "judgments": {
+        "topic:14.10": 3,
+        "topic:14.1": 2
+      },
+      "rationale": "Editorial subject responsibility and related explanatory scope, not engine result order."
+    },
+    {
+      "id": "Q059",
+      "category": "natural",
+      "query": "how to coordinate SEO across teams at enterprise scale",
+      "scope": "resource",
+      "judgments": {
+        "topic:15.3": 3,
+        "topic:15.2": 2
+      },
+      "rationale": "Editorial subject responsibility and related explanatory scope, not engine result order."
+    },
+    {
+      "id": "Q060",
+      "category": "natural",
+      "query": "does an AI answer citation prove that the claim is supported",
+      "scope": "resource",
+      "judgments": {
+        "topic:16.5": 3,
+        "topic:16.7": 2
+      },
+      "rationale": "Editorial subject responsibility and related explanatory scope, not engine result order."
+    },
+    {
+      "id": "Q061",
+      "category": "section_phrase",
+      "query": "\"Forward Index vs. Inverted Index\"",
+      "scope": "passage",
+      "judgments": {
+        "topic:04.4": 3
+      },
+      "expected_heading": "Forward Index vs. Inverted Index",
+      "rationale": "Verbatim or contiguous phrase in an inspected authored heading; target resource judged, section match evaluated separately."
+    },
+    {
+      "id": "Q062",
+      "category": "section_phrase",
+      "query": "\"Why Term Frequency Saturates\"",
+      "scope": "passage",
+      "judgments": {
+        "topic:04.7": 3
+      },
+      "expected_heading": "Why Term Frequency Saturates",
+      "rationale": "Verbatim or contiguous phrase in an inspected authored heading; target resource judged, section match evaluated separately."
+    },
+    {
+      "id": "Q063",
+      "category": "section_phrase",
+      "query": "\"Discounted Cumulative Gain\"",
+      "scope": "passage",
+      "judgments": {
+        "topic:04.12": 3
+      },
+      "expected_heading": "Discounted Cumulative Gain",
+      "rationale": "Verbatim or contiguous phrase in an inspected authored heading; target resource judged, section match evaluated separately."
+    },
+    {
+      "id": "Q064",
+      "category": "section_phrase",
+      "query": "\"Reciprocal Rank Fusion\"",
+      "scope": "passage",
+      "judgments": {
+        "topic:04.10": 3
+      },
+      "expected_heading": "Reciprocal Rank Fusion",
+      "rationale": "Verbatim or contiguous phrase in an inspected authored heading; target resource judged, section match evaluated separately."
+    },
+    {
+      "id": "Q065",
+      "category": "section_phrase",
+      "query": "\"Unicode Normalization\"",
+      "scope": "passage",
+      "judgments": {
+        "topic:04.3": 3
+      },
+      "expected_heading": "Unicode Normalization",
+      "rationale": "Verbatim or contiguous phrase in an inspected authored heading; target resource judged, section match evaluated separately."
+    },
+    {
+      "id": "Q066",
+      "category": "section_phrase",
+      "query": "\"Does Every Page Need Exactly One H1\"",
+      "scope": "passage",
+      "judgments": {
+        "topic:07.5": 3
+      },
+      "expected_heading": "Does Every Page Need Exactly One H1",
+      "rationale": "Verbatim or contiguous phrase in an inspected authored heading; target resource judged, section match evaluated separately."
+    },
+    {
+      "id": "Q067",
+      "category": "section_phrase",
+      "query": "\"Length, Truncation, and Display\"",
+      "scope": "passage",
+      "judgments": {
+        "topic:07.3": 3
+      },
+      "expected_heading": "Length, Truncation, and Display",
+      "rationale": "Verbatim or contiguous phrase in an inspected authored heading; target resource judged, section match evaluated separately."
+    },
+    {
+      "id": "Q068",
+      "category": "section_phrase",
+      "query": "\"Path matching, specificity, and wildcards\"",
+      "scope": "passage",
+      "judgments": {
+        "topic:10.4": 3
+      },
+      "expected_heading": "Path matching, specificity, and wildcards",
+      "rationale": "Verbatim or contiguous phrase in an inspected authored heading; target resource judged, section match evaluated separately."
+    },
+    {
+      "id": "Q069",
+      "category": "section_phrase",
+      "query": "\"Canonicalization and duplicate URL clusters\"",
+      "scope": "passage",
+      "judgments": {
+        "topic:10.6": 3
+      },
+      "expected_heading": "Canonicalization and duplicate URL clusters",
+      "rationale": "Verbatim or contiguous phrase in an inspected authored heading; target resource judged, section match evaluated separately."
+    },
+    {
+      "id": "Q070",
+      "category": "section_phrase",
+      "query": "\"Largest Contentful Paint\"",
+      "scope": "passage",
+      "judgments": {
+        "topic:10.10": 3
+      },
+      "expected_heading": "Largest Contentful Paint",
+      "rationale": "Verbatim or contiguous phrase in an inspected authored heading; target resource judged, section match evaluated separately."
+    },
+    {
+      "id": "Q071",
+      "category": "section_phrase",
+      "query": "\"Random Surfer Model\"",
+      "scope": "passage",
+      "judgments": {
+        "topic:03.5": 3
+      },
+      "expected_heading": "Random Surfer Model",
+      "rationale": "Verbatim or contiguous phrase in an inspected authored heading; target resource judged, section match evaluated separately."
+    },
+    {
+      "id": "Q072",
+      "category": "section_phrase",
+      "query": "\"Commercial Investigation Intent\"",
+      "scope": "passage",
+      "judgments": {
+        "topic:05.5": 3
+      },
+      "expected_heading": "Commercial Investigation Intent",
+      "rationale": "Verbatim or contiguous phrase in an inspected authored heading; target resource judged, section match evaluated separately."
+    },
+    {
+      "id": "Q073",
+      "category": "section_phrase",
+      "query": "\"RDF triple pattern\"",
+      "scope": "passage",
+      "judgments": {
+        "topic:09.6": 3
+      },
+      "expected_heading": "RDF triple pattern",
+      "rationale": "Verbatim or contiguous phrase in an inspected authored heading; target resource judged, section match evaluated separately."
+    },
+    {
+      "id": "Q074",
+      "category": "section_phrase",
+      "query": "\"Characteristics of useful anchor text\"",
+      "scope": "passage",
+      "judgments": {
+        "topic:11.4": 3
+      },
+      "expected_heading": "Characteristics of useful anchor text",
+      "rationale": "Verbatim or contiguous phrase in an inspected authored heading; target resource judged, section match evaluated separately."
+    },
+    {
+      "id": "Q075",
+      "category": "section_phrase",
+      "query": "\"Citation existence does not guarantee citation quality\"",
+      "scope": "passage",
+      "judgments": {
+        "topic:16.5": 3
+      },
+      "expected_heading": "Citation existence does not guarantee citation quality",
+      "rationale": "Verbatim or contiguous phrase in an inspected authored heading; target resource judged, section match evaluated separately."
+    },
+    {
+      "id": "Q076",
+      "category": "typo_prefix",
+      "query": "retreival",
+      "scope": "resource",
+      "judgments": {
+        "topic:04.1": 3,
+        "topic:02.8": 2
+      },
+      "expected_recovery": "retrieval",
+      "rationale": "Intended correction/completion fixed before evaluation; judged destination based on intended topic."
+    },
+    {
+      "id": "Q077",
+      "category": "typo_prefix",
+      "query": "canoncalization",
+      "scope": "resource",
+      "judgments": {
+        "topic:10.6": 3
+      },
+      "expected_recovery": "canonicalization",
+      "rationale": "Intended correction/completion fixed before evaluation; judged destination based on intended topic."
+    },
+    {
+      "id": "Q078",
+      "category": "typo_prefix",
+      "query": "tokenizaton",
+      "scope": "resource",
+      "judgments": {
+        "topic:04.3": 3
+      },
+      "expected_recovery": "tokenization",
+      "rationale": "Intended correction/completion fixed before evaluation; judged destination based on intended topic."
+    },
+    {
+      "id": "Q079",
+      "category": "typo_prefix",
+      "query": "persnalization",
+      "scope": "resource",
+      "judgments": {
+        "topic:03.9": 3
+      },
+      "expected_recovery": "personalization",
+      "rationale": "Intended correction/completion fixed before evaluation; judged destination based on intended topic."
+    },
+    {
+      "id": "Q080",
+      "category": "typo_prefix",
+      "query": "indexng",
+      "scope": "resource",
+      "judgments": {
+        "topic:04.4": 3,
+        "topic:02.6": 2
+      },
+      "expected_recovery": "indexing",
+      "rationale": "Intended correction/completion fixed before evaluation; judged destination based on intended topic."
+    },
+    {
+      "id": "Q081",
+      "category": "typo_prefix",
+      "query": "clustring",
+      "scope": "resource",
+      "judgments": {
+        "topic:05.7": 3
+      },
+      "expected_recovery": "clustering",
+      "rationale": "Intended correction/completion fixed before evaluation; judged destination based on intended topic."
+    },
+    {
+      "id": "Q082",
+      "category": "typo_prefix",
+      "query": "ontolgies",
+      "scope": "resource",
+      "judgments": {
+        "topic:09.5": 3
+      },
+      "expected_recovery": "ontologies",
+      "rationale": "Intended correction/completion fixed before evaluation; judged destination based on intended topic."
+    },
+    {
+      "id": "Q083",
+      "category": "typo_prefix",
+      "query": "backlnk",
+      "scope": "resource",
+      "judgments": {
+        "topic:12.5": 3
+      },
+      "expected_recovery": "backlink",
+      "rationale": "Intended correction/completion fixed before evaluation; judged destination based on intended topic."
+    },
+    {
+      "id": "Q084",
+      "category": "typo_prefix",
+      "query": "attibution",
+      "scope": "resource",
+      "judgments": {
+        "topic:14.8": 3,
+        "topic:16.5": 2
+      },
+      "expected_recovery": "attribution",
+      "rationale": "Intended correction/completion fixed before evaluation; judged destination based on intended topic."
+    },
+    {
+      "id": "Q085",
+      "category": "typo_prefix",
+      "query": "segmntation",
+      "scope": "resource",
+      "judgments": {
+        "topic:14.6": 3
+      },
+      "expected_recovery": "segmentation",
+      "rationale": "Intended correction/completion fixed before evaluation; judged destination based on intended topic."
+    },
+    {
+      "id": "Q086",
+      "category": "typo_prefix",
+      "query": "crawli",
+      "scope": "resource",
+      "judgments": {
+        "topic:02.4": 3,
+        "topic:10.3": 2
+      },
+      "expected_recovery": "crawling",
+      "rationale": "Intended correction/completion fixed before evaluation; judged destination based on intended topic."
+    },
+    {
+      "id": "Q087",
+      "category": "typo_prefix",
+      "query": "canonicaliz",
+      "scope": "resource",
+      "judgments": {
+        "topic:10.6": 3
+      },
+      "expected_recovery": "canonicalization",
+      "rationale": "Intended correction/completion fixed before evaluation; judged destination based on intended topic."
+    },
+    {
+      "id": "Q088",
+      "category": "typo_prefix",
+      "query": "tokeniz",
+      "scope": "resource",
+      "judgments": {
+        "topic:04.3": 3
+      },
+      "expected_recovery": "tokenization",
+      "rationale": "Intended correction/completion fixed before evaluation; judged destination based on intended topic."
+    },
+    {
+      "id": "Q089",
+      "category": "typo_prefix",
+      "query": "disambiguat",
+      "scope": "resource",
+      "judgments": {
+        "topic:09.3": 3
+      },
+      "expected_recovery": "disambiguation",
+      "rationale": "Intended correction/completion fixed before evaluation; judged destination based on intended topic."
+    },
+    {
+      "id": "Q090",
+      "category": "typo_prefix",
+      "query": "breadcrumb",
+      "scope": "resource",
+      "judgments": {
+        "topic:11.3": 3
+      },
+      "expected_recovery": "breadcrumbs",
+      "rationale": "Intended correction/completion fixed before evaluation; judged destination based on intended topic."
+    },
+    {
+      "id": "Q091",
+      "category": "reference",
+      "query": "SEO Starter Guide",
+      "scope": "reference",
+      "judgments": {
+        "SRC-000001": 3
+      },
+      "rationale": "Reviewed source registry title/identifier; exact source discovery task."
+    },
+    {
+      "id": "Q092",
+      "category": "reference",
+      "query": "How Google Search Works",
+      "scope": "reference",
+      "judgments": {
+        "SRC-000002": 3
+      },
+      "rationale": "Reviewed source registry title/identifier; exact source discovery task."
+    },
+    {
+      "id": "Q093",
+      "category": "reference",
+      "query": "Google Search Essentials",
+      "scope": "reference",
+      "judgments": {
+        "SRC-000003": 3
+      },
+      "rationale": "Reviewed source registry title/identifier; exact source discovery task."
+    },
+    {
+      "id": "Q094",
+      "category": "reference",
+      "query": "The Anatomy of a Large-Scale Hypertextual Web Search Engine",
+      "scope": "reference",
+      "judgments": {
+        "SRC-000303": 3
+      },
+      "rationale": "Reviewed source registry title/identifier; exact source discovery task."
+    },
+    {
+      "id": "Q095",
+      "category": "reference",
+      "query": "The PageRank Citation Ranking Bringing Order to the Web",
+      "scope": "reference",
+      "judgments": {
+        "SRC-000330": 3
+      },
+      "rationale": "Reviewed source registry title/identifier; exact source discovery task."
+    },
+    {
+      "id": "Q096",
+      "category": "reference",
+      "query": "RFC 5646",
+      "scope": "reference",
+      "judgments": {
+        "SRC-000526": 3
+      },
+      "rationale": "Reviewed source registry title/identifier; exact source discovery task."
+    },
+    {
+      "id": "Q097",
+      "category": "reference",
+      "query": "Sitemaps XML format",
+      "scope": "reference",
+      "judgments": {
+        "SRC-000532": 3
+      },
+      "rationale": "Reviewed source registry title/identifier; exact source discovery task."
+    },
+    {
+      "id": "Q098",
+      "category": "reference",
+      "query": "Web Content Accessibility Guidelines WCAG 2.2",
+      "scope": "reference",
+      "judgments": {
+        "SRC-000541": 3
+      },
+      "rationale": "Reviewed source registry title/identifier; exact source discovery task."
+    },
+    {
+      "id": "Q099",
+      "category": "reference",
+      "query": "Introduction to Information Retrieval Chapter 11 Probabilistic Information Retrieval",
+      "scope": "reference",
+      "judgments": {
+        "SRC-000292": 3
+      },
+      "rationale": "Reviewed source registry title/identifier; exact source discovery task."
+    },
+    {
+      "id": "Q100",
+      "category": "reference",
+      "query": "Introduction to Information Retrieval Chapter 9 Relevance Feedback and Query Expansion",
+      "scope": "reference",
+      "judgments": {
+        "SRC-000291": 3
+      },
+      "rationale": "Reviewed source registry title/identifier; exact source discovery task."
+    }
+  ]
+}
