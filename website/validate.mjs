@@ -105,7 +105,7 @@ if(fs.existsSync('dist/assets/structured-search-manifest.json')){
  if(searchHtml('#search-kind').length!==1||searchHtml('#search-completions').length!==1)throw Error('Search UI missing');
  checks.structuredSearch=sm.counts;
  }catch(e){add('structured-search-contract','search',String(e))}
-}else if(process.env.SP028_CANDIDATE==='1')add('structured-search-missing','search');
+}else if(process.env.SP028_LEGACY!=='1')add('structured-search-missing','search');
 const records=JSON.parse(rawIndex.toString('utf8'));if(records.length!==rows.length||new Set(records.map(r=>r.url)).size!==rows.length||records.some(r=>!urls.has(r.url)||!r.text))add('search-inventory','search');
 const normalize=(href,src)=>{try{const u=new URL(href,origin+src);return u.origin===origin?u:null}catch{return null}};
 const edges=new Map();let knowledgeOccurrences=0;

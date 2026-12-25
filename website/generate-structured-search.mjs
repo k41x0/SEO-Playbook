@@ -127,11 +127,11 @@ const file='dist/search/index.html';
 const evidenceDir='evidence/structured-search';
 if(!check)fs.mkdirSync(evidenceDir,{recursive:true});
 let html=fs.readFileSync(file,'utf8');
-const selectMarkup='<label for="search-kind">Search scope</label><select id="search-kind"><option value="resource">Chapters and Arcs</option><option value="passage">Sections and passages</option><option value="reference">Reference sources</option></select>';
+const selectMarkup='<div id="search-completions" role="group" aria-label="Autocomplete suggestions" hidden></div><p id="search-completion-status" role="status"></p><label for="search-kind">Search scope</label><select id="search-kind"><option value="resource">Chapters and Arcs</option><option value="passage">Sections and passages</option><option value="reference">Reference sources</option></select>';
 if(!html.includes('id="search-kind"')){
  if(!check)fs.writeFileSync(evidenceDir+'/legacy-search.html',html);
  assert.ok(html.includes('<label for="arc-filter">'));assert.ok(html.includes('<p id="status" role="status"></p>'));
- html=html.replace('<label for="arc-filter">',selectMarkup+'<label for="arc-filter">').replace('<p id="status" role="status"></p>','<p id="status" role="status"></p><div id="search-suggestions" role="group" aria-label="Suggested search terms"></div><div id="search-completions" role="group" aria-label="Autocomplete suggestions" hidden></div>').replace('src="'+base+'/assets/search.js"','src="'+base+'/assets/structured-search.js"');
+ html=html.replace('id="query" type="search"','id="query" type="search" autocomplete="off" aria-controls="search-completions"').replace('<label for="arc-filter">',selectMarkup+'<label for="arc-filter">').replace('<p id="status" role="status"></p>','<p id="status" role="status"></p><div id="search-suggestions" role="group" aria-label="Suggested search terms"></div>').replace('src="'+base+'/assets/search.js"','src="'+base+'/assets/structured-search.js"');
 }
 assert.ok(html.includes('src="'+base+'/assets/structured-search.js"'));
 if(check){

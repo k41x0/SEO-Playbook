@@ -1,7 +1,7 @@
 import {rankIndexed,groupPassages,prefixSuggestions,typoSuggestions,snippetParts,hydrateIndex,autocomplete} from './structured-search-engine.mjs';
 const form=document.querySelector('#search'),input=document.querySelector('#query'),status=document.querySelector('#status'),results=document.querySelector('#results'),kind=document.querySelector('#search-kind'),filter=document.querySelector('#arc-filter'),more=document.querySelector('#search-more'),suggestions=document.querySelector('#search-suggestions');
 const loaded=new Map(),pending=new Map();
-const completions=document.querySelector('#search-completions');let discovery,discoveryPending,completionSequence=0,timer;
+const completions=document.querySelector('#search-completions'),completionStatus=document.querySelector('#search-completion-status');let discovery,discoveryPending,completionSequence=0,timer;
 const profile=new URLSearchParams(location.search).has('qa-profile');
 let matches=[],shown=0,activeQuery='',request=0;
 const mark=(name,start)=>{if(profile)performance.measure('search:'+name,{start,end:performance.now()})};
@@ -31,7 +31,7 @@ async function loadDiscovery(){
  })().finally(()=>discoveryPending=null);
  return discoveryPending;
 }
-function closeCompletions(){completionSequence++;clearTimeout(timer);completions.replaceChildren();completions.hidden=true}
+function closeCompletions(){completionSequence++;clearTimeout(timer);completions.replaceChildren();completions.hidden=true;completionStatus.textContent=''}
 function suggestLive(){
  closeCompletions();const seq=completionSequence,query=input.value,scope=kind.value;
  if(!/(^|\s)[\p{L}\p{N}]{2,32}$/u.test(query)||query.includes('"'))return;
@@ -40,7 +40,7 @@ function suggestLive(){
   const values=autocomplete({vocabulary:data.vocabularies[scope]},query);if(!values.length)return;
   const label=document.createElement('p');label.textContent='Complete your query:';completions.append(label);
   for(const value of values){const button=document.createElement('button');button.type='button';button.textContent=value;button.addEventListener('click',()=>{input.value=value;closeCompletions();form.requestSubmit()});completions.append(button,document.createTextNode(' '))}
-  completions.hidden=false;
+  completions.hidden=false;completionStatus.textContent=values.length+' completions available. Tab to choose.';
  }catch{}},120);
 }
 input.addEventListener('input',suggestLive);

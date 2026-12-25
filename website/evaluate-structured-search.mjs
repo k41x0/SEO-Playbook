@@ -56,6 +56,8 @@ const average=(rs,key)=>{const x=rs.map(r=>r[key]).filter(Boolean);return x.leng
 const aggregate=rs=>({n:rs.length,baseline:average(rs,'baseline'),parity_control:average(rs,'parity_control'),actual_resource:average(rs,'actual_resource'),candidate:average(rs,'candidate'),assisted:average(rs,'assisted'),exact:rs.filter(r=>r.exact).length,section_hits:rs.filter(r=>r.section_hit_top20).length,suggestion_hits:rs.filter(r=>r.suggestion_hit).length});
 const comparable=samples.filter(r=>r.baseline),overall=aggregate(comparable),categories=Object.fromEntries(Object.keys(expected).map(k=>[k,aggregate(samples.filter(r=>r.category===k))]));
 for(const k of ['mrr10','ndcg10','recall20'])assert.ok(Math.abs(overall.baseline[k]-overall.parity_control[k])<1e-12,'Legacy parity control '+k);
+for(const key of ['mrr10','ndcg10','recall20'])assert.ok(overall.candidate[key]+1e-12>=overall.baseline[key],'Comparable relevance regression '+key);
+assert.equal(categories.exact.exact,20);assert.equal(categories.section_phrase.section_hits,15);assert.equal(categories.typo_prefix.suggestion_hits,15);
 const report={scope:fixture.method,judgment_sha256:crypto.createHash('sha256').update(fs.readFileSync(fixturePath)).digest('hex'),granular_snapshot_sha256:manifest.granular_snapshot_sha256,judged_queries:samples.length,comparable_resource_queries:90,comparable:overall,categories,all_candidate:average(samples,'candidate'),samples};
 fs.writeFileSync('evidence/structured-search/relevance.json',JSON.stringify(report,null,2)+'\n');
 console.log('RELEVANCE '+JSON.stringify({...report,samples:undefined}));

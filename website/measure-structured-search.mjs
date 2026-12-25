@@ -55,4 +55,16 @@ try{
  const summary=Object.fromEntries(['legacy','optimized','passage','reference'].map(v=>[v,Object.fromEntries(['cold','warm-memory'].map(c=>{const rows=samples.filter(r=>r.variant===v&&r.cache===c);return [c,{n:rows.length,median_ms:median(rows.map(r=>r.ms)),max_ms:Math.max(...rows.map(r=>r.ms))}]}))]));
  const report={scope:'same-runner Chromium synthetic local throttled lab, no field latency claim',profile,summary,json_fallback:true,samples};
  fs.writeFileSync('evidence/structured-search/latency.json',JSON.stringify(report,null,2)+'\n');console.log('SEARCH_LATENCY '+JSON.stringify({...report,samples:undefined}));
+ // Provisional lab limits for this release; compare only identical resource
+ // queries and profiles. Extra scopes have explicit absolute first-load limits.
+ const old=summary.legacy,newer=summary.optimized;
+ const limits={resource_cold_ratio:1.35,resource_warm_ratio:1.5,warm_tolerance_ms:100,passage_cold_ms:20000,reference_cold_ms:3000};
+ const index=JSON.parse(fs.readFileSync('evidence/structured-search/report.json','utf8'));
+ assert.ok(index.wire.resource.optimized_gzip<=index.legacy_gzip_bytes*1.30,'Resource compressed budget');
+ for(const scope of ['resource','passage','reference'])assert.ok(index.wire[scope].optimized_gzip<=index.wire[scope].original_gzip,'Compression regression '+scope);
+ assert.ok(newer.cold.median_ms<=old.cold.median_ms*limits.resource_cold_ratio,'Cold resource latency budget');
+ assert.ok(newer['warm-memory'].median_ms<=Math.max(old['warm-memory'].median_ms*limits.resource_warm_ratio,old['warm-memory'].median_ms+limits.warm_tolerance_ms),'Warm resource latency budget');
+ assert.ok(summary.passage.cold.median_ms<=limits.passage_cold_ms,'Passage latency budget');
+ assert.ok(summary.reference.cold.median_ms<=limits.reference_cold_ms,'Reference latency budget');
+ console.log('SEARCH_LAB_BUDGETS '+JSON.stringify(limits));
 }finally{await browser?.close();server.close()}
