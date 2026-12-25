@@ -92,35 +92,38 @@
  }
  const searches=[...document.querySelectorAll('form.top-search,form.hero-search,form.mobile-search-form')];
  const fallback=(search,q)=>location.assign(search.action+(q?'#q='+encodeURIComponent(q):''));
- const trigger=()=>matchMedia('(max-width:700px)').matches?mobileSearch?.querySelector('summary'):searches[0]?.querySelector('input');
+ const trigger=()=>matchMedia('(max-width:700px)').matches?mobileSearch?.querySelector('summary'):searches[0]?.querySelector('[data-global-search-trigger],input:not([hidden])');
  if(overlayEnabled&&searches.length){
   let instance,pending,opening=0,suppressClose=false;
   const moduleURL=new URL('./structured-search-overlay.js',document.currentScript.src);
   const urlState=()=>new URL(location.href);
   const isOpenURL=()=>urlState().searchParams.get('search-overlay-open')==='true';
-  function cleanURL(){const u=urlState();u.searchParams.delete('search-overlay-open');u.searchParams.delete('search-overlay-input');history.replaceState(history.state,'',u)}
+  function cleanURL(){const u=urlState();u.searchParams.delete('search-overlay-open');u.searchParams.delete('search-overlay-input');const state={...history.state};delete state.k41SearchOverlayEntry;history.replaceState(state,'',u)}
   async function open(q='',opener=trigger(),fromURL=false){
    const seq=++opening;
    try{
     if(!pending)pending=import(moduleURL.href).then(m=>m.createSearchOverlay(()=>{
      if(suppressClose){suppressClose=false;return}
-     if(isOpenURL())cleanURL();
+     if(isOpenURL()){if(history.state?.k41SearchOverlayEntry===true)history.back();else cleanURL();}
     })).catch(e=>{pending=null;throw e});
     instance=await pending;if(seq!==opening)return;
-    if(!fromURL&&!isOpenURL()){const u=urlState();u.searchParams.set('search-overlay-open','true');history.pushState(history.state,'',u)}
+    if(!fromURL&&!isOpenURL()){const u=urlState();u.searchParams.set('search-overlay-open','true');history.pushState({...history.state,k41SearchOverlayEntry:true},'',u)}
     // Direct links may supply a query. Never put typed queries into the page URL.
     if(urlState().searchParams.has('search-overlay-input')){const u=urlState();u.searchParams.delete('search-overlay-input');history.replaceState(history.state,'',u)}
     if(mobileSearch)mobileSearch.open=false; if(mobileMore)mobileMore.open=false;
     instance.open(q,opener);
    }catch{if(seq===opening){if(isOpenURL())cleanURL();fallback(searches[0],q)}}
   }
-  for(const search of searches){
+  // Keep the HTML forms as a fallback; enhanced desktop/hero controls are real buttons.
+  for(const search of searches.filter(s=>!s.matches('.mobile-search-form'))){
    const field=search.querySelector('input'),submit=search.querySelector('button[type=submit]');
-   field.setAttribute('aria-haspopup','dialog');field.setAttribute('aria-keyshortcuts','Control+K Meta+K /');
-   field.addEventListener('click',()=>void open(field.value,field));
-   field.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();void open(field.value,field)}});
-   search.addEventListener('submit',e=>{e.preventDefault();void open(field.value,document.activeElement)});
-   if(submit)submit.setAttribute('aria-haspopup','dialog');
+   const launch=document.createElement('button');launch.type='button';launch.className='global-search-trigger';launch.dataset.globalSearchTrigger='';
+   launch.setAttribute('aria-haspopup','dialog');launch.setAttribute('aria-keyshortcuts','Control+K Meta+K /');
+   launch.setAttribute('aria-label','Search the Playbook');
+   const label=document.createElement('span');label.textContent='Search for anything...';
+   const hint=document.createElement('kbd');hint.textContent='/';hint.setAttribute('aria-hidden','true');
+   launch.append(label,hint);launch.addEventListener('click',()=>void open('',launch));
+   field.hidden=true;submit.hidden=true;search.append(launch);search.classList.add('search-trigger-enhanced');
   }
   const summary=mobileSearch?.querySelector('summary');if(summary){summary.setAttribute('aria-haspopup','dialog');summary.addEventListener('click',e=>{e.preventDefault();void open('',summary)})}
   document.addEventListener('keydown',e=>{
@@ -129,7 +132,7 @@
    const shortcut=((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='k')||(!editable&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.key==='/');
    if(!shortcut)return;e.preventDefault();if(!instance?.isOpen)void open('',trigger());
   });
-  function sync(){if(isOpenURL()){if(!instance?.isOpen)void open(urlState().searchParams.get('search-overlay-input')??'',trigger(),true)}
+  function sync(){if(isOpenURL()){if(!instance?.isOpen){const u=urlState(),q=u.searchParams.get('search-overlay-input')??'';if(u.searchParams.has('search-overlay-input')){u.searchParams.delete('search-overlay-input');history.replaceState(history.state,'',u)}void open(q,trigger(),true)}}
    else{opening++;if(instance?.isOpen){suppressClose=true;instance.close()}}}
   window.addEventListener('popstate',sync);if(isOpenURL())sync();
  }else{
