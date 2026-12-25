@@ -1753,3 +1753,5 @@ html{scroll-padding-top:var(--docs-scroll-offset,1rem)}
 .search-overlay-controls select{min-width:0;max-width:60%;padding:.35rem .5rem;background:var(--canvas);color:var(--text);border:1px solid var(--border);border-radius:6px;font:inherit;font-size:.85rem}
 .search-overlay-context{display:block;color:var(--muted);font-weight:400;font-size:.8rem;line-height:1.5;margin-top:.25rem}
 .search-overlay button.search-overlay-all{background:transparent;border:0;color:var(--blue);cursor:pointer;text-align:left}
+
+.reference-filter-panel:not([open])>.reference-filter-fields{display:none}
