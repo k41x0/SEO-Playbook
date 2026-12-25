@@ -9,24 +9,32 @@
  if(explorer){
   const list=explorer.querySelector(':scope > ul[data-arc-explorer-list]');
   const items=list?[...list.children]:[];
-  const entries=items.map(item=>({item,button:item.querySelector(':scope > .arc-explorer-toggle'),panel:item.querySelector(':scope > .arc-explorer-panel')}));
-  if(entries.length&&entries.every(e=>e.button&&e.panel&&e.button.getAttribute('aria-controls')===e.panel.id)){
+  const entries=items.map(item=>({item,link:item.querySelector(':scope > a.arc-explorer-link[href]'),panel:item.querySelector(':scope > .arc-explorer-panel')}));
+  if(entries.length&&entries.every(e=>e.link&&e.panel&&e.panel.id)){
    const desktop=matchMedia('(min-width:960px)');let active=0;
    const setActive=index=>{
     active=index;
-    entries.forEach(({item,button,panel},i)=>{
+    entries.forEach(({item,link,panel},i)=>{
      const selected=i===active;
-     if(!selected&&panel.contains(document.activeElement))button.focus({preventScroll:true});
-     button.setAttribute('aria-expanded',String(selected));panel.hidden=!selected;item.toggleAttribute('data-arc-selected',selected);
+     if(!selected&&panel.contains(document.activeElement))link.focus({preventScroll:true});
+     link.setAttribute('aria-expanded',String(selected));panel.hidden=!selected;item.toggleAttribute('data-arc-selected',selected);
     });
    };
    list.style.setProperty('--arc-count',String(entries.length));
-   entries.forEach(({item,button},i)=>{
-    item.style.setProperty('--arc-row',String(i+1));button.hidden=false;
-    button.addEventListener('click',()=>setActive(!desktop.matches&&active===i?-1:i));
-    button.addEventListener('keydown',event=>{
+   entries.forEach(({item,link,panel},i)=>{
+    item.style.setProperty('--arc-row',String(i+1));
+    // Native canonical link without JS; disclosure control when enhanced.
+    link.setAttribute('role','button');link.setAttribute('aria-controls',panel.id);
+    link.addEventListener('click',event=>{
+     // Preserve browser-native modified clicks and the canonical href.
+     if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+     event.preventDefault();setActive(!desktop.matches&&active===i?-1:i);
+    });
+    link.addEventListener('keydown',event=>{
+     if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+     if(event.key===' '){event.preventDefault();if(!event.repeat)link.click();return}
      const next=event.key==='ArrowDown'?(i+1)%entries.length:event.key==='ArrowUp'?(i+entries.length-1)%entries.length:event.key==='Home'?0:event.key==='End'?entries.length-1:null;
-     if(next===null)return;event.preventDefault();entries[next].button.focus();if(desktop.matches)setActive(next);
+     if(next===null)return;event.preventDefault();entries[next].link.focus();if(desktop.matches)setActive(next);
     });
    });
    setActive(0);explorer.setAttribute('data-arc-explorer-ready','1');

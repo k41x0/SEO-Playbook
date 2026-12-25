@@ -163,8 +163,7 @@ export function presentContent(r,$,groups){
     .html('<span class="arc-number">'+esc(label)+'</span> <span class="arc-title">'+esc(title)+'</span>');
    // Render every destination once in its panel at build time. Only presentation state is enhanced.
    const chapterLinks=chapters.map(chapter=>'<li><a href="'+esc(url(chapter))+'">'+esc('Chapter '+chapter.title.replace(/^Chapter\s+/i,''))+'</a></li>').join('');
-   li.append('<button type="button" class="arc-explorer-toggle" data-generated-arc-preview="1" aria-label="'+esc('Preview '+label+' — '+title)+'" title="'+esc('Preview '+label)+'" aria-expanded="true" aria-controls="'+panelId+'" hidden><span aria-hidden="true" class="arc-explorer-chevron"></span></button>'+
-    '<section class="arc-explorer-panel" id="'+panelId+'" aria-labelledby="'+titleId+'" data-generated-arc-preview="1"><div class="arc-explorer-eyebrow">'+esc(label)+'</div><h3 id="'+titleId+'">'+esc(title)+'</h3><p class="arc-explorer-description" id="'+previewId+'">'+esc(summary)+'</p>'+
+   li.append('<section class="arc-explorer-panel" id="'+panelId+'" aria-labelledby="'+titleId+'" data-generated-arc-preview="1"><div class="arc-explorer-eyebrow">'+esc(label)+'</div><h3 id="'+titleId+'">'+esc(title)+'</h3><p class="arc-explorer-description" id="'+previewId+'">'+esc(summary)+'</p>'+
     '<p class="arc-explorer-count">'+chapters.length+' '+(chapters.length===1?'Chapter':'Chapters')+'</p><ol class="arc-explorer-chapters" role="list">'+chapterLinks+'</ol><a class="arc-explorer-open" href="'+esc(url(arc))+'">'+esc('Explore '+label)+'</a></section>');
   });
  }else if(authoredChapterEnds.has(r.id)){

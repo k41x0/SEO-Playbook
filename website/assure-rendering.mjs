@@ -48,6 +48,17 @@ try {
     const drift=compareSnapshots(source,current);
     if(drift.length)add(enabled?'js-on-parity':'no-js-parity',r.route,drift.join(','));
     if(failures.length)add(enabled?'js-on-resource':'no-js-resource',r.route,failures.join(';').slice(0,500));
+    // Exercise every published Chapter's native tables at 390px in both delivery modes.
+    if(r.type==='topic'){
+     const tableIssues=await page.evaluate(()=>[...document.querySelectorAll('main .knowledge-content table')].flatMap((table,i)=>{
+      const wrap=table.parentElement,style=getComputedStyle(wrap),rect=wrap.getBoundingClientRect(),multi=!!table.querySelector(':scope>thead>tr>th:nth-child(2)');
+      const cells=[...table.querySelectorAll('th,td')],bad=cells.some(c=>{const s=getComputedStyle(c);return s.whiteSpace!=='normal'||s.overflowWrap!=='anywhere'||c.getBoundingClientRect().height<=0||(multi&&c.getBoundingClientRect().width<parseFloat(getComputedStyle(document.documentElement).fontSize)*9-1)});
+      const scrollable=wrap.scrollWidth>wrap.clientWidth+1;let canReach=true;
+      if(scrollable){const before=wrap.scrollLeft;wrap.scrollLeft=wrap.scrollWidth;canReach=wrap.scrollLeft>=wrap.scrollWidth-wrap.clientWidth-2;wrap.scrollLeft=before}
+      return !wrap.classList.contains('scroll')||!['auto','scroll'].includes(style.overflowX)||rect.right>innerWidth+1||rect.left< -1||bad||!canReach?[{table:i+1,scrollable,canReach,bad,width:rect.width}]:[];
+     }));
+     if(tableIssues.length)add(enabled?'mobile-table-layout':'nojs-mobile-table-layout',r.route,JSON.stringify(tableIssues));
+    }
     report.checks++;
     if(enabled&&sampleRoutes.has(r.route)){
       for(const viewport of QA05_VIEWPORTS){

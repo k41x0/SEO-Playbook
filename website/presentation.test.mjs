@@ -167,8 +167,10 @@ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='do
     assert.equal(a.find('.arc-number').text(),'Arc '+number);
     assert.equal(a.find('.arc-title').text(),arc.title.replace(/^(?:Domain\s+|Arc\s+)?\d{2}\s*[—–:-]\s*/i,''));
     assert.equal($('#'+a.attr('aria-describedby')).text(),metadata[arc.id].description);
-    const item=a.parent(),toggle=item.children('.arc-explorer-toggle'),panel=item.children('.arc-explorer-panel');
-    assert.equal(toggle.attr('aria-controls'),panel.attr('id'));assert.ok(toggle.is('[hidden]'));assert.ok(!panel.is('[hidden]'));
+    const item=a.parent(),panel=item.children('.arc-explorer-panel');
+    assert.equal(item.children('button,.arc-explorer-toggle').length,0);
+    assert.equal(panel.attr('id'),'arc-explorer-panel-'+number);assert.ok(!panel.is('[hidden]'));
+    assert.equal(a.attr('role'),undefined);assert.equal(a.attr('aria-expanded'),undefined);
     assert.deepEqual(panel.find('.arc-explorer-chapters a').map((_,e)=>$(e).attr('href')).get(),topics(arc).map(url));
     assert.deepEqual(panel.find('.arc-explorer-chapters a').map((_,e)=>$(e).text()).get(),topics(arc).map(t=>'Chapter '+t.title.replace(/^Chapter\s+/i,'')));
     assert.equal(panel.find('.arc-explorer-count').text(),topics(arc).length+' '+(topics(arc).length===1?'Chapter':'Chapters'));
@@ -424,4 +426,15 @@ test('knowledge page typography uses the full article measure without removing t
  assert.match(css,/:is\(\.page-domain,\.page-topic\) \.knowledge-content\{\s*width:100%;\s*max-width:100%;/);
  assert.match(css,/:is\(\.page-domain,\.page-topic\) \.page-frame>main>h1\{\s*width:100%;\s*min-width:0;\s*max-width:100%;/);
  assert.match(css,/grid-template-columns:minmax\(0,1fr\) var\(--docs-toc-rail\)/);
+});
+
+
+test('unified Arc disclosure and mobile Chapter table layout preserve native fallback',()=>{
+ const css=fs.readFileSync(new URL('./assets/site.css',import.meta.url),'utf8');
+ const js=fs.readFileSync(new URL('./assets/presentation.js',import.meta.url),'utf8');
+ assert.doesNotMatch(css,/\.arc-explorer-toggle\b/);
+ assert.match(js,/link\.setAttribute\('role','button'\)/);
+ assert.match(js,/event\.preventDefault\(\);setActive/);
+ assert.match(css,/\.page-topic \.knowledge-content \.scroll>table:has\(>thead>tr>th:nth-child\(2\)\) :is\(th,td\)\{min-width:9rem\}/);
+ assert.match(css,/white-space:normal;overflow-wrap:anywhere;word-break:normal/);
 });
