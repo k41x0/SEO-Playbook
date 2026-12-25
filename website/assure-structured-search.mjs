@@ -26,6 +26,11 @@ try{
    const origin='http://127.0.0.1:'+server.address().port+base;
    await page.goto(origin+'/');
    assert.equal(await page.locator('#global-search-overlay[open]').count(),0);
+   const hero=page.locator('#home-search');assert.ok(await hero.evaluate(e=>Math.abs(e.getBoundingClientRect().width-e.parentElement.getBoundingClientRect().width)<2));
+   await hero.locator('[data-global-search-trigger]').click();await page.locator('#global-search-overlay[open] input').waitFor();assert.equal(new URL(page.url()).pathname,base+'/');
+   await page.locator('#global-search-overlay input').press('Escape');await page.waitForFunction(()=>!new URL(location.href).searchParams.has('search-overlay-open'));
+   await page.keyboard.press('/');await page.locator('#global-search-overlay[open] input').waitFor();assert.equal(await page.evaluate(()=>document.activeElement===document.querySelector('#global-search-overlay input')),true);
+   await page.locator('#global-search-overlay input').press('Escape');await page.waitForFunction(()=>!new URL(location.href).searchParams.has('search-overlay-open'));
    if(width<768)await page.locator('.mobile-search-control summary').click();else await page.locator('.top-search [data-global-search-trigger]').click();
    const dialog=page.locator('#global-search-overlay');await dialog.waitFor({state:'visible'});
    const input=dialog.locator('input'),scope=dialog.locator('.search-overlay-scope'),status=dialog.locator('.search-overlay-status');
