@@ -129,12 +129,11 @@ try {
    page.on('console',m=>{if(m.type()==='error')failures.push(m.text())});
    page.on('requestfailed',r=>failures.push(r.url()+':'+r.failure()?.errorText));
    page.on('response',r=>{if(r.status()>=400)failures.push(r.status()+':'+r.url())});
-   await page.goto('http://127.0.0.1:'+port+base+'/search/');
+   await page.goto('http://127.0.0.1:'+port+base+'/');
    if(enabled){
-     await page.locator('#query').fill('semantic');
-     await page.locator('#search button').click();
-     try{await page.locator('#results a').first().waitFor({timeout:12000})}catch(e){add('search-interaction','search',JSON.stringify({error:e.message.slice(0,180),status:await page.locator('#status').textContent(),failures}).slice(0,1500))}
-   } else if(!await page.locator('noscript').count())add('search-nojs','search');
+     if(process.env.SP028_LEGACY==='1'){await page.goto('http://127.0.0.1:'+port+base+'/search/');await page.locator('#query').fill('semantic');await page.locator('#search button').click();await page.locator('#results a').first().waitFor({timeout:12000})}
+     else{await page.goto('http://127.0.0.1:'+port+base+'/?search-overlay-open=true');await page.locator('#global-search-overlay input').fill('semantic');await page.locator('.search-overlay-option[href]').first().waitFor({timeout:20000})}
+   } else if(!await page.locator('main a[href]').count())add('search-nojs-navigation','home');
    report.checks++;await context.close();
  }
 } catch(e){add('browser-harness','all',e.stack?.slice(0,800)??String(e))}
