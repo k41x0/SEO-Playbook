@@ -27,6 +27,10 @@ try{
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
    const axe=await new AxeBuilder({page:p}).analyze();assert.deepEqual(axe.violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>({id:v.id,impact:v.impact})),[]);
    assert.equal(await p.locator('[data-reference-workspace] input[type=search]').count(),0);
+   assert.equal(await p.locator('.reference-result-count').count(),0);
+   const layout=await p.locator('.reference-toolbar').evaluate(e=>{const f=e.querySelector('.reference-filter').getBoundingClientRect(),n=e.querySelector('.reference-alphabet'),r=n.getBoundingClientRect(),links=[...n.querySelectorAll('a')];return {sameRow:Math.abs(f.top-r.top)<2,right:r.left>=f.right,oneLine:new Set(links.map(a=>Math.round(a.getBoundingClientRect().top))).size===1}});
+   assert.ok(layout.sameRow&&layout.right&&layout.oneLine);
+   await p.locator('.reference-alphabet a').last().scrollIntoViewIfNeeded();
    const filter=p.locator('[data-reference-filter]'),panel=filter.locator('details');
    if((await panel.getAttribute('open'))===null)await panel.locator('summary').click();
    const primary=p.locator('#src-000001'),host=await primary.getAttribute('data-reference-websites'),type=await primary.getAttribute('data-reference-type');
