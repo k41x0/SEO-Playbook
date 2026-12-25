@@ -65,12 +65,13 @@
   });
   mobile.addEventListener('change',()=>{setOpen(!mobile.matches);measure()});
   document.addEventListener('keydown',event=>{
-   if(event.key==='Escape'&&mobile.matches&&document.body.classList.contains('docs-sidebar-open'))setOpen(false,true);
+   if(event.key==='Escape'&&!document.querySelector('.search-overlay[open]')&&mobile.matches&&document.body.classList.contains('docs-sidebar-open'))setOpen(false,true);
   });
   document.addEventListener('click',event=>{
    if(mobile.matches&&document.body.classList.contains('docs-sidebar-open')&&!navPanel.contains(event.target)&&!navToggle.contains(event.target))setOpen(false);
   });
  }
+ const overlayEnabled=document.currentScript?.hasAttribute('data-search-overlay')&&typeof HTMLDialogElement!=='undefined'&&typeof HTMLDialogElement.prototype.showModal==='function';
  const mobileSearch=document.querySelector('.mobile-search-control');
  const mobileMore=document.querySelector('.mobile-more-control');
  const mobileMenus=[mobileSearch,mobileMore].filter(Boolean);
@@ -90,13 +91,53 @@
   });
  }
  const searches=[...document.querySelectorAll('form.top-search,form.hero-search,form.mobile-search-form')];
- for(const search of searches)search.addEventListener('submit',event=>{event.preventDefault();const query=search.querySelector('input').value.trim();if(query)location.assign(search.action+'#q='+encodeURIComponent(query))});
- document.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){
-  event.preventDefault();
-  if(matchMedia('(max-width:700px)').matches&&mobileSearch){
-   mobileSearch.open=true;mobileSearch.querySelector('input')?.focus();
-  }else (document.querySelector('#home-search input')||searches[0]?.querySelector('input'))?.focus();
- }});
+ const fallback=(search,q)=>location.assign(search.action+(q?'#q='+encodeURIComponent(q):''));
+ const trigger=()=>matchMedia('(max-width:700px)').matches?mobileSearch?.querySelector('summary'):searches[0]?.querySelector('input');
+ if(overlayEnabled&&searches.length){
+  let instance,pending,opening=0,suppressClose=false;
+  const moduleURL=new URL('./structured-search-overlay.js',document.currentScript.src);
+  const urlState=()=>new URL(location.href);
+  const isOpenURL=()=>urlState().searchParams.get('search-overlay-open')==='true';
+  function cleanURL(){const u=urlState();u.searchParams.delete('search-overlay-open');u.searchParams.delete('search-overlay-input');history.replaceState(history.state,'',u)}
+  async function open(q='',opener=trigger(),fromURL=false){
+   const seq=++opening;
+   try{
+    if(!pending)pending=import(moduleURL.href).then(m=>m.createSearchOverlay(()=>{
+     if(suppressClose){suppressClose=false;return}
+     if(isOpenURL())cleanURL();
+    })).catch(e=>{pending=null;throw e});
+    instance=await pending;if(seq!==opening)return;
+    if(!fromURL&&!isOpenURL()){const u=urlState();u.searchParams.set('search-overlay-open','true');history.pushState(history.state,'',u)}
+    // Direct links may supply a query. Never put typed queries into the page URL.
+    if(urlState().searchParams.has('search-overlay-input')){const u=urlState();u.searchParams.delete('search-overlay-input');history.replaceState(history.state,'',u)}
+    if(mobileSearch)mobileSearch.open=false; if(mobileMore)mobileMore.open=false;
+    instance.open(q,opener);
+   }catch{if(seq===opening){if(isOpenURL())cleanURL();fallback(searches[0],q)}}
+  }
+  for(const search of searches){
+   const field=search.querySelector('input'),submit=search.querySelector('button[type=submit]');
+   field.setAttribute('aria-haspopup','dialog');field.setAttribute('aria-keyshortcuts','Control+K Meta+K /');
+   field.addEventListener('click',()=>void open(field.value,field));
+   field.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();void open(field.value,field)}});
+   search.addEventListener('submit',e=>{e.preventDefault();void open(field.value,document.activeElement)});
+   if(submit)submit.setAttribute('aria-haspopup','dialog');
+  }
+  const summary=mobileSearch?.querySelector('summary');if(summary){summary.setAttribute('aria-haspopup','dialog');summary.addEventListener('click',e=>{e.preventDefault();void open('',summary)})}
+  document.addEventListener('keydown',e=>{
+   if(e.defaultPrevented||e.isComposing||e.keyCode===229)return;
+   const target=e.target,editable=target instanceof Element&&target.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"])');
+   const shortcut=((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='k')||(!editable&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.key==='/');
+   if(!shortcut)return;e.preventDefault();if(!instance?.isOpen)void open('',trigger());
+  });
+  function sync(){if(isOpenURL()){if(!instance?.isOpen)void open(urlState().searchParams.get('search-overlay-input')??'',trigger(),true)}
+   else{opening++;if(instance?.isOpen){suppressClose=true;instance.close()}}}
+  window.addEventListener('popstate',sync);if(isOpenURL())sync();
+ }else{
+  for(const search of searches)search.addEventListener('submit',event=>{event.preventDefault();const query=search.querySelector('input').value.trim();if(query)fallback(search,query)});
+  document.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k'){
+   event.preventDefault();if(matchMedia('(max-width:700px)').matches&&mobileSearch){mobileSearch.open=true;mobileSearch.querySelector('input')?.focus()}else (document.querySelector('#home-search input')||searches[0]?.querySelector('input'))?.focus();
+  }});
+ }
  const repoStats=[...document.querySelectorAll('.repo-stat-count[data-repo-metric]')];
  if(repoStats.length){
   fetch('https://api.github.com/repos/k41x0/SEO-Playbook',{headers:{Accept:'application/vnd.github+json'}})
