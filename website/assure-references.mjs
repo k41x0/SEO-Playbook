@@ -26,14 +26,27 @@ try{
    assert.equal(await p.locator('main [data-reference-source]').count(),count);
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
    const axe=await new AxeBuilder({page:p}).analyze();assert.deepEqual(axe.violations.filter(v=>['serious','critical'].includes(v.impact)).map(v=>({id:v.id,impact:v.impact})),[]);
-   const field=p.locator('#reference-query');await field.fill('SEO Starter Guide');
-   const found=await p.locator('[data-reference-source]:not([hidden])').count();assert.ok(found>0&&found<count);assert.equal(await p.locator('#src-000001').isVisible(),true);
-   await field.fill('zzzx-no-existing-reference-zzzx');assert.equal(await p.locator('[data-reference-source]:not([hidden])').count(),0);assert.match(await p.locator('[data-reference-status]').textContent(),/No matching sources/);
-   await p.locator('[data-reference-filter] button').click();assert.equal(await p.locator('[data-reference-source]:not([hidden])').count(),count);
+   assert.equal(await p.locator('[data-reference-workspace] input[type=search]').count(),0);
+   const filter=p.locator('[data-reference-filter]'),panel=filter.locator('details');
+   if((await panel.getAttribute('open'))===null)await panel.locator('summary').click();
+   const primary=p.locator('#src-000001'),host=await primary.getAttribute('data-reference-websites'),type=await primary.getAttribute('data-reference-type');
+   await p.locator('#reference-website').selectOption(host.split(' ')[0]);
+   const found=await p.locator('[data-reference-source]:not([hidden])').count();assert.ok(found>0&&found<count);assert.equal(await primary.isVisible(),true);
+   await p.locator('#reference-type').selectOption(type);assert.equal(await primary.isVisible(),true);
+   const arcs=(await primary.getAttribute('data-reference-arcs')).split(' ').filter(Boolean);
+   if(arcs.length){await p.locator('#reference-arc').selectOption(arcs[0]);assert.equal(await primary.isVisible(),true);const resource=(await primary.getAttribute('data-reference-resources')).split(' ').find(id=>id.startsWith('domain:'+arcs[0])||id.startsWith('topic:'+arcs[0]+'.'));if(resource){await p.locator('#reference-resource').selectOption(resource);assert.equal(await primary.isVisible(),true);}}
+   await p.locator('#reference-sort').selectOption('cited');
+   const ranked=await p.locator('[data-reference-ranked] [data-reference-source]:not([hidden])').evaluateAll(els=>els.map(e=>Number(e.dataset.referenceFormal)));assert.ok(ranked.length>0);assert.deepEqual(ranked,[...ranked].sort((a,b)=>b-a));
+   await filter.locator('button[type=reset]').click();assert.equal(await p.locator('[data-reference-source]:not([hidden])').count(),count);
+   await p.locator('#reference-sort').selectOption('za');assert.equal(await p.locator('[data-reference-group]:not([hidden])').first().getAttribute('data-reference-group'),await p.locator('[data-reference-letter]:visible').first().getAttribute('data-reference-letter'));
+   await filter.locator('button[type=reset]').click();
+   const alternate=await p.locator('#reference-website option').evaluateAll((opts,h)=>opts.find(o=>o.value&&!h.split(' ').includes(o.value))?.value,host);
+   if(alternate){await p.locator('#reference-website').selectOption(alternate);assert.equal(await primary.isVisible(),false);await p.evaluate(()=>{location.hash='src-000001'});await primary.waitFor({state:'visible'});}
+   await primary.locator('.reference-citing-details summary').click();assert.ok(await primary.locator('[data-reference-resource]:visible').count()>0);
    report.samples.push({width,sourceEntries:count,filtered:found,overflow:false,violations:axe.violations.map(v=>({id:v.id,impact:v.impact}))});
   }finally{await ctx.close();}
   const n=await browser.newContext({viewport:{width,height:844},javaScriptEnabled:false});
-  try{const p=await n.newPage();await p.goto(target);assert.equal(await p.locator('main [data-reference-source]:not([hidden]) a[data-reference-primary]').count(),count);assert.equal(await p.locator('[data-reference-filter]').isVisible(),false);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);report.samples.at(-1).nojs=true;}finally{await n.close();}
+  try{const p=await n.newPage();await p.goto(target);assert.equal(await p.locator('main [data-reference-source]:not([hidden]) a[data-reference-primary]').count(),count);assert.equal(await p.locator('[data-reference-filter]').isVisible(),false);const source=p.locator('#src-000001');await source.locator('.reference-citing-details summary').click();assert.ok(await source.locator('[data-reference-resource]:visible').count()>0);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);report.samples.at(-1).nojs=true;}finally{await n.close();}
  }
  fs.mkdirSync('evidence/reference-presentation',{recursive:true});fs.writeFileSync('evidence/reference-presentation/report.json',JSON.stringify(report,null,2)+'\n');console.log('REFERENCE_PRESENTATION '+JSON.stringify(report));
 }finally{await browser?.close();server.close();}
