@@ -17,7 +17,9 @@
     "browser:install:all": "playwright install --with-deps chromium firefox webkit",
     "assure:presentation": "node assure-presentation.mjs",
     "knowledge:generate": "node generate-granular-knowledge.mjs",
-    "knowledge:check": "node generate-granular-knowledge.mjs --check"
+    "knowledge:check": "node generate-granular-knowledge.mjs --check",
+    "search:candidate": "node generate-structured-search.mjs",
+    "search:check": "node generate-structured-search.mjs --check"
   },
   "dependencies": {
     "unified": "11.0.5",

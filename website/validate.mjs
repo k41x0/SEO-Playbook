@@ -31,6 +31,7 @@ const footerContract=$=>{
 const supporting=indexableSupportingPages(origin);
 const allowed=new Set([...rows.map(r=>'dist/'+r.route+'index.html'),'dist/search/index.html',...footerPages.map(p=>'dist/'+p.route+'index.html'),'dist/assets/search.js','dist/assets/search-engine.mjs','dist/assets/presentation.js','dist/assets/search-index.json','dist/assets/search-index.bin',...[...rows,...supporting].map(r=>'dist/'+cardPath(r))]);if((process.env.O4_PRODUCTION==='1'||process.env.O4_CANDIDATE==='1')&&origin==='https://k41x0.github.io'&&base==='/SEO-Playbook')for(const name of ['measurement-config.json','measurement-contract.mjs','measurement-browser.mjs','measurement-entry.mjs'])allowed.add('dist/assets/'+name);
 for(const name of [...referenceAssets,'references.js'])allowed.add('dist/assets/'+name);
+if(fs.existsSync('dist/assets/structured-search-manifest.json'))for(const name of ['structured-discovery.json','structured-discovery.bin','structured-resource.json','structured-resource.bin','structured-passage.json','structured-passage.bin','structured-reference.json','structured-reference.bin','structured-search-manifest.json','structured-search-engine.mjs','structured-search.js'])allowed.add('dist/assets/'+name);
 for(const f of files)if(!allowed.has(f)&&!/^dist\/(?:assets\/(?:site\.css|katex\/(?:katex\.min\.css|fonts\/[\w.-]+\.woff2))|sitemap(?:-[a-z0-9-]+)?\.xml|404\.html|\.nojekyll|robots\.txt)$/.test(f))add('publication-allowlist',f);
 for(const [url,r] of urls){
  const f=path.join('dist',r.route,'index.html');
@@ -97,6 +98,14 @@ try{
 const rawIndex=fs.readFileSync('dist/assets/search-index.json'),compressedIndex=fs.readFileSync('dist/assets/search-index.bin');
 try{if(!gunzipSync(compressedIndex).equals(rawIndex)||compressedIndex.length>=rawIndex.length)add('search-compressed-index','search')}catch(e){add('search-compressed-index','search',String(e))}
 checks.searchTransport={rawBytes:rawIndex.length,compressedBytes:compressedIndex.length};
+if(fs.existsSync('dist/assets/structured-search-manifest.json')){
+ try{const sm=JSON.parse(fs.readFileSync('dist/assets/structured-search-manifest.json','utf8'));
+ for(const [name,meta] of Object.entries(sm.artifacts)){if(!/^structured-[a-z-]+\.(?:json|bin|mjs|js)$/.test(name))throw Error('Invalid artifact name');const bytes=fs.readFileSync('dist/assets/'+name);if(bytes.length!==meta.bytes||crypto.createHash('sha256').update(bytes).digest('hex')!==meta.sha256)throw Error('Artifact hash mismatch '+name)}
+ for(const scope of ['resource','passage','reference','discovery'])if(!gunzipSync(fs.readFileSync('dist/assets/structured-'+scope+'.bin')).equals(fs.readFileSync('dist/assets/structured-'+scope+'.json')))throw Error('Search transport mismatch '+scope);
+ if(searchHtml('#search-kind').length!==1||searchHtml('#search-completions').length!==1)throw Error('Search UI missing');
+ checks.structuredSearch=sm.counts;
+ }catch(e){add('structured-search-contract','search',String(e))}
+}else if(process.env.SP028_LEGACY!=='1')add('structured-search-missing','search');
 const records=JSON.parse(rawIndex.toString('utf8'));if(records.length!==rows.length||new Set(records.map(r=>r.url)).size!==rows.length||records.some(r=>!urls.has(r.url)||!r.text))add('search-inventory','search');
 const normalize=(href,src)=>{try{const u=new URL(href,origin+src);return u.origin===origin?u:null}catch{return null}};
 const edges=new Map();let knowledgeOccurrences=0;

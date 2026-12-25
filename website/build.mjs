@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {execFileSync} from 'node:child_process';
 import {plan,verify} from './lib/sitemap.mjs';
 import {assess,history,metadataHistory,fingerprint as semanticFingerprint} from './lib/provenance.mjs';
 import {loadMetadata} from './lib/metadata.mjs';
@@ -12,6 +13,7 @@ import {socialModel,renderSocialHead} from './lib/social-head.mjs';
 import {renderSocialCards} from './lib/social-card-renderer.mjs';
 const referenceDomains=new Set();
 const production=process.env.O4_PRODUCTION==='1';
+if(production&&process.env.SP028_LEGACY==='1')throw Error('Legacy search is a non-production evaluation control');
 if(production&&(process.env.O4_PROVIDER_TEST==='1'||origin!=='https://k41x0.github.io'||base!=='/SEO-Playbook'))throw Error('Invalid production measurement build');
 const testId=process.env.O4_TEST_CONTAINER_ID||'';
 if(process.env.O4_PROVIDER_TEST==='1'&&(!/^GTM-[A-Z0-9]+$/.test(testId)||testId==='GTM-WGLH96J6'||process.env.O4_CANDIDATE!=='1'))throw Error('Provider test requires an isolated authorized GTM test container and reviewed test destination');
@@ -79,4 +81,8 @@ const after=sourceDigest();if(before!==after||[...supportingSources].some(([f,bo
 fs.writeFileSync('source-evidence.json',JSON.stringify({before,after,resources:rows.length,metadataPending:[]},null,2));
 
 if(referenceInputNames.some((name,i)=>fs.readFileSync(name,'utf8')!==referenceInputs[i]))throw Error('Reference input mutation');
+if(process.env.SP028_LEGACY!=='1'){
+ execFileSync(process.execPath,['generate-granular-knowledge.mjs'],{stdio:'inherit'});
+ execFileSync(process.execPath,['generate-structured-search.mjs'],{stdio:'inherit'});
+}
 console.log('Generated',rows.length,'knowledge pages and',referencePublication.sources.length,'reference source records');
