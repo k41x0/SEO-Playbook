@@ -16,13 +16,13 @@ await context.route('**/*',async route=>{
 });
 await page.addInitScript(()=>{window.events=[];document.addEventListener('measurement-preview',e=>window.events.push(e.detail))});
 try{
- await page.goto(origin+base+'search/?private=secret');
+ await page.goto(origin+base+'?private=secret');
  const button=page.getByRole('button',{name:'Enable local measurement preview'});await button.waitFor();await page.waitForFunction(()=>!document.querySelector('[aria-label="Optional measurement preview"] button').disabled);
  assert.deepEqual(await page.evaluate(()=>window.events),[]);
- await button.click();await page.locator('#query').fill('semantic');await page.locator('#search button').click();await page.locator('#results a').first().waitFor();
+ await button.click();await page.keyboard.press('Control+k');await page.locator('#global-search-overlay input').fill('semantic');await page.locator('.search-overlay-option[href]').first().waitFor();
  const events=await page.evaluate(()=>window.events);
- assert.equal(events[0].event,'page_view');assert.equal(events[1].event,'knowledge_search');assert.ok(Number.isInteger(events[1].result_count));assert.ok(!JSON.stringify(events).includes('secret'));assert.ok(!JSON.stringify(events).includes('semantic'));
- await page.getByRole('button',{name:'Disable local measurement preview'}).click();await page.locator('#search button').click();await page.waitForTimeout(500);assert.equal(await page.evaluate(()=>window.events.length),2);
+ assert.equal(events[0].event,'page_view');assert.equal(events.length,1);assert.ok(!JSON.stringify(events).includes('secret'));assert.ok(!JSON.stringify(events).includes('semantic'));
+ await page.locator('#global-search-overlay input').press('Escape');await page.getByRole('button',{name:'Disable local measurement preview'}).click();await page.keyboard.press('Control+k');await page.locator('#global-search-overlay input').fill('ranking');await page.locator('.search-overlay-option[href]').first().waitFor();assert.equal(await page.evaluate(()=>window.events.length),1);
  assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
  fs.writeFileSync('measurement-assurance.json',JSON.stringify({scope:'intercepted local candidate, not Google network payloads',events,requests,external,errors},null,2));
 }finally{await browser.close()}
