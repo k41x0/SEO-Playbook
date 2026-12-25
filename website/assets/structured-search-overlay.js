@@ -1,7 +1,7 @@
 // Original native implementation inspired by the GitHub Docs search presentation.
-// Public-only SP-028 resource retrieval; no new search index, inference or query telemetry.
-import {rankIndexed,groupPassages,autocomplete,prefixSuggestions,typoSuggestions,snippetParts} from './structured-search-engine.mjs';
-import {loadIndex,loadDiscovery} from './structured-search-transport.mjs';
+// Public-only SP-028 retrieval; load engine and transport only after search activation.
+let retrievalPending;
+function retrieval(){return retrievalPending??=(Promise.all([import('./structured-search-engine.mjs'),import('./structured-search-transport.mjs')]).then(([engine,transport])=>({...engine,...transport})).catch(e=>{retrievalPending=null;throw e}))}
 const icon=(name)=>{
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
  svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('width','20');svg.setAttribute('height','20');
@@ -26,7 +26,7 @@ export function createSearchOverlay(onClose,onNavigate){
  const scroller=element('div','search-overlay-scroller');scroller.setAttribute('role','presentation');
  const all=element('button','search-overlay-all');all.type='button';all.id='search-overlay-view-all';all.setAttribute('role','option');all.setAttribute('aria-selected','false');all.tabIndex=-1;all.hidden=true;list.append(scroller,all);
  frame.append(header,controls,status,list);dialog.append(frame);document.body.append(dialog);
- let timer,request=0,selected=-1,options=[],origin=null,previousOverflow='',previousPadding='',query='',composing=false,backdropDown=false,hits=[],shown=0,resultGroup=null,expanded=false,arcLoaded=false;
+ let timer,request=0,selected=-1,options=[],origin=null,previousOverflow='',previousPadding='',query='',composing=false,backdropDown=false,hits=[],shown=0,resultGroup=null,expanded=false,arcLoaded=false,engine;
  const resetSelection=()=>{selected=-1;input.removeAttribute('aria-activedescendant');for(const e of options)e.setAttribute('aria-selected','false')};
  function collect(){options=[...scroller.querySelectorAll('[role=option]'),...(all.hidden?[]:[all])];resetSelection();input.setAttribute('aria-expanded',String(options.length>0))}
  function select(i){resetSelection();if(i<0||i>=options.length)return;selected=i;const e=options[i];e.setAttribute('aria-selected','true');input.setAttribute('aria-activedescendant',e.id);if(e!==all)e.scrollIntoView({block:'nearest'})}
@@ -47,7 +47,7 @@ export function createSearchOverlay(onClose,onNavigate){
   for(const [i,{r,textMatch}] of hits.slice(before,limit).entries()){
    const e=row(resultGroup,'overlay-result-'+(before+i),r.title,'open',r.url);
    if(scope.value!=='resource')e.querySelector('.search-overlay-label').append(element('small','search-overlay-context',r.label??''));
-   if(expanded){const snippet=element('small','search-overlay-context');for(const part of snippetParts(r,query,textMatch)){if(part.match)snippet.append(element('mark','',part.text));else snippet.append(document.createTextNode(part.text))}e.querySelector('.search-overlay-label').append(snippet)}
+   if(expanded){const snippet=element('small','search-overlay-context');for(const part of engine.snippetParts(r,query,textMatch)){if(part.match)snippet.append(element('mark','',part.text));else snippet.append(document.createTextNode(part.text))}e.querySelector('.search-overlay-label').append(snippet)}
   }
   shown=Math.min(limit,hits.length);showAll();collect();
  }
@@ -55,7 +55,7 @@ export function createSearchOverlay(onClose,onNavigate){
  all.addEventListener('click',expand);
  async function fillArcs(){
   if(arcLoaded)return;
-  try{const index=await loadIndex('resource');if(arcLoaded)return;for(const r of index.records.filter(r=>r.id.startsWith('domain:'))){const e=element('option','',r.label??r.title);e.value=r.arc;arc.append(e)}arcLoaded=true}catch{}
+  try{const {loadIndex}=await retrieval();const index=await loadIndex('resource');if(arcLoaded)return;for(const r of index.records.filter(r=>r.id.startsWith('domain:'))){const e=element('option','',r.label??r.title);e.value=r.arc;arc.append(e)}arcLoaded=true}catch{}
  }
  scope.addEventListener('change',()=>{input.focus();schedule(true)});
  arc.addEventListener('change',()=>{input.focus();schedule(true)});
@@ -64,9 +64,11 @@ export function createSearchOverlay(onClose,onNavigate){
   if(!q){status.textContent='Search the knowledge corpus.';return}
   status.textContent='Searching…';collect();
   const run=async()=>{
-   // Discovery failure cannot prevent normal resource retrieval.
-   const discovery=loadDiscovery().catch(()=>null);
    try{
+    engine=await retrieval();if(seq!==request||!dialog.open)return;
+    const {loadIndex,loadDiscovery,rankIndexed,groupPassages,autocomplete,prefixSuggestions,typoSuggestions}=engine;
+    // Discovery failure cannot prevent normal resource retrieval.
+    const discovery=loadDiscovery().catch(()=>null);
     const index=await loadIndex(kind);if(seq!==request||!dialog.open)return;
     const ranked=rankIndexed(index,q,arcId);hits=kind==='passage'?groupPassages(ranked):ranked;
     if(hits.length)appendHits(6);
