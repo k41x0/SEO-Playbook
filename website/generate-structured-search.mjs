@@ -103,7 +103,7 @@ const suggest=Buffer.from(JSON.stringify({schema_version:'1.0.0',vocabularies:Ob
 assert.ok(!restricted.test(suggest.toString()));
 outputs.set('structured-discovery.json',suggest);
 outputs.set('structured-discovery.bin',gzipSync(suggest,{level:9}));
-for(const name of ['structured-search-engine.mjs','structured-search.js'])outputs.set(name,fs.readFileSync('assets/'+name));
+for(const name of ['structured-search-engine.mjs','structured-search.js','structured-search-transport.mjs','structured-search-overlay.js'])outputs.set(name,fs.readFileSync('assets/'+name));
 const indexManifest={schema_version:'1.0.0',status:'candidate',granular_snapshot_sha256:manifest.snapshot_sha256,reference_snapshot_sha256:manifest.reference_snapshot_sha256,counts:{resources:records.length,passages:passageRecords.length,references:sourceRecords.length,all_passage_roles:roleCounts,related_resources:relatedById.size,related_edges:[...relatedById.values()].reduce((n,x)=>n+x.length,0)},wire:wireStats,artifacts:Object.fromEntries([...outputs].map(([n,b])=>[n,{sha256:sha(b),bytes:b.length}]))};
 outputs.set('structured-search-manifest.json',Buffer.from(JSON.stringify(indexManifest,null,2)+'\n'));
 // The baseline is evaluated on exactly the same (corrected) public records.
