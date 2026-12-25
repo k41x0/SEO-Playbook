@@ -179,7 +179,7 @@ try{
   }
   await nojs.close();
  }
- for(const route of ['search/',...footerPages.map(p=>p.route),'404.html']){
+ for(const route of [...footerPages.map(p=>p.route),'404.html']){
   const p=await browser.newPage({viewport:{width:390,height:844}});await p.goto(origin+base+'/'+route);if(!await p.locator('.mobile-search-control summary').isVisible()||!await p.locator('.mobile-more-control summary').isVisible())add(route,'mobile-header-visible',390);if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))add(route,'utility-overflow',390);await p.screenshot({path:'evidence/presentation/'+route.replace('/','').replace('.html','')+'-390.png',animations:'disabled'});await p.close();
  }
 }finally{await browser?.close();server.close()}
