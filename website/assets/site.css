@@ -1624,27 +1624,54 @@ html{scroll-padding-top:var(--docs-scroll-offset,1rem)}
  }
 }
 
-/* SP-027: reference directory, shared editorial surfaces. */
+/* SP-027: full-width, static-first Reference Explorer; no local search. */
 .reference-workspace [hidden]{display:none!important}
-.reference-workspace{min-width:0;margin-block:2rem}
-.reference-summary,.reference-meta,.reference-context-label{color:var(--muted);font-size:.9rem}
-.reference-filter{display:grid;gap:.5rem;border:1px solid var(--border);border-radius:var(--radius);padding:1rem;margin-block:1.25rem;background:var(--surface)}
-.reference-filter label{font-weight:600}
-.reference-filter-input{display:flex;flex-wrap:wrap;gap:.5rem}
-.reference-filter-input input{flex:1;min-width:0;max-width:100%;font:inherit;padding:.55rem .7rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--canvas);color:var(--text)}
-.reference-filter-input button{font:inherit;padding:.5rem .8rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--selected);color:var(--text)}
-.reference-filter [role=status]{margin:0;color:var(--muted);font-size:.9rem}
-.reference-alphabet ul{display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;padding:0;margin:1rem 0 2rem}
-.reference-alphabet a{display:flex;align-items:center;justify-content:center;min-width:2.1rem;min-height:2.1rem;padding:.25rem .5rem;border:1px solid var(--border);border-radius:var(--radius)}
-.reference-workspace [id]{scroll-margin-top:var(--header-offset)}
-.reference-list{list-style:none!important;padding:0!important;margin:0!important}
-.reference-entry{padding:1rem 0;border-bottom:1px solid var(--border);min-width:0;overflow-wrap:anywhere}
-.reference-entry .reference-source-title{font-size:1.05rem;font-weight:650;line-height:1.5;margin:0 0 .35rem}
+.reference-workspace{min-width:0;margin-block:3rem 1rem;padding-top:2rem;border-top:1px solid var(--border);position:relative}
+.reference-workspace::before{content:"";position:absolute;top:-1px;left:0;width:4.5rem;height:2px;background:var(--blue)}
+.reference-workspace>h2{margin:0 0 .75rem;font-size:clamp(1.6rem,2.4vw,2rem);letter-spacing:-.02em}
+.reference-summary,.reference-meta,.reference-context-label,.reference-result-count,.reference-copy-status{color:var(--muted);font-size:.875rem}
+.reference-summary{max-width:72ch;margin-bottom:1.5rem}
+.reference-explorer,.reference-results-pane{min-width:0}
+.reference-filter{margin:0 0 1.25rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);min-width:0}
+.reference-filter-panel>summary{font-weight:650;cursor:pointer;padding:.85rem 1rem}
+.reference-filter-fields{display:grid;gap:.45rem;padding:0 1rem 1rem;min-width:0}
+.reference-filter-fields label{font-size:.8rem;font-weight:650;color:var(--muted);margin-top:.35rem}
+.reference-filter-fields select{width:100%;min-width:0;max-width:100%;font:inherit;font-size:.875rem;padding:.55rem .6rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--canvas);color:var(--text)}
+.reference-filter-fields button{margin-top:.6rem;background:var(--selected);color:var(--text);border-color:var(--border);font-size:.875rem}
+.reference-filter-fields button:hover,.reference-card-actions button:hover{border-color:var(--blue)}
+.reference-result-count{margin:0 0 .8rem}
+.reference-alphabet ul{display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;padding:0;margin:0 0 1.5rem}
+.reference-alphabet li{margin:0}
+.reference-alphabet a{display:flex;align-items:center;justify-content:center;min-width:2.1rem;min-height:2.1rem;padding:.25rem .5rem;border:1px solid var(--border);border-radius:var(--radius);text-decoration:none;font-size:.825rem}
+.reference-alphabet a:hover{border-color:var(--blue);background:var(--selected)}
+.reference-workspace [id]{scroll-margin-top:calc(var(--header-offset) + .75rem)}
+.reference-workspace [data-reference-group]{margin-bottom:1.5rem}
+.reference-workspace [data-reference-group]>h3{font-size:1.3rem;margin:1.5rem 0 .65rem;border-bottom:1px solid var(--border);padding-bottom:.35rem;color:var(--ink)}
+.reference-list{display:grid;gap:.75rem;list-style:none;padding:0;margin:0}
+.reference-entry{padding:1rem 1.1rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);min-width:0;overflow-wrap:anywhere;margin:0}
+.reference-entry:target{border-color:var(--blue);outline:2px solid var(--blue);outline-offset:2px}
+.reference-card-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.35rem 1rem;margin-bottom:.45rem}
+.reference-type,.reference-id{font-size:.75rem;color:var(--muted)}
+.reference-id{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.reference-entry .reference-source-title{font-size:1.075rem;font-weight:650;line-height:1.5;margin:0 0 .35rem}
 .reference-entry p{margin:.25rem 0}
-.reference-citing-label{font-size:.875rem;font-weight:600}
-.reference-citing,.reference-alternates ul{padding-inline-start:1.2rem;margin:.25rem 0;font-size:.9rem}
-.reference-alternates{margin:.5rem 0;font-size:.875rem}
-.reference-downloads{border-top:1px solid var(--border);padding-top:1rem}
+.reference-citing-details,.reference-alternates{margin:.8rem 0 0;padding-top:.65rem;border-top:1px solid var(--border);font-size:.875rem}
+.reference-citing-details summary,.reference-alternates summary{cursor:pointer;font-weight:600;color:var(--text)}
+.reference-citing,.reference-alternates ul{padding-inline-start:1.2rem;margin:.5rem 0 .25rem;font-size:.875rem}
+.reference-card-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem;margin-top:.75rem;font-size:.8rem}
+.reference-card-actions button{padding:.25rem .5rem;background:var(--canvas);border-color:var(--border);color:var(--text);font-size:inherit}
+.reference-empty{padding:1rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--muted)}
+.reference-copy-status:empty{margin:0}
+.reference-downloads{border-top:1px solid var(--border);padding-top:1rem;margin-top:2rem;font-size:.875rem}
+@media(min-width:960px){
+ .reference-workspace[data-reference-enhanced] .reference-explorer{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:1.5rem;align-items:start}
+ .reference-filter{position:sticky;top:calc(var(--header-offset) + 1rem);max-height:calc(100vh - var(--header-offset) - 2rem);overflow:auto;margin:0}
+}
+@media(max-width:700px){
+ .reference-workspace{margin-top:2rem;padding-top:1.5rem}
+ .reference-entry{padding:.85rem}
+ .reference-alphabet a{min-width:2rem;min-height:2rem}
+}
 
 /* Utility pages share the homepage frame and editorial rhythm. The existing
    directory and search workspaces retain their own semantics and behavior. */
