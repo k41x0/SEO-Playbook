@@ -1626,7 +1626,7 @@ html{scroll-padding-top:var(--docs-scroll-offset,1rem)}
 
 /* SP-027: full-width, static-first Reference Explorer; no local search. */
 .reference-workspace [hidden]{display:none!important}
-.reference-workspace{min-width:0;margin-block:3rem 1rem;padding-top:2rem;border-top:1px solid var(--border);position:relative}
+.reference-workspace{min-width:0;margin-block:3rem 0;padding-top:2rem;border-top:1px solid var(--border);position:relative}
 .reference-workspace::before{content:"";position:absolute;top:-1px;left:0;width:4.5rem;height:2px;background:var(--blue)}
 .reference-workspace>h2{margin:0 0 .75rem;font-size:clamp(1.6rem,2.4vw,2rem);letter-spacing:-.02em}
 .reference-summary,.reference-meta,.reference-context-label,.reference-result-count,.reference-copy-status{color:var(--muted);font-size:.875rem}
@@ -1640,10 +1640,15 @@ html{scroll-padding-top:var(--docs-scroll-offset,1rem)}
 .reference-filter-fields button{margin-top:.6rem;background:var(--selected);color:var(--text);border-color:var(--border);font-size:.875rem}
 .reference-filter-fields button:hover,.reference-card-actions button:hover{border-color:var(--blue)}
 .reference-result-count{margin:0 0 .8rem}
-.reference-alphabet ul{display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;padding:0;margin:0 0 1.5rem}
-.reference-alphabet li{margin:0}
-.reference-alphabet a{display:flex;align-items:center;justify-content:center;min-width:2.1rem;min-height:2.1rem;padding:.25rem .5rem;border:1px solid var(--border);border-radius:var(--radius);text-decoration:none;font-size:.825rem}
-.reference-alphabet a:hover{border-color:var(--blue);background:var(--selected)}
+/* Fourteen tracks fit A–N, then O–Z plus the two-track Other link.
+   On narrow screens seven tracks retain the natural reading order. */
+.reference-alphabet{min-width:0;margin:0 0 1.5rem;padding:.5rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
+.reference-alphabet ul{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:.35rem;list-style:none;padding:0;margin:0}
+.reference-alphabet li{margin:0;min-width:0}
+.reference-alphabet li:has([data-reference-letter="Other"]){grid-column:span 2}
+.reference-alphabet a{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:2.5rem;padding:.25rem .125rem;border:1px solid var(--border);border-radius:6px;background:var(--canvas);color:var(--blue);text-decoration:none;font-size:.875rem;font-weight:600;white-space:nowrap}
+.reference-alphabet a:hover,.reference-alphabet a:focus-visible{border-color:var(--blue);background:var(--selected)}
+.reference-alphabet a:focus-visible{outline-offset:2px}
 .reference-workspace [id]{scroll-margin-top:calc(var(--header-offset) + .75rem)}
 .reference-workspace [data-reference-group]{margin-bottom:1.5rem}
 .reference-workspace [data-reference-group]>h3{font-size:1.3rem;margin:1.5rem 0 .65rem;border-bottom:1px solid var(--border);padding-bottom:.35rem;color:var(--ink)}
@@ -1662,7 +1667,7 @@ html{scroll-padding-top:var(--docs-scroll-offset,1rem)}
 .reference-card-actions button{padding:.25rem .5rem;background:var(--canvas);border-color:var(--border);color:var(--text);font-size:inherit}
 .reference-empty{padding:1rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--muted)}
 .reference-copy-status:empty{margin:0}
-.reference-downloads{border-top:1px solid var(--border);padding-top:1rem;margin-top:2rem;font-size:.875rem}
+.reference-downloads{border-top:1px solid var(--border);padding-top:.75rem;margin:1rem 0 0;font-size:.875rem}
 @media(min-width:960px){
  .reference-workspace[data-reference-enhanced] .reference-explorer{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:1.5rem;align-items:start}
  .reference-filter{position:sticky;top:calc(var(--header-offset) + 1rem);max-height:calc(100vh - var(--header-offset) - 2rem);overflow:auto;margin:0}
@@ -1670,7 +1675,9 @@ html{scroll-padding-top:var(--docs-scroll-offset,1rem)}
 @media(max-width:700px){
  .reference-workspace{margin-top:2rem;padding-top:1.5rem}
  .reference-entry{padding:.85rem}
- .reference-alphabet a{min-width:2rem;min-height:2rem}
+}
+@media(max-width:600px){
+ .reference-alphabet ul{grid-template-columns:repeat(7,minmax(0,1fr))}
 }
 
 /* Utility pages share the homepage frame and editorial rhythm. The existing
@@ -1687,3 +1694,7 @@ html{scroll-padding-top:var(--docs-scroll-offset,1rem)}
 @media(max-width:600px){
  .page-utility .utility-frame{padding-inline:1rem;padding-bottom:1.25rem}
 }
+
+/* Keep the corpus exports close to the footer without affecting other utility pages. */
+.page-utility .utility-frame:has(.reference-workspace){padding-bottom:.75rem}
+.page-utility .utility-frame:has(.reference-workspace)+.site-footer{margin-top:0}
