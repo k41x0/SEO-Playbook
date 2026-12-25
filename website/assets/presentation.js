@@ -91,7 +91,7 @@
   });
  }
  const searches=[...document.querySelectorAll('form.top-search,form.hero-search,form.mobile-search-form')];
- const fallback=(search,q)=>location.assign(search.action+(q?'#q='+encodeURIComponent(q):''));
+ const fallback=(search,q)=>{if(!overlayEnabled){location.assign(search.action+(q?'#q='+encodeURIComponent(q):''));return}const notice=document.createElement('p');notice.setAttribute('role','alert');notice.textContent='Search unavailable. Reload to try again, or browse the Playbook.';search.after(notice);}
  const trigger=()=>matchMedia('(max-width:700px)').matches?mobileSearch?.querySelector('summary'):searches[0]?.querySelector('[data-global-search-trigger],input:not([hidden])');
  if(overlayEnabled&&searches.length){
   let instance,pending,opening=0,suppressClose=false;
@@ -132,7 +132,7 @@
    const shortcut=((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='k')||(!editable&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.key==='/');
    if(!shortcut)return;e.preventDefault();if(!instance?.isOpen)void open('',trigger());
   });
-  function sync(){if(isOpenURL()){if(!instance?.isOpen){const u=urlState(),q=u.searchParams.get('search-overlay-input')??'';if(u.searchParams.has('search-overlay-input')){u.searchParams.delete('search-overlay-input');history.replaceState(history.state,'',u)}void open(q,trigger(),true)}}
+  function sync(){if(isOpenURL()){if(!instance?.isOpen){const u=urlState();let q=u.searchParams.get('search-overlay-input')??'';if(u.hash.startsWith('#q=')){try{q=decodeURIComponent(u.hash.slice(3))}catch{}u.hash=''}u.searchParams.delete('search-overlay-input');history.replaceState(history.state,'',u);void open(q,trigger(),true)}}
    else{opening++;if(instance?.isOpen){suppressClose=true;instance.close()}}}
   window.addEventListener('popstate',sync);if(isOpenURL())sync();
  }else{
