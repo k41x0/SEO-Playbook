@@ -1,0 +1,244 @@
+name: Maintenance
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Maintenance scope (read-only; no deployment)
+        required: true
+        type: choice
+        default: full
+        options:
+          - full
+          - dependencies
+          - content-integrity
+          - reference-corpus
+          - granular-knowledge
+          - search-engine
+          - technical-seo
+          - presentation
+          - performance
+          - live-health
+permissions:
+  contents: read
+concurrency:
+  group: seo-playbook-maintenance
+  cancel-in-progress: false
+env:
+  BASE: /SEO-Playbook
+  ORIGIN: https://k41x0.github.io
+jobs:
+  dependencies:
+    if: ${{ github.ref == 'refs/heads/main' && (inputs.scope == 'full' || inputs.scope == 'dependencies') }}
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: website
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: website/.node-version
+          cache: npm
+          cache-dependency-path: |
+            website/package-lock.json
+            website/tools/lighthouse/package-lock.json
+      - name: Inspect locked dependency compatibility
+        run: |
+          npm ci --no-audit --no-fund
+          npm ci --prefix tools/lighthouse --no-audit --no-fund
+      - name: Report available npm updates
+        run: |
+          mkdir -p evidence/dependencies
+          for scope in website lighthouse; do
+            args=()
+            if [ "$scope" = lighthouse ]; then args=(--prefix tools/lighthouse); fi
+            status=0
+            npm outdated "${args[@]}" --json > "evidence/dependencies/$scope-outdated.json" || status=$?
+            node --input-type=module -e 'import fs from "node:fs";const report=JSON.parse(fs.readFileSync(process.argv[1]));if(report.error||!report||Array.isArray(report)||typeof report!=="object"||Number(process.argv[2])>1||(Number(process.argv[2])===1&&!Object.keys(report).length))throw Error("npm outdated failed");console.log(JSON.stringify(report,null,2))' "evidence/dependencies/$scope-outdated.json" "$status"
+          done
+      - name: Report GitHub Actions pin updates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/report-action-updates.mjs
+      - name: Audit dependencies
+        if: ${{ !cancelled() }}
+        run: bash scripts/audit-dependencies.sh
+      - name: Verify source worktree
+        if: always()
+        run: |
+          git status --short --untracked-files=normal
+          git diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=normal)"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: maintenance-dependencies
+          path: |
+            website/evidence/dependencies/
+            website/evidence/security/
+          if-no-files-found: warn
+          retention-days: 30
+  website:
+    if: ${{ github.ref == 'refs/heads/main' && (inputs.scope == 'full' || inputs.scope == 'content-integrity' || inputs.scope == 'reference-corpus' || inputs.scope == 'granular-knowledge' || inputs.scope == 'search-engine' || inputs.scope == 'technical-seo' || inputs.scope == 'presentation' || inputs.scope == 'performance') }}
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: website
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: website/.node-version
+          cache: npm
+          cache-dependency-path: |
+            website/package-lock.json
+            website/tools/lighthouse/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Regression tests
+        run: npm test
+      - name: Generate and check reviewed reference corpus
+        if: ${{ (inputs.scope == 'full' || inputs.scope == 'reference-corpus') }}
+        run: |
+          node generate-reference-corpus.mjs --require-ready
+          node generate-reference-corpus.mjs --check --require-ready
+          node --input-type=module -e 'import fs from "node:fs";const r=JSON.parse(fs.readFileSync("evidence/reference-corpus/review.json"));console.log(JSON.stringify({counts:r.counts,resource_issues:r.resource_issues},null,2));'
+      - name: Audit restricted authored source locations
+        if: ${{ (inputs.scope == 'full' || inputs.scope == 'granular-knowledge' || inputs.scope == 'search-engine') }}
+        run: |
+          node --input-type=module <<'NODE'
+          import {rows} from './lib/inventory.mjs';
+          import {parseKnowledgeSource} from './lib/content.mjs';
+          const pattern=/(?:K41-Origin|k41x0)\/k41-core|concept-registry\.md|\bGC-\d{3}\b/i;
+          for(const r of rows){
+            const {source,tree}=parseKnowledgeSource(r.body);
+            for(const n of tree.children){
+              if(pattern.test(source.slice(n.position.start.offset,n.position.end.offset)))console.log('RESTRICTED_LOCATION '+JSON.stringify({resource_id:r.id,path:r.f,type:n.type,start:n.position.start.line,end:n.position.end.line}));
+            }
+          }
+          NODE
+      - run: npm run browser:install
+      - name: Build current independent website
+        run: npm run build
+      - name: Granular knowledge reproducibility and final anchors
+        if: ${{ (inputs.scope == 'full' || inputs.scope == 'granular-knowledge' || inputs.scope == 'search-engine') }}
+        run: |
+          npm run knowledge:check
+          node validate-granular-knowledge.mjs
+      - name: Independent schema validation
+        if: ${{ (inputs.scope == 'full' || inputs.scope == 'granular-knowledge' || inputs.scope == 'search-engine') }}
+        run: |
+          python -m pip install jsonschema==4.25.1
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+          p=Path('evidence/granular-knowledge')
+          schema=json.loads((p/'schema.json').read_text())
+          Draft202012Validator.check_schema(schema)
+          v=Draft202012Validator(schema)
+          files=[p/'manifest.json',p/'routing.json',*sorted((p/'resources').glob('*.json'))]
+          for f in files: v.validate(json.loads(f.read_text()))
+          print('SCHEMA_VALIDATED',len(files))
+          PY
+      - name: Search index reproducibility and frozen relevance judgments
+        if: ${{ (inputs.scope == 'full' || inputs.scope == 'search-engine') }}
+        run: |
+          npm run search:check
+          node evaluate-structured-search.mjs
+      - name: Validate website contracts
+        if: ${{ (inputs.scope == 'full' || inputs.scope == 'content-integrity' || inputs.scope == 'reference-corpus' || inputs.scope == 'technical-seo' || inputs.scope == 'presentation' || inputs.scope == 'search-engine') }}
+        run: |
+          npm run validate -- custom maintenance
+          node --input-type=module -e 'import fs from "node:fs";import assert from "node:assert/strict";const v=JSON.parse(fs.readFileSync("validation.json"));assert.deepEqual(v.counts,{});assert.ok(v.checks.references);assert.ok(v.checks.structuredSearch);'
+      - name: References browser and accessibility
+        if: ${{ (inputs.scope == 'full' || inputs.scope == 'reference-corpus') }}
+        run: node assure-references.mjs
+      - name: Search browser and fallback
+        if: ${{ (inputs.scope == 'full' || inputs.scope == 'search-engine') }}
+        run: node assure-structured-search.mjs
+      - name: Paired search benchmark (local standalone controls)
+        if: ${{ (inputs.scope == 'full' || inputs.scope == 'search-engine') }}
+        run: node measure-structured-search.mjs
+      - name: Verify deterministic default search output
+        if: ${{ (inputs.scope == 'full' || inputs.scope == 'search-engine') }}
+        run: |
+          sha256sum dist/search/index.html dist/assets/structured-* > evidence/structured-search/default-build-sha256.txt
+          npm run build
+          sha256sum -c evidence/structured-search/default-build-sha256.txt
+          npm run search:check
+      - name: Presentation and rendering
+        if: ${{ (inputs.scope == 'full' || inputs.scope == 'presentation') }}
+        run: |
+          npm run assure:presentation
+          npm run assure:rendering
+      - name: Install locked Lighthouse dependencies
+        if: ${{ (inputs.scope == 'full' || inputs.scope == 'performance') }}
+        run: npm ci --prefix tools/lighthouse --no-audit --no-fund
+      - name: Synthetic performance and Lighthouse
+        if: ${{ (inputs.scope == 'full' || inputs.scope == 'performance') }}
+        run: |
+          npm run assure:performance
+          npm run assure:lighthouse
+      - name: Verify source worktree
+        if: always()
+        run: |
+          git status --short --untracked-files=normal
+          git diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=normal)"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: maintenance-website
+          path: |
+            website/evidence/
+            website/validation.json
+            website/*-evidence.json
+            website/*-assurance.json
+            website/lighthouse-evidence/
+          if-no-files-found: warn
+          retention-days: 30
+  live:
+    if: ${{ github.ref == 'refs/heads/main' && (inputs.scope == 'full' || inputs.scope == 'live-health') }}
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: website
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: website/.node-version
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Observe live health against current source inventory
+        run: |
+          npm run audit:live
+          npm run audit:variants
+      - name: Verify source worktree
+        if: always()
+        run: |
+          git status --short --untracked-files=normal
+          git diff --exit-code
+          test -z "$(git status --porcelain --untracked-files=normal)"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: maintenance-live-health
+          path: |
+            website/evidence/live-baseline.json
+            website/evidence/url-variants.json
+          if-no-files-found: warn
+          retention-days: 30

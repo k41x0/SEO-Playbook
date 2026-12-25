@@ -1,0 +1,6 @@
+# Website operations
+The public repository has two owner-approved, manually dispatched workflows on main:
+- **Maintenance** (`.github/workflows/maintenance.yml`): read-only dependency review, content/reference/knowledge/search integrity, technical SEO, presentation, synthetic performance, and observational live health. Select a scope or full. Findings and generated evidence are artifacts, not commits. Live observations compare against current source inventory, not necessarily the deployed revision; no provider or indexing acceptance is implied. Dependency reports do not automatically update locks or action pins.
+- **Deployment** (`.github/workflows/deployment.yml`): independent production validation, immutable artifact packaging, GitHub Pages release and live delivery verification. Maintenance success is not a substitute for release validation.
+
+Only main is eligible. No automatic trigger or schedule is configured. Use GitHub Pages with the GitHub Actions source. Retain historic workflow evidence; obsolete workflow registry entries and GitHub-managed Dependabot/Pages features may require separate repository settings changes. Security alerts are not replaced by the version-report job.
