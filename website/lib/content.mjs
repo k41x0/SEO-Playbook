@@ -927,6 +927,192 @@ if(r.id==='topic:07.9'){
   heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
  }
 }
+// Retain Chapter 07.10's pre-SP-026 title and reorganized audit fragments.
+if(r.id==='topic:07.10'){
+ const aliases=[
+  [
+    "0710--on-page-seo-auditing--quality-assessment",
+    "1. What Is an On-Page SEO Audit?"
+  ],
+  [
+    "purpose-of-an-on-page-audit",
+    "1. What Is an On-Page SEO Audit?"
+  ],
+  [
+    "1-what-does-an-on-page-audit-assess",
+    "1. What Is an On-Page SEO Audit?"
+  ],
+  [
+    "11-audit-scope",
+    "2. Defining On-Page SEO Audit Scope"
+  ],
+  [
+    "12-what-is-not-an-on-page-audit",
+    "1.3 On-Page Audit vs. Other SEO Audits"
+  ],
+  [
+    "2-defensible-audit-principles",
+    "3. Establishing Page Context and Audit Evidence"
+  ],
+  [
+    "21-audit-against-page-purpose",
+    "3.1 Understanding Page Purpose and Search Intent"
+  ],
+  [
+    "22-inspect-the-actual-page-not-only-a-source-snippet",
+    "3.3 Source HTML, Rendered Content, and User Experience"
+  ],
+  [
+    "23-separate-facts-interpretation-and-recommendation",
+    "3.4 Observation, Evidence, Interpretation, and Recommendation"
+  ],
+  [
+    "24-not-every-deviation-requires-a-fix",
+    "8.4 When Not to Change a Page"
+  ],
+  [
+    "25-an-audit-is-not-a-ranking-score",
+    "12.2 Does an SEO Audit Score Predict Rankings?"
+  ],
+  [
+    "3-audit-workflow",
+    "4. How to Perform an On-Page SEO Audit"
+  ],
+  [
+    "step-1--define-the-audit-scope",
+    "2. Defining On-Page SEO Audit Scope"
+  ],
+  [
+    "step-2--establish-page-purpose-and-context",
+    "3.1 Understanding Page Purpose and Search Intent"
+  ],
+  [
+    "step-3--capture-the-baseline",
+    "3.2 Capturing the Page Baseline"
+  ],
+  [
+    "step-4--inspect-page-purpose-and-main-content-fit",
+    "4.1 Page Purpose and Main Content"
+  ],
+  [
+    "step-5--inspect-each-on-page-element",
+    "4. How to Perform an On-Page SEO Audit"
+  ],
+  [
+    "51-html-title",
+    "4.2 HTML Title Tags"
+  ],
+  [
+    "52-meta-description",
+    "4.3 Meta Descriptions"
+  ],
+  [
+    "53-headings",
+    "4.4 Heading Structure"
+  ],
+  [
+    "54-url",
+    "4.5 URL Structure"
+  ],
+  [
+    "55-images",
+    "4.6 Images and Alternative Text"
+  ],
+  [
+    "56-semantic-html",
+    "4.7 Semantic HTML"
+  ],
+  [
+    "step-6--check-cross-element-consistency",
+    "4.8 Cross-Element Consistency"
+  ],
+  [
+    "step-7--check-search-and-technical-evidence-where-relevant",
+    "5. On-Page SEO Audit Tools and Supporting Evidence"
+  ],
+  [
+    "step-8--classify-findings",
+    "6. Classifying On-Page SEO Audit Findings"
+  ],
+  [
+    "step-9--assign-severity-and-priority",
+    "7. Evaluating Audit Severity, Risk, and Priority"
+  ],
+  [
+    "step-10--recommend-and-assign-remediation",
+    "8. Recommending and Validating Remediation"
+  ],
+  [
+    "step-11--recheck-and-close-findings",
+    "8.3 Rechecking Findings and Updating Status"
+  ],
+  [
+    "4-severity-vs-priority-keep-them-separate",
+    "7.2 Severity vs. Remediation Priority"
+  ],
+  [
+    "5-audit-coverage-single-page-template-or-site-wide",
+    "2.2 Single-Page, Template, and Site-Wide Audits"
+  ],
+  [
+    "6-audit-report-minimum-format",
+    "10. On-Page SEO Audit Checklist and Report Template"
+  ],
+  [
+    "61-audit-summary",
+    "10.2 Audit Report Template"
+  ],
+  [
+    "62-finding-register",
+    "10.3 Finding Register"
+  ],
+  [
+    "63-finding-statuses",
+    "8.3 Rechecking Findings and Updating Status"
+  ],
+  [
+    "7-common-audit-mistakes",
+    "11. Common On-Page SEO Audit Mistakes"
+  ],
+  [
+    "8-worked-example--illustrative-audit",
+    "9. Practical On-Page SEO Audit Example"
+  ],
+  [
+    "9-quality-control-checklist",
+    "10.1 Audit Checklist"
+  ],
+  [
+    "scope-and-evidence",
+    "10.1 Audit Checklist"
+  ],
+  [
+    "page-elements",
+    "10.1 Audit Checklist"
+  ],
+  [
+    "findings-and-follow-up",
+    "10.1 Audit Checklist"
+  ],
+  [
+    "10-scope-boundaries",
+    "13. Scope Boundaries"
+  ],
+  [
+    "key-takeaways",
+    "Summary"
+  ],
+  [
+    "related-topics",
+    "Related Chapters"
+  ]
+];
+ for(const [alias,targetTitle] of aliases){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 07.10 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
 if(r.f==='ABOUT-K41.md'){
  for(const [legacy,target] of [['purpose-and-approach','The Meaning & Philosophy of k41'],['seo-playbook-by-k41','Projects & Knowledge Initiatives']]){
   const heading=$('h2').filter((_,el)=>$(el).text().trim()===target);
