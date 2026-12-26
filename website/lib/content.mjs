@@ -150,6 +150,53 @@ if(r.id==='topic:08.1'){
  }
 }
 
+// Retain Chapter 08.2's prior heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:08.2'){
+ const aliases={
+  "11-content-strategy": "1.1 What Is Content Strategy?",
+  "12-content-governance": "1.2 What Is Content Governance?",
+  "13-how-they-fit-together": "1.3 Content Strategy vs. Content Governance",
+  "2-why-an-organization-needs-a-content-strategy": "2. Why Content Strategy and Governance Matter for SEO",
+  "21-connect-content-to-a-real-purpose": "2.1 Connect Content to Audience Needs",
+  "22-prevent-disconnected-content-activity": "2.2 Align Content With Organizational Objectives",
+  "23-establish-sustainable-capability": "2.3 Establish Sustainable Editorial Capability",
+  "32-audience-and-user-task-direction": "3.2 Audience Needs and User Tasks",
+  "35-editorial-principles-and-content-standards": "3.5 Editorial Principles and Standards",
+  "36-operating-model-and-required-capabilities": "3.6 Resources, Expertise and Capabilities",
+  "4-content-governance-the-operating-system": "4. Building a Content Governance Framework",
+  "41-content-ownership": "4.1 Content Ownership and Accountability",
+  "42-roles-and-responsibilities": "4.2 Editorial Roles and Responsibilities",
+  "43-decision-rights": "4.3 Decision Rights and Approval Authority",
+  "5-governance-operating-models": "5. Content Governance Models",
+  "51-centralized-governance": "5.1 Centralized Content Governance",
+  "52-decentralized-governance": "5.2 Decentralized Content Governance",
+  "53-federated-or-hybrid-governance": "5.3 Federated and Hybrid Governance",
+  "54-choosing-a-model": "5.4 How to Choose a Governance Model",
+  "6-editorial-policies-standards-and-guidelines": "6. Content Policies, Editorial Standards and Guidelines",
+  "62-standards-need-operational-tests": "6.2 Make Editorial Standards Testable",
+  "63-exceptions-and-escalation": "6.3 Exceptions, Escalation and Risk Acceptance",
+  "71-risk-based-controls": "7.2 Risk-Based Governance Controls",
+  "8-governance-for-ai-and-external-contributors": "8. Content Governance for AI and External Contributors",
+  "9-governance-records-and-documentation": "9. Essential Content Governance Documentation",
+  "10-common-governance-failures": "12. Common Content Strategy and Governance Mistakes",
+  "11-a-practical-strategy-and-governance-setup": "10. How to Develop a Content Strategy and Governance Framework",
+  "12-worked-example-governance-for-a-product-knowledge-hub": "11. Practical Example: Governance for a Product Knowledge Hub",
+  "strategic-direction": "11.1 Strategic Direction",
+  "governance-design": "11.2 Governance Design",
+  "decision-rights": "11.3 Decision Rights",
+  "governance-controls": "11.4 Editorial Controls",
+  "13-boundaries-with-other-seo-playbook-topics": "13. How Content Strategy Connects to Other SEO Disciplines",
+  "14-key-takeaways": "Summary",
+  "related-topics": "Related Chapters",
+  "key-takeaways": "Summary"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 08.2 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Preserve pre-SP-026 Arc 06 and Chapter 06 fragments in rendered HTML.
 // Raw Markdown anchor tags are not emitted by remark-rehype.
 if(r.id==='domain:06'){
