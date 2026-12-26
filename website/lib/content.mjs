@@ -225,6 +225,43 @@ if(r.id==='topic:08.3'){
  }
 }
 
+// Retain Chapter 08.4's prior heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:08.4'){
+ const aliases={
+  "1-what-is-a-content-brief": "1. What Is an SEO Content Brief?",
+  "2-where-the-brief-fits-in-the-editorial-workflow": "2.3 Where Content Briefs Fit in the Editorial Workflow",
+  "3-inputs-a-brief-should-carry-forward": "3. Essential Inputs for an SEO Content Brief",
+  "4-core-components-of-a-content-brief": "4. What Should an SEO Content Brief Include?",
+  "41-work-identity-and-status": "4.1 Content Identity and Ownership",
+  "42-purpose-and-intended-outcomes": "4.2 Purpose, Audience, and Intended Outcomes",
+  "43-audience-and-user-task": "4.2 Purpose, Audience, and Intended Outcomes",
+  "44-needs-and-acceptance-criteria": "5.1 Turning Requirements Into Testable Conditions",
+  "45-scope-boundaries-and-exclusions": "4.4 Content Scope and Exclusions",
+  "46-key-questions-and-information-requirements": "4.5 Key Questions and Information Requirements",
+  "47-research-evidence-and-source-requirements": "4.6 Research, Evidence, and Source Requirements",
+  "48-format-and-deliverables": "4.7 Content Format and Deliverables",
+  "49-voice-terminology-accessibility-and-constraints": "4.8 Editorial Standards and Accessibility",
+  "410-ownership-review-and-approval": "4.9 Review, Approval, and Dependencies",
+  "411-constraints-dependencies-and-open-questions": "4.9 Review, Approval, and Dependencies",
+  "5-editorial-specification-from-brief-to-work-requirements": "5. Editorial Specifications and Acceptance Criteria",
+  "6-writing-testable-acceptance-criteria": "5.1 Turning Requirements Into Testable Conditions",
+  "7-set-brief-depth-according-to-risk": "5.3 Adjusting Brief Depth to Complexity and Risk",
+  "8-brief-development-and-approval-process": "6. How to Create an SEO Content Brief",
+  "9-managing-brief-changes": "9. Managing Content Brief Changes",
+  "10-content-brief-template": "7. SEO Content Brief Template",
+  "11-worked-example": "8. SEO Content Brief Example",
+  "12-common-content-briefing-mistakes": "10. Common SEO Content Brief Mistakes",
+  "13-cross-domain-ownership-boundaries": "12. How Content Briefs Connect to Other SEO Disciplines",
+  "key-takeaways": "Summary",
+  "related-topics": "Related Chapters"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 08.4 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Preserve pre-SP-026 Arc 06 and Chapter 06 fragments in rendered HTML.
 // Raw Markdown anchor tags are not emitted by remark-rehype.
 if(r.id==='domain:06'){
