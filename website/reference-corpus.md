@@ -25,7 +25,7 @@ Generation writes the complete review candidate to ignored `evidence/reference-c
 
 ## Release boundary
 
-Use the read-only reference validation workflow for generation, integrity, regression and byte reproducibility. Public presentation/build integration is separate and requires the reviewed corpus, supporting-page indexability and rendered/accessibility acceptance. No private inputs, external source full text, source monitoring or ranking guarantee.
+Use the manually dispatched Maintenance workflow (`reference-corpus` scope) for generation, integrity, regression and byte reproducibility; Deployment independently enforces the publication gate. Before integrating citation-changing editorial work, reconcile added or removed exact locators, observed title variants and revision-bound marker exclusions in the same change set. Keep existing source IDs and historical review provenance; do not promote examples to source identities or auto-approve unknown titles. When permitted, generate the review candidate without `--require-ready` to inspect outstanding issues, then use the required readiness gate. A blocked gate reports its resource issues and source identity queue. Public presentation/build integration is separate and requires the reviewed corpus, supporting-page indexability and rendered/accessibility acceptance. No private inputs, external source full text, source monitoring or ranking guarantee.
 
 ## Public presentation and exports
 

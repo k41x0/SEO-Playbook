@@ -282,7 +282,10 @@ export function assertCorpusIntegrity(corpus){
 
 export function assertCorpusReady(corpus){
   assertCorpusIntegrity(corpus);
-  if(corpus.status!=='citation-inventory-reviewed'||corpus.counts.unresolved_markers||corpus.review.resource_issues.length||corpus.review.source_identity_queue.length)throw Error('Reference Corpus review is incomplete');
+  if(corpus.status!=='citation-inventory-reviewed'||corpus.counts.unresolved_markers||corpus.review.resource_issues.length||corpus.review.source_identity_queue.length){
+    const {resource_issues,source_identity_queue}=corpus.review;
+    throw Error('Reference Corpus review is incomplete: '+JSON.stringify({status:corpus.status,unresolved_markers:corpus.counts.unresolved_markers,resource_issues,source_identity_queue}));
+  }
   const resourceById=new Map(corpus.resources.map(r=>[r.resource_id,r]));
   const entryById=new Map([...corpus.reference_entries,...corpus.contextual_entries].map(e=>[e.entry_id,e]));
   const candidates=new Map(corpus.candidate_sources.map(c=>[c.candidate_id,c]));

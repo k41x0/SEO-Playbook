@@ -340,7 +340,16 @@ const assignments=[
  ["SRC-000579","Official Documentation","Help:Aliases","https://www.wikidata.org/wiki/Help:Aliases"],
  ["SRC-000580","Official Documentation","Help:Items","https://www.wikidata.org/wiki/Help:Items"],
  ["SRC-000581","Official Documentation","Help:Items","https://www.wikidata.org/wiki/Help:Items/en"],
- ["SRC-000582","Official Documentation","Help:Statements","https://www.wikidata.org/wiki/Help:Statements"]
+ ["SRC-000582","Official Documentation","Help:Statements","https://www.wikidata.org/wiki/Help:Statements"],
+ ["SRC-000585","Technical Standards & Specifications","HTML Living Standard — Images","https://html.spec.whatwg.org/multipage/images.html#alt"],
+ ["SRC-000586","Official Documentation","An alt Decision Tree","https://www.w3.org/WAI/tutorials/images/decision-tree/"],
+ ["SRC-000587","Technical Standards & Specifications","HTML Living Standard — The figure element","https://html.spec.whatwg.org/multipage/grouping-content.html#the-figure-element"],
+ ["SRC-000588","Technical Standards & Specifications","HTML Living Standard — Grouping Content","https://html.spec.whatwg.org/multipage/grouping-content.html"],
+ ["SRC-000589","Technical Standards & Specifications","HTML Living Standard — Text-Level Semantics","https://html.spec.whatwg.org/multipage/text-level-semantics.html"],
+ ["SRC-000590","Official Documentation","Content Structure","https://www.w3.org/WAI/tutorials/page-structure/content/"],
+ ["SRC-000591","Official Documentation","Tables Tutorial","https://www.w3.org/WAI/tutorials/tables/"],
+ ["SRC-000592","Technical Standards & Specifications","HTML Living Standard — The Button Element","https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element"],
+ ["SRC-000593","Official Documentation","Read Me First","https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/"],
 ];
 const reviewed=new Map(assignments.map(([id,...fields])=>[id,fields]));
 export function referenceSourceType(source){

@@ -82,7 +82,9 @@ test('reviewed identity gate rejects new titles or formal reuse of excluded cont
   const c=assertCorpusReady(buildReferenceCorpus([r],registry));
   assert.equal(c.counts.reviewed_non_source_context_urls,1);
   assert.equal(c.counts.source_review_items,0);
-  assert.throws(()=>assertCorpusReady(buildReferenceCorpus([{...r,body:r.body.replace('[A]','[New title]')}],registry)),/review is incomplete/);
+  assert.throws(()=>assertCorpusReady(buildReferenceCorpus([{...r,body:r.body.replace('[A]','[New title]')}],registry)),error=>error.message.includes('Reference Corpus review is incomplete')&&error.message.includes('review_title_evidence')&&error.message.includes('https://example.org/a')&&error.message.includes('New title'));
+  assert.throws(()=>assertCorpusReady(buildReferenceCorpus([{...r,body:r.body.replace('https://example.org/a','https://example.org/new')}],registry)),/unreviewed_url_candidate/);
+  assert.throws(()=>assertCorpusReady(buildReferenceCorpus([{...r,body:r.body.replace('Claim [1]','Claim [9]')}],registry)),/unresolved_citation_marker/);
   assert.throws(()=>assertCorpusReady(buildReferenceCorpus([{...r,body:r.body+'2. https://example.org/example\n'}],registry)),/review is incomplete/);
 });
 test('numbered reference mapping identity survives preceding prose changes',()=>{

@@ -275,6 +275,44 @@
         "disposition": "retain_separate_cited_locators",
         "reason": "Matching titles alone do not establish identity, edition, redirect, or version equivalence; retain distinct source records and original locator context."
       }
+    ],
+    "reconciliations": [
+      {
+        "source_commit": "9a27fabde91d87f25c415fdb721b1b34ed8bdfa9",
+        "previous_review_source_commit": "5e7fd8f2cc755b11ab7d0ab128a87dc11f49355c",
+        "scope": "Static reconciliation of changed public authored citation titles, exact locators and formal use counts. Existing IDs and inactive locators retained. No alias equivalence, external availability, claim support or executed corpus validation asserted.",
+        "added_source_ids": [
+          "SRC-000585",
+          "SRC-000586",
+          "SRC-000587",
+          "SRC-000588",
+          "SRC-000589",
+          "SRC-000590",
+          "SRC-000591",
+          "SRC-000592",
+          "SRC-000593"
+        ],
+        "retired_observed_titles": [
+          {
+            "url": "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls",
+            "titles": [
+              "How to Specify a Canonical URL with rel=canonical and Other Methods"
+            ]
+          },
+          {
+            "url": "https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites",
+            "titles": [
+              "Managing Multi-Regional and Multilingual Sites"
+            ]
+          },
+          {
+            "url": "https://www.rfc-editor.org/rfc/rfc3986",
+            "titles": [
+              "RFC 3986 — Uniform Resource Identifier (URI): Generic Syntax"
+            ]
+          }
+        ]
+      }
     ]
   },
   "sources": [
@@ -3157,7 +3195,7 @@
       },
       "reviewed_usage_by_url": {
         "https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data": {
-          "formal": 4,
+          "formal": 5,
           "contextual": 0
         }
       },
@@ -3418,7 +3456,7 @@
       },
       "reviewed_usage_by_url": {
         "https://developers.google.com/search/docs/appearance/title-link": {
-          "formal": 8,
+          "formal": 9,
           "contextual": 1
         }
       },
@@ -3469,7 +3507,7 @@
       },
       "reviewed_usage_by_url": {
         "https://developers.google.com/search/docs/appearance/visual-elements-gallery": {
-          "formal": 8,
+          "formal": 9,
           "contextual": 2
         }
       },
@@ -3628,7 +3666,6 @@
       "identity_scope": "cited_document_or_locator",
       "observed_titles_by_url": {
         "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls": [
-          "How to Specify a Canonical URL with rel=canonical and Other Methods",
           "How to specify a canonical URL with rel=\"canonical\" and other methods"
         ]
       },
@@ -3804,7 +3841,7 @@
       },
       "reviewed_usage_by_url": {
         "https://developers.google.com/search/docs/crawling-indexing/links-crawlable": {
-          "formal": 14,
+          "formal": 15,
           "contextual": 1
         }
       },
@@ -3950,7 +3987,7 @@
       },
       "reviewed_usage_by_url": {
         "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes": {
-          "formal": 5,
+          "formal": 6,
           "contextual": 0
         }
       },
@@ -4216,7 +4253,7 @@
       },
       "reviewed_usage_by_url": {
         "https://developers.google.com/search/docs/fundamentals/creating-helpful-content": {
-          "formal": 21,
+          "formal": 23,
           "contextual": 1
         }
       },
@@ -4712,7 +4749,6 @@
       "observed_titles_by_url": {
         "https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites": [
           "Google Search Central — Managing Multi-Regional and Multilingual Sites",
-          "Managing Multi-Regional and Multilingual Sites",
           "Managing multi-regional and multilingual sites"
         ]
       },
@@ -6666,7 +6702,7 @@
       },
       "reviewed_usage_by_url": {
         "https://html.spec.whatwg.org/multipage/grouping-content.html#the-main-element": {
-          "formal": 1,
+          "formal": 0,
           "contextual": 0
         }
       },
@@ -9920,7 +9956,7 @@
       },
       "reviewed_usage_by_url": {
         "https://support.google.com/webmasters/answer/12482179": {
-          "formal": 3,
+          "formal": 2,
           "contextual": 0
         }
       },
@@ -10379,11 +10415,11 @@
       },
       "reviewed_usage_by_url": {
         "https://support.google.com/webmasters/answer/7576553": {
-          "formal": 15,
+          "formal": 16,
           "contextual": 1
         },
         "https://support.google.com/webmasters/answer/7576553/performance-report-search": {
-          "formal": 1,
+          "formal": 0,
           "contextual": 0
         }
       },
@@ -10408,7 +10444,7 @@
       },
       "reviewed_usage_by_url": {
         "https://support.google.com/webmasters/answer/9012289": {
-          "formal": 2,
+          "formal": 4,
           "contextual": 2
         }
       },
@@ -12805,7 +12841,7 @@
       "identity_scope": "cited_document_or_locator",
       "observed_titles_by_url": {
         "https://www.rfc-editor.org/rfc/rfc3986": [
-          "RFC 3986 — Uniform Resource Identifier (URI): Generic Syntax"
+          "Uniform Resource Identifier (URI): Generic Syntax"
         ]
       },
       "reviewed_usage_by_url": {
@@ -14209,6 +14245,213 @@
       },
       "attribution_as_cited": [
         "Yelp Support Center."
+      ]
+    },
+    {
+      "source_id": "SRC-000585",
+      "title": "HTML Living Standard — Images",
+      "url": "https://html.spec.whatwg.org/multipage/images.html#alt",
+      "match_urls": [
+        "https://html.spec.whatwg.org/multipage/images.html#alt"
+      ],
+      "identity_scope": "cited_document_or_locator",
+      "observed_titles_by_url": {
+        "https://html.spec.whatwg.org/multipage/images.html#alt": [
+          "HTML Living Standard — Images"
+        ]
+      },
+      "reviewed_usage_by_url": {
+        "https://html.spec.whatwg.org/multipage/images.html#alt": {
+          "formal": 1,
+          "contextual": 0
+        }
+      },
+      "attribution_as_cited": [
+        "WHATWG."
+      ]
+    },
+    {
+      "source_id": "SRC-000586",
+      "title": "An alt Decision Tree",
+      "url": "https://www.w3.org/WAI/tutorials/images/decision-tree/",
+      "match_urls": [
+        "https://www.w3.org/WAI/tutorials/images/decision-tree/"
+      ],
+      "identity_scope": "cited_document_or_locator",
+      "observed_titles_by_url": {
+        "https://www.w3.org/WAI/tutorials/images/decision-tree/": [
+          "An alt Decision Tree"
+        ]
+      },
+      "reviewed_usage_by_url": {
+        "https://www.w3.org/WAI/tutorials/images/decision-tree/": {
+          "formal": 1,
+          "contextual": 0
+        }
+      },
+      "attribution_as_cited": [
+        "W3C Web Accessibility Initiative."
+      ]
+    },
+    {
+      "source_id": "SRC-000587",
+      "title": "HTML Living Standard — The figure element",
+      "url": "https://html.spec.whatwg.org/multipage/grouping-content.html#the-figure-element",
+      "match_urls": [
+        "https://html.spec.whatwg.org/multipage/grouping-content.html#the-figure-element"
+      ],
+      "identity_scope": "cited_document_or_locator",
+      "observed_titles_by_url": {
+        "https://html.spec.whatwg.org/multipage/grouping-content.html#the-figure-element": [
+          "HTML Living Standard — The figure element"
+        ]
+      },
+      "reviewed_usage_by_url": {
+        "https://html.spec.whatwg.org/multipage/grouping-content.html#the-figure-element": {
+          "formal": 1,
+          "contextual": 0
+        }
+      },
+      "attribution_as_cited": [
+        "WHATWG."
+      ]
+    },
+    {
+      "source_id": "SRC-000588",
+      "title": "HTML Living Standard — Grouping Content",
+      "url": "https://html.spec.whatwg.org/multipage/grouping-content.html",
+      "match_urls": [
+        "https://html.spec.whatwg.org/multipage/grouping-content.html"
+      ],
+      "identity_scope": "cited_document_or_locator",
+      "observed_titles_by_url": {
+        "https://html.spec.whatwg.org/multipage/grouping-content.html": [
+          "HTML Living Standard — Grouping Content"
+        ]
+      },
+      "reviewed_usage_by_url": {
+        "https://html.spec.whatwg.org/multipage/grouping-content.html": {
+          "formal": 1,
+          "contextual": 0
+        }
+      },
+      "attribution_as_cited": [
+        "WHATWG."
+      ]
+    },
+    {
+      "source_id": "SRC-000589",
+      "title": "HTML Living Standard — Text-Level Semantics",
+      "url": "https://html.spec.whatwg.org/multipage/text-level-semantics.html",
+      "match_urls": [
+        "https://html.spec.whatwg.org/multipage/text-level-semantics.html"
+      ],
+      "identity_scope": "cited_document_or_locator",
+      "observed_titles_by_url": {
+        "https://html.spec.whatwg.org/multipage/text-level-semantics.html": [
+          "HTML Living Standard — Text-Level Semantics"
+        ]
+      },
+      "reviewed_usage_by_url": {
+        "https://html.spec.whatwg.org/multipage/text-level-semantics.html": {
+          "formal": 1,
+          "contextual": 0
+        }
+      },
+      "attribution_as_cited": [
+        "WHATWG."
+      ]
+    },
+    {
+      "source_id": "SRC-000590",
+      "title": "Content Structure",
+      "url": "https://www.w3.org/WAI/tutorials/page-structure/content/",
+      "match_urls": [
+        "https://www.w3.org/WAI/tutorials/page-structure/content/"
+      ],
+      "identity_scope": "cited_document_or_locator",
+      "observed_titles_by_url": {
+        "https://www.w3.org/WAI/tutorials/page-structure/content/": [
+          "Content Structure"
+        ]
+      },
+      "reviewed_usage_by_url": {
+        "https://www.w3.org/WAI/tutorials/page-structure/content/": {
+          "formal": 1,
+          "contextual": 0
+        }
+      },
+      "attribution_as_cited": [
+        "W3C Web Accessibility Initiative."
+      ]
+    },
+    {
+      "source_id": "SRC-000591",
+      "title": "Tables Tutorial",
+      "url": "https://www.w3.org/WAI/tutorials/tables/",
+      "match_urls": [
+        "https://www.w3.org/WAI/tutorials/tables/"
+      ],
+      "identity_scope": "cited_document_or_locator",
+      "observed_titles_by_url": {
+        "https://www.w3.org/WAI/tutorials/tables/": [
+          "Tables Tutorial"
+        ]
+      },
+      "reviewed_usage_by_url": {
+        "https://www.w3.org/WAI/tutorials/tables/": {
+          "formal": 1,
+          "contextual": 0
+        }
+      },
+      "attribution_as_cited": [
+        "W3C Web Accessibility Initiative."
+      ]
+    },
+    {
+      "source_id": "SRC-000592",
+      "title": "HTML Living Standard — The Button Element",
+      "url": "https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element",
+      "match_urls": [
+        "https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element"
+      ],
+      "identity_scope": "cited_document_or_locator",
+      "observed_titles_by_url": {
+        "https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element": [
+          "HTML Living Standard — The Button Element"
+        ]
+      },
+      "reviewed_usage_by_url": {
+        "https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element": {
+          "formal": 1,
+          "contextual": 0
+        }
+      },
+      "attribution_as_cited": [
+        "WHATWG."
+      ]
+    },
+    {
+      "source_id": "SRC-000593",
+      "title": "Read Me First",
+      "url": "https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/",
+      "match_urls": [
+        "https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/"
+      ],
+      "identity_scope": "cited_document_or_locator",
+      "observed_titles_by_url": {
+        "https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/": [
+          "Read Me First"
+        ]
+      },
+      "reviewed_usage_by_url": {
+        "https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/": {
+          "formal": 1,
+          "contextual": 0
+        }
+      },
+      "attribution_as_cited": [
+        "W3C Web Accessibility Initiative."
       ]
     }
   ],
