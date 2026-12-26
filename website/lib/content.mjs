@@ -115,6 +115,41 @@ if(r.id?.startsWith('topic:08.')){
  $.root().prepend('<span id="'+alias+'" data-legacy-anchor="1"></span>');
 }
 
+// Retain Chapter 08.1's reorganized heading fragments; the Arc 08 title alias is handled above.
+// Raw Markdown HTML anchors are discarded by remark-rehype.
+if(r.id==='topic:08.1'){
+ const aliases={
+  "3-why-content-seo-exists": "2. Why Content SEO Matters",
+  "31-help-people-complete-a-real-task": "2.1 Help People Accomplish Meaningful Tasks",
+  "32-support-the-sites-purpose": "2.2 Support the Site's Legitimate Purpose",
+  "33-make-useful-material-discoverable": "2.3 Make Useful Information Discoverable",
+  "34-build-a-maintainable-body-of-knowledge": "2.4 Build Maintainable Content Assets",
+  "2-what-counts-as-content": "3. What Counts as Content?",
+  "5-core-principles-of-content-seo": "4. Core Principles of Content SEO",
+  "51-people-first-purpose": "4.1 People-First Purpose",
+  "52-purpose-before-production": "4.2 Purpose Before Production",
+  "53-substance-over-volume": "4.3 Substance Over Volume",
+  "54-evidence-and-accuracy": "4.4 Evidence and Accuracy",
+  "55-meaningful-contribution": "4.5 Meaningful Contribution",
+  "56-clear-editorial-accountability": "4.6 Editorial Accountability",
+  "57-appropriate-maintenance": "4.7 Maintainability",
+  "58-discoverability-without-manipulation": "4.8 Discoverability Without Manipulation",
+  "4-the-content-seo-lifecycle": "5. The Content SEO Lifecycle",
+  "8-a-simple-example-from-search-need-to-editorial-asset": "6. Content SEO in Practice",
+  "6-what-content-seo-is-not": "7. Content SEO and Other SEO Disciplines",
+  "9-scope-boundaries-across-seo-playbook": "7. Content SEO and Other SEO Disciplines",
+  "7-inputs-outputs-and-handoffs": "7.1 Inputs to Content SEO",
+  "10-key-takeaways": "Summary",
+  "key-takeaways": "Summary",
+  "related-topics": "Related Chapters"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 08.1 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Preserve pre-SP-026 Arc 06 and Chapter 06 fragments in rendered HTML.
 // Raw Markdown anchor tags are not emitted by remark-rehype.
 if(r.id==='domain:06'){
