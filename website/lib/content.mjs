@@ -796,6 +796,19 @@ if(r.id==='topic:07.7'){
   heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
  }
 }
+// Retain Chapter 07.8's pre-SP-026 title and closing-section fragment IDs.
+if(r.id==='topic:07.8'){
+ const aliases={
+  '078--html-semantics--page-element-optimization':'1-what-is-semantic-html',
+  'key-takeaways':'summary',
+  'related-topics':'related-chapters'
+ };
+ for(const [alias,target] of Object.entries(aliases)){
+  const heading=$('h2[id="'+target+'"]');
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 07.8 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
 if(r.f==='ABOUT-K41.md'){
  for(const [legacy,target] of [['purpose-and-approach','The Meaning & Philosophy of k41'],['seo-playbook-by-k41','Projects & Knowledge Initiatives']]){
   const heading=$('h2').filter((_,el)=>$(el).text().trim()===target);
