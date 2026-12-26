@@ -197,6 +197,34 @@ if(r.id==='topic:08.2'){
  }
 }
 
+// Retain Chapter 08.3's prior heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:08.3'){
+ const aliases={
+  "2-where-083-fits-in-the-editorial-lifecycle": "2. Why Content Planning Matters for SEO",
+  "3-inputs-where-should-content-plans-come-from": "3. Essential Inputs for Content Planning",
+  "4-content-portfolio-managing-assets-as-one-system": "4. Content Portfolio Management: Managing Assets as One System",
+  "5-prioritizing-editorial-work": "5. How to Prioritize Content and Editorial Work",
+  "6-planning-horizons-from-strategy-to-working-calendar": "6. Content Planning Horizons: Strategy, Roadmaps & Schedules",
+  "7-editorial-calendar-a-schedule-the-team-can-trust": "7. How to Build an Editorial Calendar",
+  "8-capacity-resources-and-dependencies": "8. Content Planning Capacity, Resources & Dependencies",
+  "9-balancing-the-portfolio": "9. How to Balance a Content Portfolio",
+  "10-portfolio-review-and-change-control": "10. Content Portfolio Review and Change Control",
+  "11-practical-planning-workflow": "11. How to Create a Content Plan: A Practical Workflow",
+  "12-worked-example-portfolio-for-a-coffee-equipment-retailer": "12. Practical Example: Planning a Content Portfolio",
+  "portfolio-decision": "12.1 Portfolio Decision",
+  "capacity-and-calendar": "12.2 Capacity and Calendar",
+  "13-common-planning-failures": "13. Common Content Planning Mistakes",
+  "14-boundaries-with-other-seo-playbook-topics": "14. How Content Planning Connects to Other SEO Disciplines",
+  "key-takeaways": "Summary",
+  "related-topics": "Related Chapters"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 08.3 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Preserve pre-SP-026 Arc 06 and Chapter 06 fragments in rendered HTML.
 // Raw Markdown anchor tags are not emitted by remark-rehype.
 if(r.id==='domain:06'){
