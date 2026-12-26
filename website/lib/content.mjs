@@ -770,6 +770,19 @@ if(r.id==='topic:07.5'){
   heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
  }
 }
+// Retain Chapter 07.6's pre-SP-026 title and closing-section fragment IDs.
+if(r.id==='topic:07.6'){
+ const aliases={
+  '076--url-structure--page-level-url-optimization':'1-what-a-page-url-represents',
+  'key-takeaways':'summary',
+  'related-topics':'related-chapters'
+ };
+ for(const [alias,target] of Object.entries(aliases)){
+  const heading=$('h2[id="'+target+'"]');
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 07.6 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
 if(r.f==='ABOUT-K41.md'){
  for(const [legacy,target] of [['purpose-and-approach','The Meaning & Philosophy of k41'],['seo-playbook-by-k41','Projects & Knowledge Initiatives']]){
   const heading=$('h2').filter((_,el)=>$(el).text().trim()===target);
