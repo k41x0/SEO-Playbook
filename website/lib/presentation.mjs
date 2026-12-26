@@ -1,7 +1,7 @@
 import {load} from 'cheerio';
 import {rows,base,esc,url,link} from './inventory.mjs';
 import {loadMetadata} from './metadata.mjs';
-const authoredChapterEnds=new Map([['domain:01','how-the-fundamentals-connect'],['domain:02','how-search-engine-components-connect'],['domain:03','how-ranking-systems-connect'],['domain:04','how-information-retrieval-methods-connect'],['domain:05','how-keyword-research-connects'],['domain:06','how-serp-features-connect'],['domain:07','how-on-page-seo-connects']]);
+const authoredChapterEnds=new Map([['domain:01','how-the-fundamentals-connect'],['domain:02','how-search-engine-components-connect'],['domain:03','how-ranking-systems-connect'],['domain:04','how-information-retrieval-methods-connect'],['domain:05','how-keyword-research-connects'],['domain:06','how-serp-features-connect'],['domain:07','how-on-page-seo-connects'],['domain:08','how-content-seo-connects']]);
 const sort=(a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true});
 const domains=()=>rows.filter(r=>r.type==='domain').sort(sort);
 export const topics=domain=>rows.filter(r=>r.type==='topic'&&r.parent===domain.route).sort(sort);

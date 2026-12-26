@@ -99,6 +99,22 @@ if(r.id==='domain:07'){
  }
 }
 
+// Preserve Arc 08 legacy hub and Chapter-title fragments after SP-026 metadata alignment.
+if(r.id==='domain:08'){
+ const aliases={"language-and-canonical-versions":"create-content-worth-discovering","domain-purpose":"create-content-worth-discovering","scope-and-ownership":"beyond-content-seo","what-domain-08-owns":"beyond-content-seo","what-domain-08-does-not-own":"beyond-content-seo","canonical-boundary-rules":"beyond-content-seo","domain-structure":"knowledge-architecture","group-a--foundations":"knowledge-architecture","group-b--content-planning--development":"knowledge-architecture","group-c--content-creation--quality":"knowledge-architecture","group-d--content-optimization--lifecycle":"knowledge-architecture","cross-domain-integration":"how-content-seo-connects","research-and-documentation-principles":"how-content-seo-connects","development-status":"beyond-content-seo","related-domains":"beyond-content-seo","references":"beyond-content-seo"};
+ for(const [alias,target] of Object.entries(aliases)){
+  const heading=$('h2[id="'+target+'"]');
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Arc 08 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+if(r.id?.startsWith('topic:08.')){
+ const aliases={"topic:08.1":"081--introduction-to-content-seo","topic:08.2":"082--content-strategy--governance","topic:08.3":"083--content-planning--portfolio-management","topic:08.4":"084--content-briefs--editorial-specifications","topic:08.5":"085--content-outlining--information-development","topic:08.6":"086--content-creation--production-workflow","topic:08.7":"087--editorial-review-accuracy--quality-assurance","topic:08.8":"088--content-optimization--revision","topic:08.9":"089--content-maintenance-updating--lifecycle-management","topic:08.10":"0810--content-inventory--editorial-auditing"};
+ const alias=aliases[r.id];
+ if(!alias||$('[id="'+alias+'"]').length)throw Error('Arc 08 Chapter compatibility anchor mismatch: '+r.id);
+ $.root().prepend('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+}
+
 // Preserve pre-SP-026 Arc 06 and Chapter 06 fragments in rendered HTML.
 // Raw Markdown anchor tags are not emitted by remark-rehype.
 if(r.id==='domain:06'){

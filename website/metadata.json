@@ -320,48 +320,48 @@
     "description": "Audit titles, descriptions, headings, URLs, images, and HTML semantics; separate findings from assumptions and prioritize remediation using evidence."
   },
   "domain:08": {
-    "title": "Content SEO | SEO-Playbook",
-    "description": "Explore content strategy, planning, briefs, editorial production, quality assurance, revision, maintenance, and content inventory auditing for SEO."
+    "title": "Content SEO: Beyond Keywords and Word Counts | k41",
+    "description": "Explore content SEO through strategy, planning, briefs, content creation, editorial review, optimization, maintenance, and content audits."
   },
   "topic:08.1": {
-    "title": "Introduction to Content SEO | SEO-Playbook",
-    "description": "Understand content SEO objectives, scope, editorial responsibilities, and relationships with other search disciplines."
+    "title": "What Is Content SEO? Purpose, Principles & Lifecycle | k41",
+    "description": "Understand what content SEO means, why editorial purpose matters, and how useful, reliable content supports readers and organic search visibility."
   },
   "topic:08.2": {
-    "title": "Content Strategy & Governance | SEO-Playbook",
-    "description": "Develop content strategy and governance around audience needs, editorial objectives, ownership, and quality standards."
+    "title": "Content Strategy & Governance: Purpose, Rules & Ownership | k41",
+    "description": "Learn how to build a content strategy around audience needs, define editorial objectives, assign ownership, and establish accountable content governance."
   },
   "topic:08.3": {
-    "title": "Content Planning & Portfolio Management | SEO-Playbook",
-    "description": "Plan content portfolios using audience needs, topic coverage, priorities, dependencies, and publication decisions."
+    "title": "Content Planning: Priorities, Portfolios & Editorial Calendars | k41",
+    "description": "Learn how to prioritize content work, manage editorial portfolios, plan publication calendars, and balance audience needs with available resources."
   },
   "topic:08.4": {
-    "title": "Content Briefs & Editorial Specifications | SEO-Playbook",
-    "description": "Translate research and editorial objectives into actionable content briefs with scope, requirements, and evidence expectations."
+    "title": "SEO Content Briefs: Requirements, Evidence & Templates | k41",
+    "description": "Learn how to create SEO content briefs that define audience needs, scope, key questions, evidence requirements, deliverables, and acceptance criteria."
   },
   "topic:08.5": {
-    "title": "Content Outlining & Information Development | SEO-Playbook",
-    "description": "Design content outlines that organize information around reader tasks, logical progression, and meaningful coverage."
+    "title": "Content Outlining: Structure Information Around Reader Needs | k41",
+    "description": "Learn how to create content outlines, organize information, develop clear explanations, and connect claims with evidence before drafting."
   },
   "topic:08.6": {
-    "title": "Content Creation & Production Workflow | SEO-Playbook",
-    "description": "Understand content production workflows, research, drafting, editorial collaboration, and publication preparation."
+    "title": "Content Creation Workflow: From Brief to Draft | k41",
+    "description": "Build a content production workflow covering research materials, drafting, format selection, collaboration, AI-assisted creation, and review handoffs."
   },
   "topic:08.7": {
-    "title": "Editorial Review, Accuracy & Quality Assurance | SEO-Playbook",
-    "description": "Evaluate content quality through factual accuracy, usefulness, clarity, evidence, and editorial acceptance criteria."
+    "title": "Content Quality Assurance: Editorial Review & Fact-Checking | k41",
+    "description": "Evaluate content accuracy, verify sources, check claims, assess editorial quality, and establish evidence-based publication readiness."
   },
   "topic:08.8": {
-    "title": "Content Optimization & Revision | SEO-Playbook",
-    "description": "Revise existing content using diagnosed gaps, reader needs, evidence, and clearly scoped improvement decisions."
+    "title": "Content Optimization: Improve Existing Content with Evidence | k41",
+    "description": "Learn how to optimize existing content by diagnosing information gaps, correcting inaccuracies, improving clarity, and strengthening evidence and relevance."
   },
   "topic:08.9": {
-    "title": "Content Maintenance, Updating & Lifecycle Management | SEO-Playbook",
-    "description": "Maintain published content through lifecycle reviews, freshness checks, ownership, and appropriate update or retirement decisions."
+    "title": "Content Maintenance: Updates & Lifecycle Management | k41",
+    "description": "Learn when to update, consolidate, retain, or retire published content using risk-based reviews, clear ownership, and editorial lifecycle management."
   },
   "topic:08.10": {
-    "title": "Content Inventory & Editorial Auditing | SEO-Playbook",
-    "description": "Audit content inventories to identify coverage gaps, duplication, outdated material, and prioritized editorial actions."
+    "title": "Content Audit: Inventory, Quality & Content Gaps | k41",
+    "description": "Learn how to conduct an editorial content audit, build a content inventory, identify gaps and duplication, and prioritize evidence-based improvements."
   },
   "domain:09": {
     "title": "Semantic SEO | SEO-Playbook",
