@@ -809,6 +809,124 @@ if(r.id==='topic:07.8'){
   heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
  }
 }
+// Retain Chapter 07.9's pre-SP-026 title and reorganized workflow fragments.
+if(r.id==='topic:07.9'){
+ const aliases=[
+  [
+    "079--on-page-optimization-workflow--implementation",
+    "1. What Is an On-Page SEO Workflow?"
+  ],
+  [
+    "1-workflow-purpose-and-outputs",
+    "1.2 What an On-Page SEO Workflow Produces"
+  ],
+  [
+    "2-principles-before-starting",
+    "1.1 Workflow Purpose and Scope"
+  ],
+  [
+    "21-page-purpose-outranks-the-checklist",
+    "2.2 Understanding the Reader and Page Purpose"
+  ],
+  [
+    "22-use-evidence-not-assumptions",
+    "3.1 Documenting Existing Page Elements"
+  ],
+  [
+    "23-do-not-optimize-elements-in-isolation",
+    "7.1 Content and Page-Element Alignment"
+  ],
+  [
+    "24-not-every-page-needs-a-change",
+    "5.3 When Not to Optimize a Page"
+  ],
+  [
+    "3-end-to-end-workflow",
+    "1.3 The Evidence-Led Optimization Cycle"
+  ],
+  [
+    "step-1--select-the-page",
+    "2.1 Selecting Pages for Optimization"
+  ],
+  [
+    "step-2--establish-page-purpose-and-search-context",
+    "2.2 Understanding the Reader and Page Purpose"
+  ],
+  [
+    "step-3--capture-the-baseline",
+    "3. Capturing the On-Page SEO Baseline"
+  ],
+  [
+    "step-4--inspect-the-actual-page",
+    "4.1 Inspecting the Actual Page"
+  ],
+  [
+    "step-5--diagnose-and-define-the-change",
+    "4.2 Observation, Evidence, and Diagnosis"
+  ],
+  [
+    "step-6--prioritize-the-work",
+    "5. Prioritizing On-Page SEO Improvements"
+  ],
+  [
+    "step-7--create-an-implementation-plan",
+    "6. Creating an On-Page SEO Implementation Plan"
+  ],
+  [
+    "step-8--implement-changes",
+    "7. Implementing On-Page SEO Changes"
+  ],
+  [
+    "step-9--quality-assurance-before-publishing",
+    "8. On-Page SEO Quality Assurance"
+  ],
+  [
+    "step-10--publish-and-record",
+    "9.1 Publishing and Recording Changes"
+  ],
+  [
+    "step-11--monitor-and-learn",
+    "9.2 Selecting Relevant Evaluation Indicators"
+  ],
+  [
+    "step-12--decide-keep-iterate-revert-or-escalate",
+    "9.3 Keep, Iterate, Revert, or Escalate"
+  ],
+  [
+    "4-workflow-for-new-vs-existing-pages",
+    "10. On-Page SEO Workflow for New vs. Existing Pages"
+  ],
+  [
+    "5-worked-example--illustrative-workflow",
+    "11. Practical On-Page SEO Workflow Example"
+  ],
+  [
+    "6-change-log-template",
+    "12.2 Change Log Template"
+  ],
+  [
+    "7-common-workflow-failures",
+    "13. Common On-Page SEO Workflow Mistakes"
+  ],
+  [
+    "8-scope-boundaries",
+    "14. Scope Boundaries"
+  ],
+  [
+    "key-takeaways",
+    "Summary"
+  ],
+  [
+    "related-topics",
+    "Related Chapters"
+  ]
+];
+ for(const [alias,targetTitle] of aliases){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 07.9 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
 if(r.f==='ABOUT-K41.md'){
  for(const [legacy,target] of [['purpose-and-approach','The Meaning & Philosophy of k41'],['seo-playbook-by-k41','Projects & Knowledge Initiatives']]){
   const heading=$('h2').filter((_,el)=>$(el).text().trim()===target);
