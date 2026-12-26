@@ -783,6 +783,19 @@ if(r.id==='topic:07.6'){
   heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
  }
 }
+// Retain Chapter 07.7's pre-SP-026 title and closing-section fragment IDs.
+if(r.id==='topic:07.7'){
+ const aliases={
+  '077--image-seo--image-element-optimization':'1-what-image-seo-covers',
+  'key-takeaways':'summary',
+  'related-topics':'related-chapters'
+ };
+ for(const [alias,target] of Object.entries(aliases)){
+  const heading=$('h2[id="'+target+'"]');
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 07.7 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
 if(r.f==='ABOUT-K41.md'){
  for(const [legacy,target] of [['purpose-and-approach','The Meaning & Philosophy of k41'],['seo-playbook-by-k41','Projects & Knowledge Initiatives']]){
   const heading=$('h2').filter((_,el)=>$(el).text().trim()===target);
