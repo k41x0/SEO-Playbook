@@ -9,10 +9,10 @@ export function createConsentManager({document,storage,onChoice,productionBase='
   panel.hidden=choice!==null;document.body.append(panel);
   const settings=document.createElement('button');settings.type='button';settings.className='privacy-settings';settings.textContent='Privacy preferences';settings.setAttribute('aria-controls','privacy-preferences-panel');panel.id='privacy-preferences-panel';
   (document.querySelector('footer')||document.body).append(settings);
-  const toggle=panel.querySelector('input[name=analytics]');
+  const toggle=panel.querySelector('input[name=analytics]');toggle.checked=choice==='accepted';
   settings.addEventListener('click',()=>{toggle.checked=choice==='accepted';panel.hidden=false;panel.querySelector('details').open=true;panel.querySelector('summary').focus()});
   panel.addEventListener('keydown',e=>{if(e.key==='Escape'){panel.hidden=true;settings.focus()}});
 
- panel.addEventListener('click',e=>{const next=e.target.closest('button[data-save]')?(toggle.checked?'accepted':'rejected'):e.target.closest('button[data-choice]')?.dataset.choice;if(!next)return;choice=next;let saved=false;try{storage.setItem(key,JSON.stringify({choice,expires:Date.now()+lifetime}));saved=true}catch{}panel.hidden=true;settings.focus();onChoice(next,saved);});
- return {choice,notice(message){panel.hidden=false;panel.querySelector('p').textContent=message;}};
+ panel.addEventListener('click',e=>{const next=e.target.closest('button[data-save]')?(toggle.checked?'accepted':'rejected'):e.target.closest('button[data-choice]')?.dataset.choice;if(!next)return;choice=next;toggle.checked=next==='accepted';let saved=false;try{storage.setItem(key,JSON.stringify({choice,expires:Date.now()+lifetime}));saved=true}catch{}panel.hidden=true;settings.focus();onChoice(next,saved);});
+ return {get choice(){return choice},notice(message){panel.hidden=false;panel.querySelector('p').textContent=message;}};
 }

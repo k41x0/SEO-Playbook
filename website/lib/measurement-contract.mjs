@@ -25,11 +25,12 @@ export function createMeasurementContract(inventory, referenceDomains=[]){
     if(!['structural','contextual'].includes(input.navigation_type))return null;
     out.navigation_type=input.navigation_type;
    }
+   if(name==='knowledge_search_select')out.search_surface=input.search_surface==='overlay'?'overlay':'legacy';
    out.destination_path=dest;return out;
   }
   if(name==='knowledge_search'){
    if((context.page_type!=='utility'&&input.search_surface!=='overlay')||!Number.isSafeInteger(input.result_count)||input.result_count<0||input.result_count>(input.search_surface==='overlay'?100000:inventory.length))return null;
-   out.result_count=input.result_count;return out;
+   out.result_count=input.result_count;out.search_surface=input.search_surface==='overlay'?'overlay':'legacy';return out;
   }
   if(name==='reference_click'&&references.has(input.reference_domain)){out.reference_domain=input.reference_domain;return out;}
   return null;
@@ -37,3 +38,5 @@ export function createMeasurementContract(inventory, referenceDomains=[]){
 }
 
 export function safeReferrer(value){try{const u=new URL(value);if(!['https:','http:'].includes(u.protocol)||u.username||u.password)return '';return u.origin+'/';}catch{return '';}}
+
+export const measurementEvents=Object.freeze(['page_view','knowledge_navigation','knowledge_search','knowledge_search_select','reference_click','chapter_engaged','toc_select','rss_click']);

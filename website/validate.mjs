@@ -149,7 +149,7 @@ try{
 }catch(e){add('discovery-artifacts','llms.txt',String(e));}
 try{
  const provenance=new Map(JSON.parse(fs.readFileSync('sitemap-provenance-evidence.json','utf8')).map(r=>[r.id,r]));
- const feedRows=rows.map(r=>({...r,description:metadata[r.id]?.description,activityDate:provenance.get(r.id).lastmod??provenance.get(r.id).history.at(-1)?.date}));
+ const feedRows=rows.map(r=>({...r,indexable:true,sitemap:true,canonical:origin+base+'/'+r.route,description:metadata[r.id]?.description,activityDate:provenance.get(r.id).lastmod??provenance.get(r.id).history.at(-1)?.date}));
  if(fs.readFileSync('dist/rss.xml','utf8')!==rssText(feedRows,origin+base+'/'))throw Error('RSS inventory mismatch');
 }catch(e){add('discovery-artifacts','rss.xml',String(e));}
 const sitemap=files.filter(f=>/^dist\/sitemap(?:-[a-z0-9-]+)?\.xml$/.test(f));

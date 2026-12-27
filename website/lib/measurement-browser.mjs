@@ -24,8 +24,8 @@ export function attachMeasurement({document,location,inventory,referenceDomains=
  document.addEventListener('click',click);
  document.addEventListener('knowledge-search-complete',search);
  document.addEventListener('measurement-consent-change',view);
- let active=0,engaged=false;
- const timer=typeof document.visibilityState==='string'?setInterval(()=>{if(consent()===true&&document.visibilityState==='visible'&&!engaged){active++;if(active>=30)engaged=emit('chapter_engaged');}},1000):null;
+ let active=0,engaged=false;const chapter=inventory.some(r=>r.type==='topic'&&productionBase+r.route===location.pathname);
+ const timer=chapter&&typeof document.visibilityState==='string'?setInterval(()=>{if(consent()===true&&document.visibilityState==='visible'&&!engaged){active++;if(active>=30){engaged=emit('chapter_engaged');if(engaged)clearInterval(timer);}}},1000):null;
  view();
  return ()=>{if(timer!==null)clearInterval(timer);document.removeEventListener('click',click);document.removeEventListener('knowledge-search-complete',search);document.removeEventListener('measurement-consent-change',view)};
 }
