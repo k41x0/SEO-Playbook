@@ -319,6 +319,44 @@ if(r.id==='topic:09.6'){
  }
 }
 
+// Preserve Chapter 09.7 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:09.7'){
+ const aliases={
+  "1-what-is-a-topical-model": "1. What Is Topical Modeling?",
+  "2-the-building-blocks-of-a-knowledge-domain": "2. How Topical Models Work",
+  "21-domain-concept-topic-and-query-are-not-synonyms": "1.2 Domain, Concept, Topic, and Query",
+  "3-why-build-a-topical-model": "4. Why Topical Modeling Matters in SEO",
+  "4-model-the-subject-before-modeling-the-website": "10. Topical Modeling and Website Architecture",
+  "5-a-practical-topical-modeling-workflow": "5. How to Build a Topical Model",
+  "step-1--define-the-modeling-purpose": "5.1 Define the Purpose and Domain Boundary",
+  "step-2--declare-the-domain-boundary": "5.1 Define the Purpose and Domain Boundary",
+  "step-3--gather-concept-candidates-from-multiple-evidence-sources": "5.2 Discover Concept Candidates",
+  "step-4--normalize-and-define-concepts": "5.3 Normalize and Define Concepts",
+  "step-5--group-concepts-into-meaningful-subdomains": "5.4 Organize Concepts into Subdomains",
+  "step-6--define-conceptual-relationships-and-dependencies": "5.5 Model Relationships and Dependencies",
+  "step-7--set-the-right-level-of-granularity": "5.6 Resolve Granularity and Overlap",
+  "step-8--record-uncertainty-and-competing-interpretations": "5.7 Document Evidence and Uncertainty",
+  "step-9--publish-a-model-specification": "5.8 Produce a Reviewable Model Specification",
+  "step-10--hand-off-to-coverage-assessment": "8. How to Evaluate Topical Model Readiness",
+  "6-example-a-bicycle-braking-knowledge-domain": "6. Topical Modeling Example: Bicycle Braking Systems",
+  "61-example-concept-map": "6.2 Build the Concept Inventory",
+  "62-example-dependency-map": "6.3 Map Relationships and Dependencies",
+  "63-what-this-model-is-not": "6.4 Separate Concepts from Search Queries",
+  "7-topical-model-vs-keyword-cluster-content-cluster-and-taxonomy": "3. Topical Modeling vs. Keyword Clustering",
+  "8-quality-checks-before-calling-the-model-usable": "8. How to Evaluate Topical Model Readiness",
+  "9-common-modeling-mistakes": "9. Common Topical Modeling Mistakes",
+  "10-boundaries-with-adjacent-topics": "10. Topical Modeling and Website Architecture",
+  "11-key-takeaways": "Summary",
+  "related-topics": "Related Chapters",
+  "key-takeaways": "Summary"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 09.7 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Retain Chapter 08.1's reorganized heading fragments; the Arc 08 title alias is handled above.
 // Raw Markdown HTML anchors are discarded by remark-rehype.
 if(r.id==='topic:08.1'){
