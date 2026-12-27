@@ -22,9 +22,9 @@ if(location.origin===productionOrigin&&location.pathname.startsWith(productionBa
   const denied={analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
   tag('consent','default',denied);
   function enable(){
-   allowed=true;if(loaded)return;loaded=true;
+   allowed=true;if(loaded){tag('consent','update',{...denied,analytics_storage:'granted'});document.dispatchEvent(new Event('measurement-consent-change'));return;}loaded=true;
    tag('consent','update',{...denied,analytics_storage:'granted'});
-   tag('set','ads_data_redaction',true);tag('set','allow_google_signals',false);tag('set','allow_ad_personalization_signals',false);
+   tag('set','send_page_view',false);tag('set','ads_data_redaction',true);tag('set','allow_google_signals',false);tag('set','allow_ad_personalization_signals',false);
    window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
    const script=document.createElement('script');script.async=true;script.referrerPolicy='no-referrer';script.src='https://www.googletagmanager.com/gtm.js?id=GTM-WGLH96J6';document.head.append(script);
    fetch(productionBase+'assets/measurement-config.json',{credentials:'omit',referrerPolicy:'no-referrer'}).then(response=>{if(!response.ok)throw Error('configuration unavailable');return response.json()}).then(config=>{if(allowed)attachMeasurement({document,location,...config,consent:()=>allowed,send:payload=>{if(allowed)window.dataLayer.push({page_type:null,domain_id:null,navigation_type:null,destination_path:null,result_count:null,reference_domain:null,...payload,page_location:location.origin+location.pathname,page_referrer:''})}})}).catch(()=>{});

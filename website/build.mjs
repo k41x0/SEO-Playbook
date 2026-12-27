@@ -1,3 +1,4 @@
+import {rssText} from './lib/rss.mjs';
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {robotsText,llmsText} from './lib/discovery.mjs';
@@ -77,6 +78,9 @@ const inventory=rows.map(({f,route,parent,title,h1,type,id})=>({f,route,parent,t
 const sitemapInventory=[...inventory,...supporting].filter(r=>r.indexable===true&&r.sitemap===true).map(({canonical,type,parent,lastmod})=>({canonical,type,parent,indexable:true,sitemap:true,...(lastmod?{lastmod}:{})}));
 fs.writeFileSync('sitemap-inventory.json',JSON.stringify(sitemapInventory,null,2));
 put('llms.txt',llmsText([...inventory.map(r=>({...r,description:metadata[r.id]?.description})),...supporting],origin+base+'/'));
+const feedRows=inventory.map(r=>({...r,description:metadata[r.id]?.description,activityDate:byId.get(r.id).lastmod??byId.get(r.id).history.at(-1)?.date}));
+put('rss.xml',rssText(feedRows,origin+base+'/'));
+for(const r of [...inventory,...supporting]){const file='dist/'+r.route+'index.html';fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace('</head>','<link rel="alternate" type="application/rss+xml" title="SEO-Playbook RSS" href="'+esc(origin+base+'/rss.xml')+'"></head>'));}
 const docs=plan(sitemapInventory,origin+base+'/');for(const [name,xml] of docs)put(name,xml);
 fs.writeFileSync('sitemap-evidence.json',JSON.stringify(verify(docs,sitemapInventory,origin+base+'/'),null,2));
 fs.writeFileSync('inventory.json',JSON.stringify(inventory,null,2));

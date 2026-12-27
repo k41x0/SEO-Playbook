@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {rssText} from './lib/rss.mjs';
+test('feed eligibility, stable identity and escaping',()=>{const site='https://example.com/',r={id:'topic:01.1',title:'A & B',description:'<text>',route:'a/',canonical:site+'a/',type:'topic',indexable:true,sitemap:true};const xml=rssText([r,{...r,indexable:false}],site);assert.match(xml,/A &amp; B/);assert.match(xml,/urn:k41:seo-playbook:topic:01.1/);assert.match(xml,/&lt;text&gt;/);assert.doesNotMatch(xml,/pubDate/);assert.throws(()=>rssText([r,r],site));});

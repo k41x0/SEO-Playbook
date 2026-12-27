@@ -293,6 +293,8 @@ jobs:
           assert ('Sitemap: '+site+'sitemap.xml').encode() in robots
           llms = fetch(site+'llms.txt', digest=hashes['llms.txt'], mime=('text/plain',)).decode('utf-8')
           xml_mime = ('application/xml', 'text/xml')
+          feed = ET.fromstring(fetch(site+'rss.xml', digest=hashes['rss.xml'], mime=xml_mime+('application/rss+xml',)))
+          assert feed.tag == 'rss' and feed.find('channel') is not None
           assert evidence['format'] == 'sitemapindex'
           root = ET.fromstring(fetch(site+'sitemap.xml', digest=evidence['indexSha256'], mime=xml_mime))
           ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'

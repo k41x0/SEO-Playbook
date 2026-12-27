@@ -1,3 +1,4 @@
+import {rssText} from './lib/rss.mjs';
 import fs from 'node:fs';
 import {footerPages,indexableSupportingPages,supportingMetadata,supportingGraph} from './lib/presentation.mjs';
 import {documentContract,utilityContract,graphEvidence} from './lib/document-contract.mjs';
@@ -30,7 +31,7 @@ const footerContract=$=>{
  return extra.length===1&&extra.is('.footer-contribute a.footer-pr-button')&&extra.attr('href')==='https://github.com/k41x0/SEO-Playbook/pulls'&&extra.text()==='Submit a pull request'&&$('footer .footer-copyright').text()==='k41 © 2026';
 };
 const supporting=indexableSupportingPages(origin);
-const allowed=new Set([...rows.map(r=>'dist/'+r.route+'index.html'),'dist/search/index.html',...footerPages.map(p=>'dist/'+p.route+'index.html'),'dist/assets/search.js','dist/assets/search-engine.mjs','dist/assets/presentation.js','dist/assets/search-index.json','dist/assets/search-index.bin',...[...rows,...supporting].map(r=>'dist/'+cardPath(r))]);if((process.env.O4_PRODUCTION==='1'||process.env.O4_CANDIDATE==='1')&&origin==='https://seo-playbook.k41x0.is-a.si'&&base==='')for(const name of ['measurement-config.json','measurement-contract.mjs','measurement-browser.mjs','measurement-entry.mjs'])allowed.add('dist/assets/'+name);
+const allowed=new Set(['dist/rss.xml',...rows.map(r=>'dist/'+r.route+'index.html'),'dist/search/index.html',...footerPages.map(p=>'dist/'+p.route+'index.html'),'dist/assets/search.js','dist/assets/search-engine.mjs','dist/assets/presentation.js','dist/assets/search-index.json','dist/assets/search-index.bin',...[...rows,...supporting].map(r=>'dist/'+cardPath(r))]);if((process.env.O4_PRODUCTION==='1'||process.env.O4_CANDIDATE==='1')&&origin==='https://seo-playbook.k41x0.is-a.si'&&base==='')for(const name of ['measurement-config.json','measurement-contract.mjs','measurement-browser.mjs','measurement-entry.mjs'])allowed.add('dist/assets/'+name);
 for(const name of [...referenceAssets,'references.js',...(process.env.SP028_LEGACY==='1'?[]:['search-redirect.js'])])allowed.add('dist/assets/'+name);
 if(fs.existsSync('dist/assets/structured-search-manifest.json'))for(const name of ['structured-discovery.json','structured-discovery.bin','structured-resource.json','structured-resource.bin','structured-passage.json','structured-passage.bin','structured-reference.json','structured-reference.bin','structured-search-manifest.json','structured-search-engine.mjs','structured-search.js','structured-search-transport.mjs','structured-search-overlay.js'])allowed.add('dist/assets/'+name);
 for(const f of files)if(!allowed.has(f)&&!/^dist\/(?:assets\/(?:site\.css|katex\/(?:katex\.min\.css|fonts\/[\w.-]+\.woff2))|sitemap(?:-[a-z0-9-]+)?\.xml|404\.html|\.nojekyll|robots\.txt|llms\.txt)$/.test(f))add('publication-allowlist',f);
@@ -146,6 +147,11 @@ try{
  const actual=[...text.matchAll(/^[-] .*?\]\((https:\/\/[^)]+)\)/gm)].map(m=>m[1]).sort();
  if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error('LLMS inventory mismatch');
 }catch(e){add('discovery-artifacts','llms.txt',String(e));}
+try{
+ const provenance=new Map(JSON.parse(fs.readFileSync('sitemap-provenance-evidence.json','utf8')).map(r=>[r.id,r]));
+ const feedRows=rows.map(r=>({...r,description:metadata[r.id]?.description,activityDate:provenance.get(r.id).lastmod??provenance.get(r.id).history.at(-1)?.date}));
+ if(fs.readFileSync('dist/rss.xml','utf8')!==rssText(feedRows,origin+base+'/'))throw Error('RSS inventory mismatch');
+}catch(e){add('discovery-artifacts','rss.xml',String(e));}
 const sitemap=files.filter(f=>/^dist\/sitemap(?:-[a-z0-9-]+)?\.xml$/.test(f));
 try{checks.sitemapDocument=verify(new Map(sitemap.map(f=>[path.basename(f),fs.readFileSync(f,'utf8')])),[...rows,...supporting],origin+base+'/');}catch(e){add('sitemap-document','sitemap.xml',String(e));}
 if(!fs.existsSync('dist/404.html'))add('missing-404',mode);
