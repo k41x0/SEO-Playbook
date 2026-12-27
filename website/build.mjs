@@ -14,7 +14,7 @@ import {renderSocialCards} from './lib/social-card-renderer.mjs';
 const referenceDomains=new Set();
 const production=process.env.O4_PRODUCTION==='1';
 if(production&&process.env.SP028_LEGACY==='1')throw Error('Legacy search is a non-production evaluation control');
-if(production&&(process.env.O4_PROVIDER_TEST==='1'||origin!=='https://k41x0.github.io'||base!=='/SEO-Playbook'))throw Error('Invalid production measurement build');
+if(production&&(process.env.O4_PROVIDER_TEST==='1'||origin!=='https://seo-playbook.k41x0.is-a.si'||base!==''))throw Error('Invalid production measurement build');
 const testId=process.env.O4_TEST_CONTAINER_ID||'';
 if(process.env.O4_PROVIDER_TEST==='1'&&(!/^GTM-[A-Z0-9]+$/.test(testId)||testId==='GTM-WGLH96J6'||process.env.O4_CANDIDATE!=='1'))throw Error('Provider test requires an isolated authorized GTM test container and reviewed test destination');
 const records=[], provenance=JSON.parse(fs.readFileSync('sitemap-lastmod.json','utf8')), fingerprints=new Map();
@@ -51,7 +51,7 @@ await renderSocialCards([...rows,...supporting],{...metadata,...Object.fromEntri
 search(records);
 for(const [name,content] of referencePublication.artifacts)put('assets/'+name,content);
 put('assets/references.js',fs.readFileSync('assets/references.js'));
-if((production||process.env.O4_CANDIDATE==='1')&&origin==='https://k41x0.github.io'&&base==='/SEO-Playbook'){
+if((production||process.env.O4_CANDIDATE==='1')&&origin==='https://seo-playbook.k41x0.is-a.si'&&base===''){
  put('assets/measurement-config.json',JSON.stringify({inventory:rows.map(({route,type})=>({route,type})),referenceDomains:[...referenceDomains].sort()}));
  for(const name of ['measurement-contract','measurement-browser'])put('assets/'+name+'.mjs',fs.readFileSync('lib/'+name+'.mjs'));
  put('assets/measurement-entry.mjs',fs.readFileSync('assets/measurement-entry.mjs'));

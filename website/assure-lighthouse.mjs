@@ -5,7 +5,7 @@ import os from 'node:os';
 import {spawn} from 'node:child_process';
 import {chromium} from 'playwright';
 import {rows} from './lib/inventory.mjs';
-const version=JSON.parse(fs.readFileSync('tools/lighthouse/package.json','utf8')).devDependencies.lighthouse,root=path.resolve('dist'),base=process.env.BASE??'/SEO-Playbook';
+const version=JSON.parse(fs.readFileSync('tools/lighthouse/package.json','utf8')).devDependencies.lighthouse,root=path.resolve('dist'),base=process.env.BASE??'';
 const output=path.resolve('lighthouse-evidence');fs.mkdirSync(output,{recursive:true});
 const html=r=>fs.readFileSync(path.join(root,r.route,'index.html'),'utf8');
 const longest=[...rows].sort((a,b)=>Buffer.byteLength(html(b))-Buffer.byteLength(html(a)))[0];

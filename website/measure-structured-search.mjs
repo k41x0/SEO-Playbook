@@ -3,7 +3,7 @@ import path from 'node:path';
 import http from 'node:http';
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
-const base=process.env.BASE??'/SEO-Playbook',root=path.resolve('dist'),legacy=fs.readFileSync('evidence/structured-search/legacy-search.html');
+const base=process.env.BASE??'',root=path.resolve('dist'),legacy=fs.readFileSync('evidence/structured-search/legacy-search.html');
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.bin':'application/octet-stream'};
 const server=http.createServer((req,res)=>{
  const u=new URL(req.url,'http://localhost');

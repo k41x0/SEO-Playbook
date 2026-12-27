@@ -1,8 +1,8 @@
 // Pure measurement contract. No browser globals, storage or network access.
 export const measurementId='G-WQZDC3Y7QN';
 export const containerId='GTM-WGLH96J6';
-export const productionOrigin='https://k41x0.github.io';
-export const productionBase='/SEO-Playbook/';
+export const productionOrigin='https://seo-playbook.k41x0.is-a.si';
+export const productionBase='/';
 export function createMeasurementContract(inventory, referenceDomains=[]){
  const references=new Set(referenceDomains.filter(v=>typeof v==='string'&&/^[a-z0-9.-]+$/i.test(v)));
  const routes=new Map(inventory.map(r=>[productionBase+r.route,{page_type:r.type,domain_id:r.route.split('/')[0]||undefined}]));

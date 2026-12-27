@@ -4,7 +4,7 @@ import http from 'node:http';
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
-const base=process.env.BASE??'/SEO-Playbook',root=path.resolve('dist');
+const base=process.env.BASE??'',root=path.resolve('dist');
 const manifest=JSON.parse(fs.readFileSync('dist/assets/reference-manifest.json','utf8')),count=manifest.counts.used_reviewed_source_ids;
 const server=http.createServer((req,res)=>{
  const pathname=new URL(req.url,'http://localhost').pathname;

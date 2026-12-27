@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import {assignIdentity} from './identity.mjs';
-const root=path.resolve('..'),base=process.env.BASE??'/SEO-Playbook',origin=process.env.ORIGIN??'https://k41x0.github.io';
+const root=path.resolve('..'),base=process.env.BASE??'',origin=process.env.ORIGIN??'https://seo-playbook.k41x0.is-a.si';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().replace(/\.md$/,'').replace(/^\d+(?:\.\d+)?-/,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const files=['README.md',...fs.readdirSync(root).filter(x=>/^(0[1-9]|1[0-6])-/.test(x)&&fs.statSync(path.join(root,x)).isDirectory()).flatMap(d=>fs.readdirSync(path.join(root,d)).filter(x=>x.endsWith('.md')).map(x=>d+'/'+x))];
