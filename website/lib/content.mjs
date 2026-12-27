@@ -259,6 +259,39 @@ if(r.id==='topic:09.4'){
  }
 }
 
+// Preserve Chapter 09.5 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:09.5'){
+ const aliases={
+  "1-why-these-structures-exist": "1. Ontology vs. Taxonomy vs. Controlled Vocabulary",
+  "2-ontology-define-the-conceptual-rules": "2. What Is an Ontology?",
+  "21-common-ontology-components": "2.1 Classes, Individuals, Properties, and Axioms",
+  "22-ontology-is-not-just-a-hierarchy": "2.2 Ontology vs. Hierarchy",
+  "23-when-an-ontology-is-justified": "2.3 When You Actually Need an Ontology",
+  "3-taxonomy-classify-concepts-into-categories": "3. What Is a Taxonomy?",
+  "31-parentchild-logic-must-hold": "3.1 Broader and Narrower Relationships",
+  "32-hierarchy-is-not-always-a-single-tree": "3.2 Hierarchy and Polyhierarchy",
+  "33-taxonomy-versus-topic-grouping": "3.3 Taxonomy vs. Topic Clusters",
+  "4-controlled-vocabulary-keep-terminology-consistent": "4. What Is a Controlled Vocabulary?",
+  "41-common-vocabulary-elements": "4.1 Preferred, Alternative, and Hidden Labels",
+  "42-preferred-label-is-not-the-same-as-the-only-valid-wording": "4.1 Preferred, Alternative, and Hidden Labels",
+  "43-definitions-and-scope-notes-prevent-term-drift": "4.2 Definitions and Scope Notes",
+  "5-the-three-structures-compared": "1.1 The Core Differences",
+  "6-how-they-work-together": "5. How Ontologies, Taxonomies, and Controlled Vocabularies Work Together",
+  "7-choosing-the-simplest-adequate-structure": "7. How to Choose the Right Knowledge Structure",
+  "8-governance-a-model-needs-someone-to-maintain-it": "9. How to Build and Maintain a Semantic Knowledge Model",
+  "9-common-modeling-failures": "10. Common Knowledge Modeling Mistakes",
+  "10-boundaries-with-adjacent-topics": "11. The SEO Benefits and Limitations of Knowledge Organization",
+  "11-key-takeaways": "Summary",
+  "key-takeaways": "Summary",
+  "related-topics": "Related Chapters"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 09.5 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Retain Chapter 08.1's reorganized heading fragments; the Arc 08 title alias is handled above.
 // Raw Markdown HTML anchors are discarded by remark-rehype.
 if(r.id==='topic:08.1'){
