@@ -185,6 +185,44 @@ if(r.id==='topic:09.2'){
  }
 }
 
+// Preserve Chapter 09.3 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:09.3'){
+ const aliases={
+  "1-from-candidate-to-defensible-entity-record": "1. What Is Entity Disambiguation in SEO?",
+  "21-what-does-the-same-entity-mean": "2.1 What Makes Two Entities the Same?",
+  "22-define-the-unit-before-merging-records": "2.2 Defining the Unit of Identity",
+  "23-avoid-both-false-merges-and-needless-splits": "2.3 False Merges and False Splits",
+  "3-attributes-describe-what-matters": "3. What Are Entity Attributes?",
+  "31-attribute-selection-is-purpose-dependent": "3.1 Selecting Relevant Entity Attributes",
+  "32-keep-attribute-values-precise": "3.2 Recording Precise Attribute Values",
+  "33-attributes-can-change": "3.3 Managing Time-Sensitive Attributes",
+  "4-identifiers-what-they-identifyand-within-which-system": "4. Entity Identifiers and Persistent Identity",
+  "41-identifier-is-not-the-same-as-name-or-url": "4.1 Entity Names vs. Identifiers vs. URLs",
+  "42-record-the-identifiers-scope": "4.2 Identifier Scope and Issuing Authority",
+  "43-do-not-mint-identifiers-casually": "4.3 Maintaining Stable Entity Identifiers",
+  "5-names-labels-aliases-and-language-variants": "5. Entity Names, Labels, and Aliases",
+  "51-an-alias-is-a-candidate-expression-not-identity-proof": "5.1 Why an Alias Is Not Identity Proof",
+  "52-keep-language-and-context-visible": "5.2 Language Variants and Historical Names",
+  "6-disambiguation-resolve-the-referent-not-just-the-string": "6. How to Disambiguate Entities",
+  "61-a-simple-example": "7. Entity Disambiguation: A Practical Example",
+  "62-when-evidence-is-not-enough": "6.2 When Identity Evidence Is Insufficient",
+  "7-identity-evidence-provenance-and-confidence": "8. Entity Identity, Provenance, and Confidence",
+  "71-distinguish-evidence-from-inference": "8.1 Source Assertions vs. Verified Facts",
+  "8-the-sameas-trap": "9. Using Schema.org sameAs Correctly",
+  "9-a-practical-entity-record": "10. Building an Entity Record for Semantic SEO",
+  "10-common-identity-and-disambiguation-failures": "11. Common Entity Disambiguation Mistakes",
+  "11-handoff-to-relationship-modeling": "12. From Entity Identity to Semantic Relationships",
+  "12-key-takeaways": "Summary",
+  "related-topics": "Related Chapters",
+  "key-takeaways": "Summary"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 09.3 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Retain Chapter 08.1's reorganized heading fragments; the Arc 08 title alias is handled above.
 // Raw Markdown HTML anchors are discarded by remark-rehype.
 if(r.id==='topic:08.1'){
