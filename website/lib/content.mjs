@@ -479,6 +479,74 @@ if(r.id==='topic:08.9'){
  }
 }
 
+// Retain Chapter 08.10's pre-rewrite heading fragments.
+if(r.id==='topic:08.10'){
+ const aliases={
+  "1-purpose-and-scope": "1. What Is a Content Audit?",
+  "ownership-boundaries": "1.4 Editorial Audit vs. Other SEO Audits",
+  "2-inventory-vs-audit-vs-maintenance": "1.3 Content Audit vs. Content Inventory",
+  "3-inventory-and-audit-objectives": "2. Why Content Audits Matter for SEO",
+  "4-define-objective-and-scope-before-collecting-data": "4.1 Define the Objective and Scope",
+  "41-set-the-objective": "4.1 Define the Objective and Scope",
+  "42-define-scope-boundaries": "4.1 Define the Objective and Scope",
+  "43-choose-an-inventory-unit": "4.2 Choose the Inventory Unit",
+  "5-discover-and-collect-assets": "4.3 Discover Content Assets",
+  "51-coverage-and-reconciliation": "4.4 Normalize and Reconcile Records",
+  "6-content-inventory-structure": "5. What Should a Content Inventory Include?",
+  "61-identity-and-location": "5.1 Asset Identity and Location",
+  "62-ownership-and-lifecycle": "5.2 Ownership and Lifecycle Metadata",
+  "63-editorial-context": "5.3 Editorial Purpose and Reader Needs",
+  "64-optional-diagnostic-data": "5.4 Dependencies and Diagnostic Data",
+  "7-editorial-audit-what-should-be-assessed": "6. How to Evaluate Content Quality",
+  "71-purpose-and-user-need": "6.1 Purpose and Search Intent",
+  "72-accuracy-and-currency": "6.2 Accuracy and Information Currency",
+  "73-completeness-and-usefulness": "6.3 Completeness and Original Value",
+  "74-clarity-and-editorial-quality": "6.4 Clarity and Information Structure",
+  "75-duplication-overlap-and-contradiction": "7.2 Duplication vs. Legitimate Overlap",
+  "76-ownership-and-governance": "6.5 Ownership and Accountability",
+  "77-accessibility-and-format-suitability": "6.6 Accessibility and Format Suitability",
+  "8-evaluation-methods-and-evidence": "8.1 Quantitative and Qualitative Evidence",
+  "81-quantitative-evidence": "8.1 Quantitative and Qualitative Evidence",
+  "82-qualitative-evidence": "8.1 Quantitative and Qualitative Evidence",
+  "83-do-not-create-one-magic-score": "8.5 Why a Single Content Score Is Insufficient",
+  "84-confidence-and-limitations": "8.2 Finding Severity and Confidence",
+  "9-content-inventory-and-audit-workflow": "9. How to Conduct a Content Audit",
+  "stage-1--define": "9.1 Define",
+  "stage-2--discover": "9.2 Discover",
+  "stage-3--normalize": "9.3 Normalize",
+  "stage-4--inventory": "9.4 Inventory",
+  "stage-5--audit": "9.5 Evaluate",
+  "stage-6--synthesize": "9.6 Synthesize",
+  "stage-7--recommend": "9.7 Recommend",
+  "stage-8--handoff-and-track": "9.8 Handoff and Track",
+  "10-prioritization-decide-what-to-review-first": "8. How to Prioritize Content Audit Findings",
+  "11-editorial-recommendations-and-action-taxonomy": "10. Content Audit Recommendations and Editorial Actions",
+  "12-manage-duplication-findings-and-content-gaps": "7. How to Identify Content Gaps and Duplication",
+  "121-content-overlap-is-not-automatically-duplication": "7.2 Duplication vs. Legitimate Overlap",
+  "122-content-gaps": "7.1 Content Gaps vs. Keyword Gaps",
+  "13-inventory-and-audit-record-templates": "12. Content Audit Checklist and Templates",
+  "131-inventory-record": "5.5 Content Inventory Template",
+  "132-audit-finding-record": "12.3 Audit Finding Record",
+  "133-portfolio-summary": "12.4 Portfolio Audit Summary",
+  "14-governance-data-quality-and-inventory-maintenance": "12.4 Portfolio Audit Summary",
+  "15-common-inventory-and-audit-failures": "13. Common Content Audit Mistakes",
+  "16-worked-example": "11. Content Audit Example",
+  "objective": "11.1 Objective and Scope",
+  "scope": "11.1 Objective and Scope",
+  "inventory": "11.2 Content Inventory",
+  "audit": "11.3 Editorial Findings",
+  "recommendations": "11.4 Prioritized Recommendations",
+  "outcome": "11.5 Handoff and Evaluation",
+  "key-takeaways": "Summary",
+  "related-topics": "Related Chapters"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 08.10 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Preserve pre-SP-026 Arc 06 and Chapter 06 fragments in rendered HTML.
 // Raw Markdown anchor tags are not emitted by remark-rehype.
 if(r.id==='domain:06'){
