@@ -16,10 +16,11 @@ export function createMeasurementContract(inventory, referenceDomains=[]){
   const current=path(source);if(!current)return null;
   const context=routes.get(current),out={event:name,page_type:context.page_type};
   for(const key of ['domain_id','resource_id','arc_id','chapter_id'])if(context[key])out[key]=context[key];
-  if(name==='page_view')return out;
+  if(name==='page_view'||name==='rss_click')return out;
+  if(name==='chapter_engaged'||name==='toc_select')return context.page_type==='topic'?out:null;
   if(name==='knowledge_navigation'||name==='knowledge_search_select'){
    const dest=path(input.destination_path);if(!dest||dest===current||routes.get(dest).page_type==='utility')return null;
-   if(name==='knowledge_search_select'&&context.page_type!=='utility')return null;
+   if(name==='knowledge_search_select'&&context.page_type!=='utility'&&input.search_surface!=='overlay')return null;
    if(name==='knowledge_navigation'){
     if(!['structural','contextual'].includes(input.navigation_type))return null;
     out.navigation_type=input.navigation_type;
@@ -27,7 +28,7 @@ export function createMeasurementContract(inventory, referenceDomains=[]){
    out.destination_path=dest;return out;
   }
   if(name==='knowledge_search'){
-   if(context.page_type!=='utility'||!Number.isSafeInteger(input.result_count)||input.result_count<0||input.result_count>inventory.length)return null;
+   if((context.page_type!=='utility'&&input.search_surface!=='overlay')||!Number.isSafeInteger(input.result_count)||input.result_count<0||input.result_count>(input.search_surface==='overlay'?100000:inventory.length))return null;
    out.result_count=input.result_count;return out;
   }
   if(name==='reference_click'&&references.has(input.reference_domain)){out.reference_domain=input.reference_domain;return out;}

@@ -12,3 +12,5 @@ test('browser adapter denies by default, grants once, revokes and detaches',()=>
 
 import {safeReferrer} from './lib/measurement-contract.mjs';
 test('stable taxonomy and origin-only referrer',()=>{const e=createMeasurementContract([{route:'analytics/topic/',type:'topic',id:'topic:14.3'}]);assert.deepEqual(e('page_view','/analytics/topic/',{},true),{event:'page_view',page_type:'topic',domain_id:'analytics',resource_id:'topic:14.3',arc_id:'14',chapter_id:'14.3'});assert.equal(safeReferrer('https://www.google.com/search?q=private'),'https://www.google.com/');assert.equal(safeReferrer('javascript:alert(1)'),'');});
+
+test('overlay search and chapter events are consent gated',()=>{const e=createMeasurementContract([{route:'a/',type:'topic',id:'topic:01.1'}]);assert.equal(e('chapter_engaged','/a/'),null);assert.equal(e('chapter_engaged','/a/',{},true).event,'chapter_engaged');assert.equal(e('knowledge_search','/a/',{result_count:3,search_surface:'overlay'},true).result_count,3);assert.equal(e('toc_select','/a/',{},true).event,'toc_select');});

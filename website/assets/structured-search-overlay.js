@@ -92,7 +92,7 @@ export function createSearchOverlay(onClose,onNavigate){
     const index=await loadIndex(kind);if(seq!==request||!dialog.open)return;
     const ranked=rankIndexed(index,q,arcId);hits=kind==='passage'?groupPassages(ranked):ranked;
     if(hits.length)appendHits(6);
-    status.textContent=hits.length?hits.length+' results':'No matching results.';collect();
+    status.textContent=hits.length?hits.length+' results':'No matching results.';collect();document.dispatchEvent(new CustomEvent('knowledge-search-complete',{detail:{result_count:hits.length,search_surface:'overlay'}}));
     const d=await discovery;if(seq!==request||!dialog.open)return;
     let terms=[];
     if(d&&/(^|\s)[\p{L}\p{N}]{2,32}$/u.test(q)&&!q.includes('"'))terms=autocomplete({vocabulary:d.vocabularies[kind]},q,5);
