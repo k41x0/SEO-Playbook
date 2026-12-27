@@ -307,6 +307,51 @@ if(r.id==='topic:08.5'){
  }
 }
 
+// Retain Chapter 08.6's prior heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:08.6'){
+ const aliases={
+  "1-definitions-and-scope": "1. What Is a Content Creation Workflow?",
+  "2-production-inputs-do-not-start-with-an-immature-brief": "3. Essential Inputs for Content Production",
+  "21-production-readiness": "3.4 Production Constraints and Readiness",
+  "3-choose-a-production-format": "6. Content Formats and Asset Production",
+  "31-one-idea-multiple-formats": "6.4 Content Repurposing and Format Adaptation",
+  "4-production-roles-and-collaboration": "7. Editorial Collaboration and Production Management",
+  "41-working-with-smes-and-external-contributors": "7.2 Working With Subject-Matter Experts",
+  "42-collaboration-rules": "7.4 Version Control and Production Records",
+  "5-source-packs-and-research-notes": "7.3 Managing Source Packs and Content Provenance",
+  "51-separate-facts-interpretations-and-questions": "5.3 Preserve Evidence, Context, and Limitations",
+  "52-quotations-data-images-and-third-party-material": "7.3 Managing Source Packs and Content Provenance",
+  "6-drafting-turn-the-outline-into-content": "5. Content Drafting and Information Execution",
+  "61-write-to-complete-the-task": "5.1 Write Around Reader Needs",
+  "62-use-the-outline-adaptively": "5.4 Manage Information Gaps and Scope Changes",
+  "63-do-not-hide-todos-in-the-draft": "5.4 Manage Information Gaps and Scope Changes",
+  "7-producing-non-text-assets": "6. Content Formats and Asset Production",
+  "71-visuals-and-diagrams": "6.2 Visual, Audio, and Video Content",
+  "72-audio-and-video": "6.2 Visual, Audio, and Video Content",
+  "73-data-and-interactive-assets": "6.3 Data and Interactive Content",
+  "8-ai-assisted-production": "8. AI-Assisted Content Creation",
+  "81-minimum-ai-controls": "8.4 Responsible AI Production Controls",
+  "82-prohibited-production-shortcuts": "8.4 Responsible AI Production Controls",
+  "9-production-workflow": "4. How to Build a Content Creation Workflow",
+  "10-version-control-and-production-records": "7.4 Version Control and Production Records",
+  "101-production-statuses": "9.3 Production Status and Handoff Requirements",
+  "102-change-log": "7.4 Version Control and Production Records",
+  "11-production-handoff-to-087": "12. Content Production Handoff Checklist",
+  "111-handoff-checklist": "12. Content Production Handoff Checklist",
+  "12-production-record-template": "9. Content Creation Workflow Template",
+  "13-worked-example": "10. Content Creation Workflow Example",
+  "14-common-production-failures": "11. Common Content Production Mistakes",
+  "15-cross-domain-ownership-boundaries": "13. How Content Production Connects to Other SEO Disciplines",
+  "key-takeaways": "Summary",
+  "related-topics": "Related Chapters"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 08.6 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Preserve pre-SP-026 Arc 06 and Chapter 06 fragments in rendered HTML.
 // Raw Markdown anchor tags are not emitted by remark-rehype.
 if(r.id==='domain:06'){
