@@ -442,6 +442,43 @@ if(r.id==='topic:08.8'){
  }
 }
 
+// Retain Chapter 08.9's prior heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:08.9'){
+ const aliases={
+  "1-purpose-and-scope": "1. What Is Content Maintenance?",
+  "2-maintenance-is-not-merely-changing-a-date": "8.3 Avoiding Artificial Freshness",
+  "3-maintenance-objectives": "2. Why Content Maintenance Matters for SEO",
+  "4-maintenance-triggers": "3. When Should You Update Published Content?",
+  "5-review-cadence-set-it-by-risk": "4. How Often Should Content Be Reviewed?",
+  "51-risk-based-cadence-model": "4.2 Risk-Based Content Review Schedules",
+  "6-ownership-and-accountability": "5. Content Maintenance and Editorial Ownership",
+  "7-maintenance-workflow": "7. How to Maintain Published Content",
+  "stage-1--detect": "7.1 Detect Maintenance Triggers",
+  "stage-2--triage": "7.2 Triage and Prioritize Issues",
+  "stage-3--assess": "7.3 Assess Content and Evidence",
+  "stage-4--decide": "7.4 Select a Lifecycle Action",
+  "stage-5--execute": "7.5 Implement the Approved Changes",
+  "stage-6--approve-and-publish": "7.6 Verify and Publish",
+  "stage-7--record-and-monitor": "7.7 Record Decisions and Monitor",
+  "8-choose-a-lifecycle-action": "6. Content Lifecycle Management Decisions",
+  "81-update-versus-revision": "6.2 Correcting, Updating, and Revising Content",
+  "82-consolidation": "6.4 Consolidating Overlapping Content",
+  "83-retirement-and-preservation": "6.5 Archiving and Preserving Historical Content",
+  "9-publication-dates-update-dates-and-change-logs": "8. Content Updates, Publication Dates, and Freshness",
+  "91-minimum-change-record": "11.5 Content Maintenance Record",
+  "10-coordination-with-other-domains": "1.4 Content Maintenance vs. Content Auditing",
+  "11-maintenance-failures-to-avoid": "12. Common Content Maintenance Mistakes",
+  "12-worked-example": "10. Content Maintenance Example",
+  "key-takeaways": "Summary",
+  "related-topics": "Related Chapters"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 08.9 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Preserve pre-SP-026 Arc 06 and Chapter 06 fragments in rendered HTML.
 // Raw Markdown anchor tags are not emitted by remark-rehype.
 if(r.id==='domain:06'){
