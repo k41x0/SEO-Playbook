@@ -223,6 +223,42 @@ if(r.id==='topic:09.3'){
  }
 }
 
+// Preserve Chapter 09.4 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:09.4'){
+ const aliases={
+  "1-what-is-a-semantic-relationship": "1. What Are Semantic Relationships?",
+  "11-entity-association-is-not-automatically-a-relationship-fact": "1.1 Semantic Relationships vs. Entity Associations",
+  "2-the-components-of-a-relationship-assertion": "2. The Anatomy of a Relationship Assertion",
+  "21-predicate-names-must-carry-a-precise-meaning": "2.2 Defining Meaningful Relationship Predicates",
+  "3-relationship-types-model-the-meaning-not-just-the-wording": "3. Types of Semantic Relationships",
+  "31-similar-words-can-encode-different-relationships": "3.2 Similar Terms, Different Relationships",
+  "4-direction-inverses-and-symmetry": "4. Relationship Direction and Semantic Properties",
+  "41-direction-is-part-of-the-meaning": "4.1 Direction and Inverse Relationships",
+  "42-not-every-relationship-is-symmetric": "4.2 Symmetric and Asymmetric Relationships",
+  "43-do-not-assume-transitivity": "4.3 Transitive and Non-Transitive Relationships",
+  "6-context-qualifiers-and-time": "6. Relationship Context, Qualifiers, and Time",
+  "61-relationship-facts-can-change": "6.2 Managing Changing Relationship Facts",
+  "7-evidence-asserted-inferred-disputed-or-unknown": "7. Relationship Evidence, Provenance, and Uncertainty",
+  "71-co-occurrence-is-not-proof": "7.2 Co-occurrence Is Not Relationship Evidence",
+  "72-preserve-provenance-at-assertion-level": "7.3 Recording Provenance and Assertion Status",
+  "8-when-a-binary-relationship-is-not-enough": "8. Binary and N-ary Relationships",
+  "81-practical-modeling-example": "8.1 Modeling Relationships with Multiple Participants",
+  "82-do-not-create-relation-objects-for-everything": "8.2 Choosing the Simplest Adequate Representation",
+  "9-relationship-modeling-workflow": "9. How to Model Semantic Relationships",
+  "10-worked-example-a-camera-knowledge-model": "10. Semantic Relationship Modeling: A Practical Example",
+  "11-common-relationship-modeling-failures": "12. Common Semantic Relationship Modeling Mistakes",
+  "12-boundary-with-adjacent-topics": "11. Semantic Relationships vs. Internal Links and Structured Data",
+  "13-key-takeaways": "Summary",
+  "related-topics": "Related Chapters",
+  "key-takeaways": "Summary"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 09.4 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Retain Chapter 08.1's reorganized heading fragments; the Arc 08 title alias is handled above.
 // Raw Markdown HTML anchors are discarded by remark-rehype.
 if(r.id==='topic:08.1'){
