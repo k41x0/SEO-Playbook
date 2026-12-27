@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import {footerPages,indexableSupportingPages,supportingMetadata,supportingGraph} from './lib/presentation.mjs';
 import {documentContract,utilityContract,graphEvidence} from './lib/document-contract.mjs';
-import {robotsText} from './lib/discovery.mjs';
+import {robotsText,llmsText} from './lib/discovery.mjs';
 import {verify} from './lib/sitemap.mjs';
 import {rows as sourceRows} from './lib/inventory.mjs';
 import {prepareReferencePublication,verifyReferencePublication,referenceAssets} from './lib/reference-publication.mjs';
@@ -134,7 +134,14 @@ const titles=new Map();for(const [url,p] of pages){if(titles.has(p.title))add('d
 try{
  const site=origin+base+'/';
  if(!base&&fs.readFileSync('dist/robots.txt','utf8')!==robotsText(site))throw Error('Robots policy mismatch');
+ if(base&&fs.existsSync('dist/robots.txt'))throw Error('Robots published outside origin root');
  const text=fs.readFileSync('dist/llms.txt','utf8');
+ if(text!==llmsText([...rows.map(r=>({...r,description:metadata[r.id]?.description})),...supporting],site))throw Error('LLMS content or ordering mismatch');
+ for(const r of [...rows,...supporting].filter(r=>r.indexable===true&&r.sitemap===true)){
+  if(r.canonical!==site+r.route)throw Error('Canonical route mismatch '+r.canonical);
+  const $=load(fs.readFileSync('dist/'+r.route+'index.html','utf8'));
+  if($('head link[rel=canonical]').length!==1||$('head link[rel=canonical]').attr('href')!==r.canonical||$('meta[name=robots],meta[name=googlebot]').toArray().some(e=>/(?:^|[\s,])(?:noindex|none)(?:$|[\s,])/i.test($(e).attr('content')??'')))throw Error('Discovery eligibility mismatch '+r.canonical);
+ }
  const expected=[...rows,...supporting].filter(r=>r.indexable===true&&r.sitemap===true).map(r=>r.canonical).sort();
  const actual=[...text.matchAll(/^[-] .*?\]\((https:\/\/[^)]+)\)/gm)].map(m=>m[1]).sort();
  if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error('LLMS inventory mismatch');

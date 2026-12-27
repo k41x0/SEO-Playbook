@@ -13,8 +13,8 @@ export function document(entries,index=false){
 export function plan(rows,site){
  const groups=new Map(),seen=new Set();
  const scope=new URL(site);
- if(scope.protocol!=='https:'||scope.href!==site||scope.search||scope.hash||!site.endsWith('/'))throw Error('Invalid sitemap scope');
- for(const r of rows){if(r.indexable!==true||r.sitemap!==true)continue;if(!r.canonical.startsWith(site)||!['root','domain','topic','support'].includes(r.type))throw Error('Invalid eligibility');if(seen.has(r.canonical))throw Error('Duplicate canonical URL');seen.add(r.canonical);const name=r.type==='topic'?'sitemap-'+r.parent.replace(/\/$/,'')+'.xml':r.type==='support'?'sitemap-supporting.xml':'sitemap-core.xml';if(!/^sitemap-[a-z0-9-]+\.xml$/.test(name))throw Error('Invalid partition');if(!groups.has(name))groups.set(name,[]);groups.get(name).push({loc:r.canonical,...(r.lastmod?{lastmod:r.lastmod}:{})});}
+ if(scope.protocol!=='https:'||scope.username||scope.password||scope.href!==site||scope.search||scope.hash||!site.endsWith('/'))throw Error('Invalid sitemap scope');
+ for(const r of rows){if(r.indexable!==true||r.sitemap!==true)continue;if(!r.canonical.endsWith('/')||!r.canonical.startsWith(site)||!['root','domain','topic','support'].includes(r.type))throw Error('Invalid eligibility');if(r.type==='root'&&r.canonical!==site)throw Error('Invalid root canonical');if(r.type==='topic'&&(!r.parent||!r.canonical.startsWith(site+r.parent)||r.canonical===site+r.parent))throw Error('Invalid chapter canonical');if(seen.has(r.canonical))throw Error('Duplicate canonical URL');seen.add(r.canonical);const name=r.type==='topic'?'sitemap-'+r.parent.replace(/\/$/,'')+'.xml':r.type==='support'?'sitemap-supporting.xml':'sitemap-core.xml';if(!/^sitemap-[a-z0-9-]+\.xml$/.test(name))throw Error('Invalid partition');if(!groups.has(name))groups.set(name,[]);groups.get(name).push({loc:r.canonical,...(r.lastmod?{lastmod:r.lastmod}:{})});}
  const docs=new Map([...groups].sort(([a],[b])=>a.localeCompare(b)).map(([n,e])=>[n,document(e.sort((a,b)=>a.loc<b.loc?-1:a.loc>b.loc?1:0))]));
  docs.set('sitemap.xml',document([...docs.keys()].map(n=>({loc:site+n})),true));return docs;
 }

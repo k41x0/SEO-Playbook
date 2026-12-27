@@ -10,3 +10,12 @@ test('public discovery follows eligibility and domain hierarchy',()=>{
  assert.throws(()=>llmsText([...rows,rows[0]],site));
  assert.equal(robotsText(site),'User-agent: *\nAllow: /\n\nSitemap: https://example.org/sitemap.xml\n');
 });
+
+test('natural chapter order and strict origin/route boundaries',()=>{
+ const root=row('root',''),domain=row('domain','a/');
+ const two=row('topic','a/two/',{id:'topic:01.2',parent:'a/'}),ten=row('topic','a/ten/',{id:'topic:01.10',parent:'a/'});
+ const input=[root,domain,ten,two];const out=llmsText(input,site);
+ assert.equal(out,llmsText([...input].reverse(),site));assert.ok(out.indexOf(two.canonical)<out.indexOf(ten.canonical));
+ assert.throws(()=>llmsText([root,two],site));assert.throws(()=>llmsText([root,{...domain,canonical:site+'wrong/'}],site));
+ assert.throws(()=>robotsText(site+'docs/'));assert.throws(()=>robotsText('http://example.org/'));
+});

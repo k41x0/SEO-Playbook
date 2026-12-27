@@ -289,9 +289,9 @@ jobs:
               assert marker in home, marker
 
           assert b'/SEO-Playbook/assets/' not in home
-          robots = fetch(site+'robots.txt', digest=hashes['robots.txt'])
+          robots = fetch(site+'robots.txt', digest=hashes['robots.txt'], mime=('text/plain',))
           assert ('Sitemap: '+site+'sitemap.xml').encode() in robots
-          fetch(site+'llms.txt', digest=hashes['llms.txt'], mime=('text/plain',))
+          llms = fetch(site+'llms.txt', digest=hashes['llms.txt'], mime=('text/plain',)).decode('utf-8')
           xml_mime = ('application/xml', 'text/xml')
           root = ET.fromstring(fetch(site+'sitemap.xml', digest=evidence['indexSha256'], mime=xml_mime))
           ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
@@ -312,6 +312,9 @@ jobs:
               assert len(urls) == evidence['partitions'][name]['count'], name
               seen.update(urls)
               print(loc, len(urls), flush=True)
+          import re
+          llms_urls = re.findall(r'^- .*?\]\((https://[^)]+)\)', llms, re.M)
+          assert len(llms_urls) == len(set(llms_urls)) and set(llms_urls) == expected, 'LLMS live inventory mismatch'
           assert seen == expected, {'missing': sorted(expected-seen), 'unexpected': sorted(seen-expected)}
           assert observed_partitions == set(evidence['partitions']), {'missing_partitions': sorted(set(evidence['partitions'])-observed_partitions), 'unexpected_partitions': sorted(observed_partitions-set(evidence['partitions']))}
           assert len(seen) == evidence['count']
