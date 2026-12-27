@@ -54,7 +54,7 @@ search(records);
 for(const [name,content] of referencePublication.artifacts)put('assets/'+name,content);
 put('assets/references.js',fs.readFileSync('assets/references.js'));
 if((production||process.env.O4_CANDIDATE==='1')&&origin==='https://seo-playbook.k41x0.is-a.si'&&base===''){
- put('assets/measurement-config.json',JSON.stringify({inventory:rows.map(({route,type})=>({route,type})),referenceDomains:[...referenceDomains].sort()}));
+ put('assets/measurement-config.json',JSON.stringify({inventory:rows.map(({route,type,id})=>({route,type,id})),referenceDomains:[...referenceDomains].sort()}));
  for(const name of ['measurement-contract','measurement-browser'])put('assets/'+name+'.mjs',fs.readFileSync('lib/'+name+'.mjs'));
  put('assets/measurement-entry.mjs',fs.readFileSync('assets/measurement-entry.mjs'));
  for(const route of [...rows.map(r=>r.route),...(process.env.SP028_LEGACY==='1'?['search/']:[]),...(production?footerPages.map(p=>p.route):[])]){const file='dist/'+route+'index.html';fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace('</body>','<script type="module" '+(production?'data-measurement-production="1" data-measurement-provider="GTM-WGLH96J6" ':process.env.O4_PROVIDER_TEST==='1'?'data-measurement-provider="'+testId+'" ':'')+'src="'+base+'/assets/measurement-entry.mjs"></script></body>'))}

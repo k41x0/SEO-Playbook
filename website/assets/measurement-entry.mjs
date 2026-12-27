@@ -1,5 +1,5 @@
 import {attachMeasurement} from './measurement-browser.mjs';
-import {productionOrigin,productionBase} from './measurement-contract.mjs';
+import {productionOrigin,productionBase,safeReferrer} from './measurement-contract.mjs';
 // Google transport requires explicit opt-in in production and test builds.
 if(location.origin===productionOrigin&&location.pathname.startsWith(productionBase)){
  const automatic=document.querySelector('script[data-measurement-production="1"]')?.dataset.measurementProvider==='GTM-WGLH96J6';
@@ -9,14 +9,14 @@ if(location.origin===productionOrigin&&location.pathname.startsWith(productionBa
   try{const v=JSON.parse(localStorage.getItem(key));if(v&&['accepted','rejected'].includes(v.choice)&&Number.isFinite(v.expires)&&v.expires>Date.now())choice=v.choice}catch{}
   const panel=document.createElement('section');
   panel.className='privacy-consent';panel.setAttribute('aria-label','Privacy and cookie preferences');
-  panel.innerHTML='<h2>Your privacy. Your choice.</h2><p>We use optional Google Analytics through Google Tag Manager to understand website usage and improve SEO-Playbook. Analytics may use cookies. Rejecting analytics does not restrict access.</p><p><a href="'+productionBase+'privacy-policy/">Privacy Policy</a> · <a href="https://policies.google.com/privacy">Google Privacy Policy</a> · <a href="https://policies.google.com/technologies/partner-sites">Google data usage</a></p><details><summary>Manage preferences</summary><p>Essential storage remembers your choice. Optional analytics is disabled until accepted. Advertising consent remains denied.</p></details><div class="privacy-actions"><button type="button" data-choice="rejected">Reject analytics</button><button type="button" data-choice="accepted">Accept analytics</button></div>';
+  panel.innerHTML='<h2 id="privacy-preferences-title">Privacy preferences</h2><p>We use optional Google Analytics through Google Tag Manager to understand how our knowledge resources are used. Analytics may use cookies and is disabled unless you accept.</p><div class="privacy-actions"><button type="button" data-choice="rejected">Reject analytics</button><button type="button" data-choice="accepted">Accept analytics</button></div><details><summary>Manage preferences</summary><p>Essential storage remembers your choice. Advertising consent remains denied.</p><label class="privacy-option"><input type="checkbox" name="analytics"> Enable optional analytics</label><button type="button" data-save>Save preferences</button></details><p class="privacy-links"><a href="'+productionBase+'privacy-policy/">Privacy policy</a> · <a href="https://policies.google.com/privacy">Google Privacy Policy</a> · <a href="https://policies.google.com/technologies/partner-sites">Google data usage</a></p>';
+  panel.setAttribute('aria-labelledby','privacy-preferences-title');
   panel.hidden=choice!==null;document.body.append(panel);
-  let settings=null;
-  if(location.pathname===productionBase+'privacy-policy/'){
-   const heading=document.getElementById('consent--privacy-preferences')||document.querySelector('main h1');
-   if(heading){settings=document.createElement('a');settings.href='#consent--privacy-preferences';settings.textContent='Manage privacy preferences';const line=document.createElement('p');line.append(settings);heading.after(line);}
-  }
-  if(settings){settings.hidden=false;settings.addEventListener('click',e=>{e.preventDefault();panel.hidden=false;panel.querySelector('button').focus()});}
+  const settings=document.createElement('button');settings.type='button';settings.className='privacy-settings';settings.textContent='Privacy preferences';settings.setAttribute('aria-controls','privacy-preferences-panel');panel.id='privacy-preferences-panel';
+  (document.querySelector('footer')||document.body).append(settings);
+  const toggle=panel.querySelector('input[name=analytics]');
+  settings.addEventListener('click',()=>{toggle.checked=choice==='accepted';panel.hidden=false;panel.querySelector('details').open=true;panel.querySelector('summary').focus()});
+  panel.addEventListener('keydown',e=>{if(e.key==='Escape'){panel.hidden=true;settings.focus()}});
   window.dataLayer=window.dataLayer||[];
   function tag(){window.dataLayer.push(arguments)}
   const denied={analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
@@ -27,10 +27,10 @@ if(location.origin===productionOrigin&&location.pathname.startsWith(productionBa
    tag('set','send_page_view',false);tag('set','ads_data_redaction',true);tag('set','allow_google_signals',false);tag('set','allow_ad_personalization_signals',false);
    window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
    const script=document.createElement('script');script.async=true;script.referrerPolicy='no-referrer';script.src='https://www.googletagmanager.com/gtm.js?id=GTM-WGLH96J6';document.head.append(script);
-   fetch(productionBase+'assets/measurement-config.json',{credentials:'omit',referrerPolicy:'no-referrer'}).then(response=>{if(!response.ok)throw Error('configuration unavailable');return response.json()}).then(config=>{if(allowed)attachMeasurement({document,location,...config,consent:()=>allowed,send:payload=>{if(allowed)window.dataLayer.push({page_type:null,domain_id:null,navigation_type:null,destination_path:null,result_count:null,reference_domain:null,...payload,page_location:location.origin+location.pathname,page_referrer:''})}})}).catch(()=>{});
+   fetch(productionBase+'assets/measurement-config.json',{credentials:'omit',referrerPolicy:'no-referrer'}).then(response=>{if(!response.ok)throw Error('configuration unavailable');return response.json()}).then(config=>{if(allowed)attachMeasurement({document,location,...config,consent:()=>allowed,send:payload=>{if(allowed)window.dataLayer.push({page_type:null,domain_id:null,resource_id:null,arc_id:null,chapter_id:null,navigation_type:null,destination_path:null,result_count:null,reference_domain:null,...payload,page_location:location.origin+location.pathname,page_referrer:safeReferrer(document.referrer)})}})}).catch(()=>{});
   }
   panel.addEventListener('click',e=>{
-   const next=e.target.closest('button[data-choice]')?.dataset.choice;if(!next)return;
+   const next=e.target.closest('button[data-save]')?(toggle.checked?'accepted':'rejected'):e.target.closest('button[data-choice]')?.dataset.choice;if(!next)return;
    choice=next;let saved=false;try{localStorage.setItem(key,JSON.stringify({choice,expires:Date.now()+lifetime}));saved=true}catch{}
    panel.hidden=true;(settings||document.querySelector('main')).focus();
    if(next==='accepted')enable();
@@ -52,7 +52,7 @@ if(location.origin===productionOrigin&&location.pathname.startsWith(productionBa
   window.dataLayer=window.dataLayer||[];
   function tag(){window.dataLayer.push(arguments)}
   if(!loaded){loaded=true;tag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});tag('consent','update',{analytics_storage:'granted'});window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});const script=document.createElement('script');script.async=true;script.referrerPolicy='no-referrer';script.src='https://www.googletagmanager.com/gtm.js?id='+testId;document.head.append(script);}
-  window.dataLayer.push({...payload,page_location:location.origin+location.pathname,page_referrer:''});
+  window.dataLayer.push({...payload,page_location:location.origin+location.pathname,page_referrer:safeReferrer(document.referrer)});
  }
  try{
   const response=await fetch(productionBase+'assets/measurement-config.json',{credentials:'omit',referrerPolicy:'no-referrer'});

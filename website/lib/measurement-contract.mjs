@@ -5,7 +5,7 @@ export const productionOrigin='https://seo-playbook.k41x0.is-a.si';
 export const productionBase='/';
 export function createMeasurementContract(inventory, referenceDomains=[]){
  const references=new Set(referenceDomains.filter(v=>typeof v==='string'&&/^[a-z0-9.-]+$/i.test(v)));
- const routes=new Map(inventory.map(r=>[productionBase+r.route,{page_type:r.type,domain_id:r.route.split('/')[0]||undefined}]));
+ const routes=new Map(inventory.map(r=>[productionBase+r.route,{page_type:r.type,domain_id:r.route.split('/')[0]||undefined,resource_id:r.id,arc_id:r.id?.match(/^(?:domain|topic):(\d{2})/)?.[1],chapter_id:r.id?.match(/^topic:(\d{2}\.\d+)$/)?.[1]}]));
  routes.set(productionBase+'search/',{page_type:'utility'});
  function path(value){
   if(typeof value!=='string')return null;
@@ -15,7 +15,7 @@ export function createMeasurementContract(inventory, referenceDomains=[]){
   if(allowed!==true)return null;
   const current=path(source);if(!current)return null;
   const context=routes.get(current),out={event:name,page_type:context.page_type};
-  if(context.domain_id)out.domain_id=context.domain_id;
+  for(const key of ['domain_id','resource_id','arc_id','chapter_id'])if(context[key])out[key]=context[key];
   if(name==='page_view')return out;
   if(name==='knowledge_navigation'||name==='knowledge_search_select'){
    const dest=path(input.destination_path);if(!dest||dest===current||routes.get(dest).page_type==='utility')return null;
@@ -34,3 +34,5 @@ export function createMeasurementContract(inventory, referenceDomains=[]){
   return null;
  };
 }
+
+export function safeReferrer(value){try{const u=new URL(value);if(!['https:','http:'].includes(u.protocol)||u.username||u.password)return '';return u.origin+'/';}catch{return '';}}
