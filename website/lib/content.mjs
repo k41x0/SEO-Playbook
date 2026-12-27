@@ -292,6 +292,33 @@ if(r.id==='topic:09.5'){
  }
 }
 
+// Preserve Chapter 09.6 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:09.6'){
+ const aliases={
+   "2-graph-building-blocks": "2. How Knowledge Graphs Work",
+   "23-graph-structure-is-not-proof": "2.3 Graph Structure Is Not Evidence",
+   "3-from-triples-to-a-graph": "3. Knowledge Graphs and RDF Triples",
+   "31-the-rdf-triple-pattern": "3.1 Subject, Predicate, and Object",
+   "4-graphs-datasets-and-named-graphs": "5. Graphs, Datasets, and Named Graphs",
+   "5-provenance-and-context": "6. Provenance, Context, and Knowledge Quality",
+   "51-conflicting-statements": "6.2 Conflicting Statements",
+   "6-querying-a-knowledge-graph": "8. Querying Knowledge Graphs with SPARQL",
+   "7-validation-and-quality-control": "9. Knowledge Graph Validation with SHACL",
+   "8-a-practical-knowledge-graph-workflow": "10. How to Build a Knowledge Graph",
+   "9-illustrative-example-a-bicycle-product-knowledge-graph": "7. Knowledge Graph Example: A Bicycle Store",
+   "10-common-failure-modes": "11. Common Knowledge Graph Mistakes",
+   "11-boundaries-with-adjacent-topics": "12. The SEO Benefits and Limitations of Knowledge Graphs",
+   "12-key-takeaways": "Summary",
+   "related-topics": "Related Chapters",
+   "key-takeaways": "Summary"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 09.6 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Retain Chapter 08.1's reorganized heading fragments; the Arc 08 title alias is handled above.
 // Raw Markdown HTML anchors are discarded by remark-rehype.
 if(r.id==='topic:08.1'){
