@@ -91,6 +91,17 @@
     "topic:08.7": "08.7 — Editorial Review, Accuracy & Quality Assurance",
     "topic:08.8": "08.8 — Content Optimization & Revision",
     "topic:08.9": "08.9 — Content Maintenance, Updating & Lifecycle Management",
-    "topic:08.10": "08.10 — Content Inventory & Editorial Auditing"
+    "topic:08.10": "08.10 — Content Inventory & Editorial Auditing",
+    "domain:09": "Arc 09 — Semantic SEO",
+    "topic:09.1": "09.1 — Introduction to Semantic SEO",
+    "topic:09.2": "09.2 — Entity Fundamentals & Entity Identification",
+    "topic:09.3": "09.3 — Entity Attributes, Identity & Disambiguation",
+    "topic:09.4": "09.4 — Semantic Relationships & Relationship Modeling",
+    "topic:09.5": "09.5 — Ontologies, Taxonomies & Controlled Vocabularies",
+    "topic:09.6": "09.6 — Knowledge Graphs & Knowledge Representation",
+    "topic:09.7": "09.7 — Topical Modeling & Knowledge Domains",
+    "topic:09.8": "09.8 — Topical Coverage & Semantic Completeness",
+    "topic:09.9": "09.9 — Semantic Information Architecture for Websites",
+    "topic:09.10": "09.10 — Semantic Model Validation, Maintenance & Governance"
   }
 }

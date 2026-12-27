@@ -115,6 +115,22 @@ if(r.id?.startsWith('topic:08.')){
  $.root().prepend('<span id="'+alias+'" data-legacy-anchor="1"></span>');
 }
 
+// Preserve Arc 09 hub and Chapter-title fragments after SP-026 metadata alignment.
+if(r.id==='domain:09'){
+ const aliases={"language-and-canonical-versions":"understand-the-subject-before-you-optimize-it","domain-purpose":"understand-the-subject-before-you-optimize-it","scope-and-ownership":"beyond-semantic-seo","what-domain-09-owns":"beyond-semantic-seo","what-domain-09-does-not-own":"beyond-semantic-seo","canonical-boundary-rules":"beyond-semantic-seo","domain-structure":"knowledge-architecture","group-a--semantic-seo--entity-foundations":"knowledge-architecture","group-b--semantic-relationships--knowledge-representation":"knowledge-architecture","group-c--topical-modeling--coverage":"knowledge-architecture","group-d--semantic-information-architecture":"knowledge-architecture","audit-findings-and-boundary-decisions":"how-semantic-seo-connects","topic-dependency-and-handoff-sequence":"how-semantic-seo-connects","audit-conclusion":"how-semantic-seo-connects","domain-workflow":"how-semantic-seo-connects","inputs-and-outputs":"how-semantic-seo-connects","typical-inputs":"how-semantic-seo-connects","typical-outputs":"how-semantic-seo-connects","research-and-modeling-principles":"how-semantic-seo-connects","development-status":"beyond-semantic-seo","related-domains":"beyond-semantic-seo","references":"beyond-semantic-seo"};
+ for(const [alias,target] of Object.entries(aliases)){
+  const heading=$('h2[id="'+target+'"]');
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Arc 09 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+if(r.id?.startsWith('topic:09.')){
+ const aliases={"topic:09.1":"091--introduction-to-semantic-seo","topic:09.2":"092--entity-fundamentals--entity-identification","topic:09.3":"093--entity-attributes-identity--disambiguation","topic:09.4":"094--semantic-relationships--relationship-modeling","topic:09.5":"095--ontologies-taxonomies--controlled-vocabularies","topic:09.6":"096--knowledge-graphs--knowledge-representation","topic:09.7":"097--topical-modeling--knowledge-domains","topic:09.8":"098--topical-coverage--semantic-completeness","topic:09.9":"099--semantic-information-architecture-for-websites","topic:09.10":"0910--semantic-model-validation-maintenance--governance"};
+ const alias=aliases[r.id];
+ if(!alias||$('[id="'+alias+'"]').length)throw Error('Arc 09 Chapter compatibility anchor mismatch: '+r.id);
+ $.root().prepend('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+}
+
 // Retain Chapter 08.1's reorganized heading fragments; the Arc 08 title alias is handled above.
 // Raw Markdown HTML anchors are discarded by remark-rehype.
 if(r.id==='topic:08.1'){

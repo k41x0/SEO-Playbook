@@ -364,48 +364,48 @@
     "description": "Learn how to conduct an editorial content audit, build a content inventory, identify gaps and duplication, and prioritize evidence-based improvements."
   },
   "domain:09": {
-    "title": "Semantic SEO | SEO-Playbook",
-    "description": "Explore semantic SEO through entity identification, relationships, knowledge graphs, topical modeling, semantic information architecture, and validation."
+    "title": "Semantic SEO: Model Meaning, Not Just Keywords | k41",
+    "description": "Explore semantic SEO through entities, semantic relationships, knowledge graphs, topical modeling, and website information architecture."
   },
   "topic:09.1": {
-    "title": "Introduction to Semantic SEO | SEO-Playbook",
-    "description": "Understand semantic SEO foundations, meaning, context, entities, and the boundaries of semantic optimization."
+    "title": "What Is Semantic SEO? Meaning, Entities & Context | k41",
+    "description": "Understand what semantic SEO means, how entities and concepts shape website knowledge models, and why semantic SEO goes beyond keyword optimization."
   },
   "topic:09.2": {
-    "title": "Entity Fundamentals & Entity Identification | SEO-Playbook",
-    "description": "Learn to identify entities, distinguish them from keywords and topics, and establish their contextual identity."
+    "title": "Entities in SEO: What They Are & How to Identify Them | k41",
+    "description": "Learn what entities are in SEO, how they differ from keywords and concepts, and how to identify relevant entities for a website knowledge model."
   },
   "topic:09.3": {
-    "title": "Entity Attributes, Identity & Disambiguation | SEO-Playbook",
-    "description": "Explore entity attributes, identifiers, contextual evidence, and methods for resolving ambiguity."
+    "title": "Entity Disambiguation: Identity, Attributes & Aliases | k41",
+    "description": "Learn how to describe entities, assign identifiers, manage aliases, resolve ambiguous names, and establish entity identity through reliable evidence."
   },
   "topic:09.4": {
-    "title": "Semantic Relationships & Relationship Modeling | SEO-Playbook",
-    "description": "Understand semantic relationships between entities, relationship types, and explicit contextual connections."
+    "title": "Semantic Relationships: How to Model Connected Knowledge | k41",
+    "description": "Understand semantic relationship types, direction, constraints, context, and evidence to model meaningful connections between entities and concepts."
   },
   "topic:09.5": {
-    "title": "Ontologies, Taxonomies & Controlled Vocabularies | SEO-Playbook",
-    "description": "Explore ontologies, taxonomies, controlled vocabularies, and their roles in organizing domain knowledge."
+    "title": "Ontology vs Taxonomy vs Controlled Vocabulary | k41",
+    "description": "Compare ontologies, taxonomies, and controlled vocabularies, understand their differences, and choose the right structure for organizing knowledge."
   },
   "topic:09.6": {
-    "title": "Knowledge Graphs & Knowledge Representation | SEO-Playbook",
-    "description": "Understand knowledge graph concepts, nodes, edges, statements, and the representation of connected knowledge."
+    "title": "Knowledge Graphs: Nodes, Edges & Semantic Knowledge | k41",
+    "description": "Understand how knowledge graphs represent entities and relationships through nodes, edges, RDF triples, properties, context, and provenance."
   },
   "topic:09.7": {
-    "title": "Topical Modeling & Knowledge Domains | SEO-Playbook",
-    "description": "Develop topical models that organize subjects, concepts, relationships, and meaningful topic boundaries."
+    "title": "Topical Modeling: How to Structure Knowledge Domains | k41",
+    "description": "Learn how to build topical models, define subject boundaries, organize concepts and dependencies, and distinguish topical modeling from keyword clustering."
   },
   "topic:09.8": {
-    "title": "Topical Coverage & Semantic Completeness | SEO-Playbook",
-    "description": "Evaluate semantic coverage, topical gaps, and coherence without relying on arbitrary entity or keyword quotas."
+    "title": "Topical Coverage in SEO: Evaluate Semantic Completeness | k41",
+    "description": "Evaluate topical coverage, identify missing concepts and relationships, and assess semantic completeness against defined scope and information needs."
   },
   "topic:09.9": {
-    "title": "Semantic Information Architecture for Websites | SEO-Playbook",
-    "description": "Design semantic information architecture around knowledge relationships, hierarchy, page responsibilities, and reader navigation."
+    "title": "Semantic Information Architecture: Structure Websites by Meaning | k41",
+    "description": "Learn how to turn knowledge models into website information architecture, define page roles, organize content groups, and establish clear content boundaries."
   },
   "topic:09.10": {
-    "title": "Semantic Model Validation, Maintenance & Governance | SEO-Playbook",
-    "description": "Validate semantic models, entity consistency, relationships, coverage, and governance through evidence-led review."
+    "title": "Semantic Model Governance: Validation & Maintenance | k41",
+    "description": "Learn how to validate semantic models, check entity and relationship integrity, manage versions, preserve provenance, and maintain website alignment."
   },
   "domain:10": {
     "title": "Technical SEO | SEO-Playbook",
