@@ -293,16 +293,30 @@ jobs:
           assert ('Sitemap: '+site+'sitemap.xml').encode() in robots
           llms = fetch(site+'llms.txt', digest=hashes['llms.txt'], mime=('text/plain',)).decode('utf-8')
           xml_mime = ('application/xml', 'text/xml')
-          assert evidence['format'] == 'urlset'
-          root = ET.fromstring(fetch(site+'sitemap.xml', digest=evidence['sha256'], mime=xml_mime))
+          assert evidence['format'] == 'sitemapindex'
+          root = ET.fromstring(fetch(site+'sitemap.xml', digest=evidence['indexSha256'], mime=xml_mime))
           ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
-          assert root.tag == ns+'urlset'
+          assert root.tag == ns+'sitemapindex'
           expected = {r['canonical'] for r in inventory if r['indexable'] and r['sitemap']}
-          urls = [n.findtext(ns+'loc') for n in root]
-          seen = set(urls)
-          assert len(urls) == len(seen) and seen == expected
-          assert all(n.tag == ns+'url' for n in root)
-          assert sum(n.find(ns+'lastmod') is not None for n in root) == evidence['lastmodCount']
+          groups = {'sitemap-pages.xml': {'root', 'support'}, 'sitemap-arcs.xml': {'domain'}, 'sitemap-chapters.xml': {'topic'}}
+          seen, observed = set(), set()
+          for entry in root:
+              assert entry.tag == ns+'sitemap'
+              loc = entry.findtext(ns+'loc')
+              assert loc and loc.startswith(site)
+              name = loc[len(site):]
+              assert name in groups and name in evidence['partitions'] and name not in observed
+              observed.add(name)
+              part = evidence['partitions'][name]
+              child = ET.fromstring(fetch(loc, digest=part['sha256'], mime=xml_mime))
+              assert child.tag == ns+'urlset'
+              urls = [n.findtext(ns+'loc') for n in child]
+              assert all(n.tag == ns+'url' for n in child)
+              assert len(urls) == len(set(urls)) == part['count'] and not seen.intersection(urls)
+              assert set(urls) == {r['canonical'] for r in inventory if r['indexable'] and r['sitemap'] and r['type'] in groups[name]}
+              assert sum(n.find(ns+'lastmod') is not None for n in child) == part['lastmodCount']
+              seen.update(urls)
+          assert observed == set(evidence['partitions']) and seen == expected
           import re
           llms_urls = re.findall(r'^- .*?\]\((https://[^)]+)\)', llms, re.M)
           assert len(llms_urls) == len(set(llms_urls)) and set(llms_urls) == expected
