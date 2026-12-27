@@ -153,6 +153,38 @@ if(r.id==='topic:09.1'){
  }
 }
 
+// Preserve Chapter 09.2 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:09.2'){
+ const aliases={
+  "1-what-is-an-entity": "1. What Are Entities in SEO?",
+  "2-entity-concept-instance-term-and-document": "2. Entities vs. Keywords, Concepts, and Documents",
+  "3-why-entity-identification-matters": "3. Why Entity Identification Matters for SEO",
+  "4-entity-categories-for-initial-discovery": "4. Types of Entities in SEO",
+  "5-entity-candidate-discovery": "5.2 Discover Candidate References",
+  "6-a-first-pass-entity-identification-workflow": "5. How to Identify Entities for SEO",
+  "step-1--define-the-models-scope": "5.1 Define the Subject and Scope",
+  "step-2--collect-candidate-references": "5.2 Discover Candidate References",
+  "step-3--identify-the-intended-subject": "5.3 Identify the Intended Subject",
+  "step-4--assign-a-provisional-category": "5.4 Assign a Provisional Category",
+  "step-5--distinguish-categories-from-instances": "5.5 Distinguish Classes From Instances",
+  "step-6--record-source-and-confidence": "5.6 Record Evidence and Confidence",
+  "step-7--hand-off-unresolved-identity-questions": "5.7 Flag Unresolved Identity Questions",
+  "7-candidate-selection-what-deserves-an-entity-record": "6. Building a Candidate Entity Inventory",
+  "8-naming-and-reference-capture-at-the-discovery-stage": "6.2 Capturing Names, References, and Evidence",
+  "9-example-initial-entity-discovery-for-a-bicycle-maintenance-site": "7. Entity Identification in Practice",
+  "10-common-entity-identification-errors": "8. Common Entity Identification Mistakes",
+  "11-handoff-to-entity-attributes-identity--disambiguation": "9. From Entity Identification to Identity Resolution",
+  "12-key-takeaways": "Summary",
+  "key-takeaways": "Summary",
+  "related-topics": "Related Chapters"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 09.2 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Retain Chapter 08.1's reorganized heading fragments; the Arc 08 title alias is handled above.
 // Raw Markdown HTML anchors are discarded by remark-rehype.
 if(r.id==='topic:08.1'){
