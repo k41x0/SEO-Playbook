@@ -131,6 +131,28 @@ if(r.id?.startsWith('topic:09.')){
  $.root().prepend('<span id="'+alias+'" data-legacy-anchor="1"></span>');
 }
 
+// Preserve Chapter 09.1 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:09.1'){
+ const aliases={
+  "2-why-semantic-modeling-matters": "2. Why Semantic SEO Matters",
+  "3-the-core-concepts": "3. The Core Concepts of Semantic SEO",
+  "4-semantic-seo-and-the-wider-seo-workflow": "7. Semantic SEO and Other SEO Disciplines",
+  "5-a-practical-semantic-seo-workflow": "5. How Semantic SEO Works",
+  "6-example-modeling-a-subject-before-planning-pages": "6. Semantic SEO in Practice",
+  "7-what-semantic-seo-is-not": "8. Common Misconceptions About Semantic SEO",
+  "8-evidence-boundaries-and-limitations": "8.1 Evidence Boundaries and Limitations",
+  "9-expected-outputs-of-semantic-seo": "7.2 Outputs of Semantic SEO",
+  "10-key-takeaways": "Summary",
+  "key-takeaways": "Summary",
+  "related-topics": "Related Chapters"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 09.1 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Retain Chapter 08.1's reorganized heading fragments; the Arc 08 title alias is handled above.
 // Raw Markdown HTML anchors are discarded by remark-rehype.
 if(r.id==='topic:08.1'){
