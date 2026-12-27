@@ -3,7 +3,7 @@ import path from 'node:path';
 import http from 'node:http';
 import {gzipSync} from 'node:zlib';
 import {chromium} from 'playwright';
-const root=path.resolve('dist'),base=process.env.BASE??'/SEO-Playbook';
+const root=path.resolve('dist'),base=process.env.BASE??'';
 import {rows} from './lib/inventory.mjs';
 const files=rows.map(r=>{const b=fs.readFileSync(path.join(root,r.route,'index.html'));return {route:r.route,raw:b.length,gzipEstimate:gzipSync(b,{level:9}).length}});
 const candidate=fs.existsSync('release-manifest.json')?JSON.parse(fs.readFileSync('release-manifest.json','utf8')):null;
@@ -20,7 +20,7 @@ const server=http.createServer((req,res)=>{
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const local='http://127.0.0.1:'+server.address().port;
-const origin=process.env.O4_COMPARE==='1'?'https://k41x0.github.io'+base+'/':local+base+'/';
+const origin=process.env.O4_COMPARE==='1'?'https://seo-playbook.k41x0.is-a.si'+base+'/':local+base+'/';
 let browser;
 try{
  browser=await chromium.launch();report.browser=browser.version();
@@ -30,7 +30,7 @@ try{
  for(const route of routes)for(let repeat=1;repeat<=3;repeat++){
   const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:1});
   try{
-   if(process.env.O4_COMPARE==='1')await context.route('**/*',async route=>{const u=new URL(route.request().url());if(u.origin!=='https://k41x0.github.io')return route.abort();const response=await route.fetch({url:local+u.pathname+u.search});await route.fulfill({response})});
+   if(process.env.O4_COMPARE==='1')await context.route('**/*',async route=>{const u=new URL(route.request().url());if(u.origin!=='https://seo-playbook.k41x0.is-a.si')return route.abort();const response=await route.fetch({url:local+u.pathname+u.search});await route.fulfill({response})});
    const page=await context.newPage(),cdp=await context.newCDPSession(page);
    await cdp.send('Network.enable');await cdp.send('Network.emulateNetworkConditions',{offline:false,latency:150,downloadThroughput:200000,uploadThroughput:93750});
    await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});

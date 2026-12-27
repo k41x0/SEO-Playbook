@@ -311,7 +311,7 @@ export function assertCorpusReady(corpus){
 }
 
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-export function renderReferencePreview(corpus,{base='/SEO-Playbook',origin='https://k41x0.github.io'}={}){
+export function renderReferencePreview(corpus,{base='',origin='https://seo-playbook.k41x0.is-a.si'}={}){
   if(!/^https:\/\/[^/]+$/.test(origin)||!/^((\/[A-Za-z0-9-]+)*)$/.test(base))throw Error('Invalid preview origin or base');
   const resources=new Map(corpus.resources.map(r=>[r.resource_id,r])),used=new Map();
   for(const c of corpus.candidate_sources){

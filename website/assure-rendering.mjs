@@ -4,7 +4,7 @@ import {chromium,firefox,webkit} from 'playwright';
 import AxeBuilder from '@axe-core/playwright';
 import {semanticSnapshot,compareSnapshots,emptyHeaders,QA05_VIEWPORTS} from './lib/rendering-assurance.mjs';
 
-const base=process.env.BASE??'/SEO-Playbook';
+const base=process.env.BASE??'';
 const rows=JSON.parse(fs.readFileSync('inventory.json','utf8'));
 const issues=[];
 const crossBrowser=[];

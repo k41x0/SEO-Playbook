@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
-const origin='https://k41x0.github.io',base='/SEO-Playbook/',root=path.resolve('dist');
+const origin='https://seo-playbook.k41x0.is-a.si',base='/',root=path.resolve('dist');
 const browser=await chromium.launch(),context=await browser.newContext(),page=await context.newPage();
 const requests=[],external=[],errors=[];
 page.on('pageerror',e=>errors.push(e.message));

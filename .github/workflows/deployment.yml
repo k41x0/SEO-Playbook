@@ -7,8 +7,8 @@ concurrency:
   group: github-pages-release
   cancel-in-progress: false
 env:
-  BASE: /SEO-Playbook
-  ORIGIN: https://k41x0.github.io
+  BASE: ''
+  ORIGIN: https://seo-playbook.k41x0.is-a.si
   FULL_BROWSER: '1'
   O4_PRODUCTION: '1'
 jobs:
@@ -235,7 +235,7 @@ jobs:
           from pathlib import Path
 
           site = os.environ['SITE'].rstrip('/') + '/'
-          assert site == 'https://k41x0.github.io/SEO-Playbook/'
+          assert site == 'https://seo-playbook.k41x0.is-a.si/'
           manifest = json.loads(Path('release-evidence/release-manifest.json').read_text())
           evidence = json.loads(Path('release-evidence/sitemap-evidence.json').read_text())
           sitemap_bytes = Path('release-evidence/sitemap-inventory.json').read_bytes()
@@ -281,11 +281,13 @@ jobs:
           # Wait for the exact release homepage before inspecting its dependencies.
           home = fetch(site, digest=hashes['index.html'])
           for marker in (
-              b'/SEO-Playbook/assets/site.css',
-              b'data-measurement-production="1" data-measurement-provider="GTM-WGLH96J6"',
-              b'<meta name="google-site-verification" content="Er9ANId3K6sXEe1Z2nbrJC1qiZBqE7Qknp1RS0HwSyk">'):
+              b'/assets/site.css',
+              b'data-measurement-production="1" data-measurement-provider="GTM-WGLH96J6"'):
               assert marker in home, marker
 
+          assert b'/SEO-Playbook/assets/' not in home
+          robots = fetch(site+'robots.txt', digest=hashes['robots.txt'])
+          assert ('Sitemap: '+site+'sitemap.xml').encode() in robots
           xml_mime = ('application/xml', 'text/xml')
           root = ET.fromstring(fetch(site+'sitemap.xml', digest=evidence['indexSha256'], mime=xml_mime))
           ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'

@@ -312,6 +312,45 @@
             ]
           }
         ]
+      },
+      {
+        "source_commit": "ac789456e904d072b125fa289404f6a78f353c44",
+        "previous_review_source_commit": "9a27fabde91d87f25c415fdb721b1b34ed8bdfa9",
+        "scope": "Static diff-based reconciliation of Chapter 08.5–09.1 formal citation counts and removed illustrative contextual URL. Exact existing locator/title mappings retained. No source identity changes or claim certification; full corpus validation remains required.",
+        "added_source_ids": [],
+        "formal_usage_deltas": [
+          {
+            "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+            "formal_delta": 2,
+            "source_id": "SRC-000168"
+          },
+          {
+            "url": "https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops",
+            "formal_delta": 1,
+            "source_id": "SRC-000172"
+          },
+          {
+            "url": "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content",
+            "formal_delta": 1,
+            "source_id": "SRC-000171"
+          },
+          {
+            "url": "https://developers.google.com/search/docs/essentials/spam-policies",
+            "formal_delta": 1,
+            "source_id": "SRC-000165"
+          }
+        ],
+        "retired_contextual_dispositions": [
+          {
+            "url": "https://example.com/help/export-data",
+            "titles": [],
+            "disposition": "illustrative_example_url",
+            "reason": "Reserved example host used in illustrative implementation scenarios; preserve context without promoting to source identity.",
+            "resource_ids": [
+              "topic:08.10"
+            ]
+          }
+        ]
       }
     ]
   },
@@ -4177,7 +4216,7 @@
       },
       "reviewed_usage_by_url": {
         "https://developers.google.com/search/docs/essentials/spam-policies": {
-          "formal": 19,
+          "formal": 20,
           "contextual": 0
         }
       },
@@ -4253,7 +4292,7 @@
       },
       "reviewed_usage_by_url": {
         "https://developers.google.com/search/docs/fundamentals/creating-helpful-content": {
-          "formal": 23,
+          "formal": 25,
           "contextual": 1
         }
       },
@@ -4324,7 +4363,7 @@
       },
       "reviewed_usage_by_url": {
         "https://developers.google.com/search/docs/fundamentals/using-gen-ai-content": {
-          "formal": 3,
+          "formal": 4,
           "contextual": 0
         }
       },
@@ -4348,7 +4387,7 @@
       },
       "reviewed_usage_by_url": {
         "https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops": {
-          "formal": 4,
+          "formal": 5,
           "contextual": 0
         }
       },
@@ -14456,15 +14495,6 @@
     }
   ],
   "excluded_contextual_urls": [
-    {
-      "url": "https://example.com/help/export-data",
-      "titles": [],
-      "disposition": "illustrative_example_url",
-      "reason": "Reserved example host used in illustrative implementation scenarios; preserve context without promoting to source identity.",
-      "resource_ids": [
-        "topic:08.10"
-      ]
-    },
     {
       "url": "https://example.com/guide-old/",
       "titles": [],

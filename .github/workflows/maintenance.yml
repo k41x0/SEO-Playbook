@@ -24,8 +24,8 @@ concurrency:
   group: seo-playbook-maintenance
   cancel-in-progress: false
 env:
-  BASE: /SEO-Playbook
-  ORIGIN: https://k41x0.github.io
+  BASE: ''
+  ORIGIN: https://seo-playbook.k41x0.is-a.si
 jobs:
   dependencies:
     if: ${{ github.ref == 'refs/heads/main' && (inputs.scope == 'full' || inputs.scope == 'dependencies') }}
