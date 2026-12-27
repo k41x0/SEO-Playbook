@@ -352,6 +352,58 @@ if(r.id==='topic:08.6'){
  }
 }
 
+// Retain Chapter 08.7's prior heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:08.7'){
+ const aliases={
+  "1-definitions-and-scope": "1. What Is Content Quality Assurance?",
+  "13-quality-assurance-qa": "1. What Is Content Quality Assurance?",
+  "14-ownership-boundaries": "18. Content Quality Assurance Within the SEO Ecosystem",
+  "2-why-review-must-be-split-into-different-functions": "3. Editorial Review Roles and Responsibilities",
+  "3-start-with-the-brief-and-acceptance-criteria": "4. Essential Inputs for Editorial Review",
+  "4-claim-verification-system": "6. How to Fact-Check Content",
+  "41-break-content-into-checkable-claims": "6.1 Identify Material Claims",
+  "42-use-a-claim-ledger": "6.3 Build a Claim Ledger",
+  "43-distinguish-claim-statuses": "6.4 Verify Context and Claim Status",
+  "44-check-context-not-just-numbers": "6.4 Verify Context and Claim Status",
+  "5-source-verification-and-evidence-quality": "7. Source Verification and Evidence Quality",
+  "51-select-sources-for-the-claim-type": "7.1 Selecting Appropriate Sources",
+  "52-test-sources-with-concrete-questions": "7.2 Evaluating Source Reliability",
+  "53-handle-conflicting-sources": "7.4 Handling Conflicting Evidence",
+  "6-editorial-review-substance-clarity-and-consistency": "5. How to Conduct an Editorial Review",
+  "61-review-purpose-and-reader-needs": "5.1 Evaluate Reader Needs and Content Purpose",
+  "62-review-logic-and-explanations": "5.3 Evaluate Logic and Explanations",
+  "63-review-language-and-editing": "5.4 Review Clarity, Consistency, and Accessibility",
+  "64-do-not-turn-review-into-a-battle-of-preferences": "11.3 Feedback and Corrections",
+  "7-attribution-quotations-originality-and-provenance": "8. Attribution, Originality, and Content Provenance",
+  "71-attribution-does-not-replace-editorial-value": "8.2 Verifying Original Contributions",
+  "72-check-quotations-and-paraphrases": "8.1 Quotations and Paraphrasing",
+  "73-verify-original-contributions": "8.3 Authorship, Experience, and Evidence",
+  "8-review-ai-assisted-or-ai-generated-content": "9. How to Review AI-Generated Content",
+  "9-risk-based-review-and-escalation": "10. Risk-Based Editorial Quality Assurance",
+  "91-risk-factors": "10.1 Identifying Editorial Risks",
+  "92-review-level-model": "10.2 Determining Review Depth",
+  "93-when-to-stop-publication": "10.3 Escalation and Publication Holds",
+  "10-editorial-qa-workflow": "11. Content Quality Assurance Workflow",
+  "11-feedback-revision-and-dispute-resolution": "11.3 Feedback and Corrections",
+  "111-actionable-feedback": "11.3 Feedback and Corrections",
+  "112-when-reviewers-disagree": "11.3 Feedback and Corrections",
+  "113-keep-a-review-record": "14.2 Editorial Review Record",
+  "12-publication-readiness-and-release-gate": "13. Publication Readiness and Approval",
+  "13-corrections-and-post-publication-errors": "17. Corrections and Post-Publication Errors",
+  "14-editorial-qa-record-template": "14. Editorial QA Records and Templates",
+  "15-worked-example": "15. Content Quality Assurance Example",
+  "16-common-editorial-qa-failures": "16. Common Content Quality Assurance Mistakes",
+  "17-cross-domain-ownership-boundaries": "18. Content Quality Assurance Within the SEO Ecosystem",
+  "key-takeaways": "Summary",
+  "related-topics": "Related Chapters"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 08.7 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Preserve pre-SP-026 Arc 06 and Chapter 06 fragments in rendered HTML.
 // Raw Markdown anchor tags are not emitted by remark-rehype.
 if(r.id==='domain:06'){
