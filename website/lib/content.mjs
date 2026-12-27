@@ -404,6 +404,44 @@ if(r.id==='topic:08.7'){
  }
 }
 
+// Retain Chapter 08.8's prior heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:08.8'){
+ const aliases={
+  "1-definitions-and-scope": "1. What Is Content Optimization?",
+  "ownership-boundaries": "1.4 Content Optimization vs. Content Maintenance",
+  "2-when-does-content-need-revision": "3. When Should You Optimize Existing Content?",
+  "21-performance-signals-are-not-editorial-diagnoses": "3.5 Content Performance Signals",
+  "3-diagnose-before-rewriting": "4. How to Diagnose Content Problems",
+  "4-evaluate-existing-content": "4. How to Diagnose Content Problems",
+  "41-purpose-and-reader-task": "4.1 Establish the Content Purpose",
+  "42-accuracy-and-evidence": "4.2 Evaluate Accuracy and Evidence",
+  "43-completeness-and-explanatory-depth": "4.3 Assess Completeness and Explanatory Depth",
+  "44-clarity-and-information-flow": "4.4 Evaluate Clarity and Information Flow",
+  "5-choose-the-right-intervention": "5. Types of Content Optimization and Revision",
+  "6-prioritize-revisions": "8. How to Prioritize Content Revisions",
+  "7-execute-revisions-with-control": "6. How to Optimize Existing Content",
+  "71-establish-a-baseline": "6.1 Establish a Content Baseline",
+  "72-preserve-what-remains-valid": "7.3 Preserving Accurate and Useful Content",
+  "73-maintain-claim-traceability": "6.5 Implement Substantive Improvements",
+  "74-avoid-optimization-theater": "7.4 Avoiding Artificial Freshness",
+  "8-search-intent-and-changing-reader-needs": "3.4 Changes in Search Intent and Reader Needs",
+  "9-original-contribution-and-added-value": "7. Improving Content Quality and Original Contribution",
+  "10-review-verification-and-release-gate": "6.6 Verify and Approve the Revised Content",
+  "11-evaluate-after-revision": "9. Measuring Content Optimization Outcomes",
+  "12-revision-record": "11.5 Content Revision Record",
+  "13-worked-example": "10. Content Optimization Example",
+  "14-common-content-optimization-failures": "12. Common Content Optimization Mistakes",
+  "15-cross-domain-ownership-boundaries": "1.4 Content Optimization vs. Content Maintenance",
+  "key-takeaways": "Summary",
+  "related-topics": "Related Chapters"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 08.8 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Preserve pre-SP-026 Arc 06 and Chapter 06 fragments in rendered HTML.
 // Raw Markdown anchor tags are not emitted by remark-rehype.
 if(r.id==='domain:06'){
