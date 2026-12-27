@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
+import {robotsText,llmsText} from './lib/discovery.mjs';
 import {plan,verify} from './lib/sitemap.mjs';
 import {assess,history,metadataHistory,fingerprint as semanticFingerprint} from './lib/provenance.mjs';
 import {loadMetadata} from './lib/metadata.mjs';
@@ -67,7 +68,7 @@ put('assets/katex/katex.min.css',fs.readFileSync('node_modules/katex/dist/katex.
 
 put('404.html','<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Page not found</title><link rel="stylesheet" href="'+base+'/assets/site.css"></head><body class="page-utility">'+utilityBody('<h1>Page not found</h1>'+link(rows[0]))+'</body></html>');
 put('.nojekyll','');
-if(!base)put('robots.txt','User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
+if(!base)put('robots.txt',robotsText(origin+'/'));
 const metadataChanges=metadataHistory(rows);
 const assessments=assess(rows.map(r=>({...r,fingerprint:fingerprints.get(r.id)})),provenance,history,metadataChanges).map(a=>({...a,metadataHistory:metadataChanges.get(a.id)}));
 const byId=new Map(assessments.map(a=>[a.id,a]));
@@ -75,6 +76,7 @@ fs.writeFileSync('sitemap-provenance-evidence.json',JSON.stringify(assessments,n
 const inventory=rows.map(({f,route,parent,title,h1,type,id})=>({f,route,parent,title,...(h1?{h1}:{}),type,id,descriptionRequired:true,documentTitle:metadata[id]?.title||title+' | SEO-Playbook',canonical:origin+base+'/'+route,language:'en',indexable:true,sitemap:true,output:route+'index.html',fingerprint:fingerprints.get(id),...(byId.get(id).status==='certified'?{lastmod:byId.get(id).lastmod}:{})}));
 const sitemapInventory=[...inventory,...supporting].filter(r=>r.indexable===true&&r.sitemap===true).map(({canonical,type,parent,lastmod})=>({canonical,type,parent,indexable:true,sitemap:true,...(lastmod?{lastmod}:{})}));
 fs.writeFileSync('sitemap-inventory.json',JSON.stringify(sitemapInventory,null,2));
+put('llms.txt',llmsText([...inventory.map(r=>({...r,description:metadata[r.id]?.description})),...supporting],origin+base+'/'));
 const docs=plan(sitemapInventory,origin+base+'/');for(const [name,xml] of docs)put(name,xml);
 fs.writeFileSync('sitemap-evidence.json',JSON.stringify(verify(docs,sitemapInventory,origin+base+'/'),null,2));
 fs.writeFileSync('inventory.json',JSON.stringify(inventory,null,2));

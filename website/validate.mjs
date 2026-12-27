@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import {footerPages,indexableSupportingPages,supportingMetadata,supportingGraph} from './lib/presentation.mjs';
 import {documentContract,utilityContract,graphEvidence} from './lib/document-contract.mjs';
+import {robotsText} from './lib/discovery.mjs';
 import {verify} from './lib/sitemap.mjs';
 import {rows as sourceRows} from './lib/inventory.mjs';
 import {prepareReferencePublication,verifyReferencePublication,referenceAssets} from './lib/reference-publication.mjs';
@@ -32,7 +33,7 @@ const supporting=indexableSupportingPages(origin);
 const allowed=new Set([...rows.map(r=>'dist/'+r.route+'index.html'),'dist/search/index.html',...footerPages.map(p=>'dist/'+p.route+'index.html'),'dist/assets/search.js','dist/assets/search-engine.mjs','dist/assets/presentation.js','dist/assets/search-index.json','dist/assets/search-index.bin',...[...rows,...supporting].map(r=>'dist/'+cardPath(r))]);if((process.env.O4_PRODUCTION==='1'||process.env.O4_CANDIDATE==='1')&&origin==='https://seo-playbook.k41x0.is-a.si'&&base==='')for(const name of ['measurement-config.json','measurement-contract.mjs','measurement-browser.mjs','measurement-entry.mjs'])allowed.add('dist/assets/'+name);
 for(const name of [...referenceAssets,'references.js',...(process.env.SP028_LEGACY==='1'?[]:['search-redirect.js'])])allowed.add('dist/assets/'+name);
 if(fs.existsSync('dist/assets/structured-search-manifest.json'))for(const name of ['structured-discovery.json','structured-discovery.bin','structured-resource.json','structured-resource.bin','structured-passage.json','structured-passage.bin','structured-reference.json','structured-reference.bin','structured-search-manifest.json','structured-search-engine.mjs','structured-search.js','structured-search-transport.mjs','structured-search-overlay.js'])allowed.add('dist/assets/'+name);
-for(const f of files)if(!allowed.has(f)&&!/^dist\/(?:assets\/(?:site\.css|katex\/(?:katex\.min\.css|fonts\/[\w.-]+\.woff2))|sitemap(?:-[a-z0-9-]+)?\.xml|404\.html|\.nojekyll|robots\.txt)$/.test(f))add('publication-allowlist',f);
+for(const f of files)if(!allowed.has(f)&&!/^dist\/(?:assets\/(?:site\.css|katex\/(?:katex\.min\.css|fonts\/[\w.-]+\.woff2))|sitemap(?:-[a-z0-9-]+)?\.xml|404\.html|\.nojekyll|robots\.txt|llms\.txt)$/.test(f))add('publication-allowlist',f);
 for(const [url,r] of urls){
  const f=path.join('dist',r.route,'index.html');
  if(!fs.existsSync(f)){add('missing-page',url);continue}
@@ -130,6 +131,14 @@ checks.socialHead={version:1,scope:'generated knowledge page metadata and local 
 for(const duplicate of checks.pageElements.summary.duplicateTitles)add('normalized-duplicate-title',duplicate.ids.join(','),duplicate.value);
 for(const duplicate of checks.pageElements.summary.duplicateDescriptions)add('normalized-duplicate-description',duplicate.ids.join(','),duplicate.value);
 const titles=new Map();for(const [url,p] of pages){if(titles.has(p.title))add('duplicate-title',url,titles.get(p.title));titles.set(p.title,url)}
+try{
+ const site=origin+base+'/';
+ if(!base&&fs.readFileSync('dist/robots.txt','utf8')!==robotsText(site))throw Error('Robots policy mismatch');
+ const text=fs.readFileSync('dist/llms.txt','utf8');
+ const expected=[...rows,...supporting].filter(r=>r.indexable===true&&r.sitemap===true).map(r=>r.canonical).sort();
+ const actual=[...text.matchAll(/^[-] .*?\]\((https:\/\/[^)]+)\)/gm)].map(m=>m[1]).sort();
+ if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error('LLMS inventory mismatch');
+}catch(e){add('discovery-artifacts','llms.txt',String(e));}
 const sitemap=files.filter(f=>/^dist\/sitemap(?:-[a-z0-9-]+)?\.xml$/.test(f));
 try{checks.sitemapDocument=verify(new Map(sitemap.map(f=>[path.basename(f),fs.readFileSync(f,'utf8')])),[...rows,...supporting],origin+base+'/');}catch(e){add('sitemap-document','sitemap.xml',String(e));}
 if(!fs.existsSync('dist/404.html'))add('missing-404',mode);

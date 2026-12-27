@@ -13,3 +13,5 @@ test('indexable supporting resources have a separate sitemap partition',()=>{con
 test('two eligible supporting pages share a separate sitemap partition',()=>{const all=[...rows,...['editorial-policy/','disclaimer/'].map(route=>({type:'support',canonical:site+route,indexable:true,sitemap:true}))];const docs=plan(all,site);assert.deepEqual(parse(docs.get('sitemap-supporting.xml')).map(x=>x.loc),[site+'editorial-policy/',site+'disclaimer/']);assert.equal(verify(docs,all,site).count,4);});
 
 test('three eligible supporting pages share a separate sitemap partition',()=>{const routes=['about/','disclaimer/','editorial-policy/'];const all=[...rows,...routes.map(route=>({type:'support',canonical:site+route,indexable:true,sitemap:true}))];const docs=plan(all,site);assert.deepEqual(parse(docs.get('sitemap-supporting.xml')).map(x=>x.loc).sort(),routes.map(route=>site+route));assert.equal(verify(docs,all,site).count,5);});
+
+test('sitemap order is deterministic and duplicate canonicals fail across partitions',()=>{assert.deepEqual(plan(rows,site),plan([...rows].reverse(),site));assert.throws(()=>plan([...rows,{...rows[0],type:'support'}],site));});

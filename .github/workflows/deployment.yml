@@ -214,7 +214,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: https://seo-playbook.k41x0.is-a.si/
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -234,8 +234,11 @@ jobs:
           from concurrent.futures import ThreadPoolExecutor
           from pathlib import Path
 
-          site = os.environ['SITE'].rstrip('/') + '/'
+          site = os.environ['ORIGIN'].rstrip('/') + '/'
           assert site == 'https://seo-playbook.k41x0.is-a.si/'
+          reported = os.environ['SITE'].rstrip('/') + '/'
+          assert reported in (site, site.replace('https://', 'http://', 1)), reported
+          print('Pages reported:', reported, 'Verifying:', site, flush=True)
           manifest = json.loads(Path('release-evidence/release-manifest.json').read_text())
           evidence = json.loads(Path('release-evidence/sitemap-evidence.json').read_text())
           sitemap_bytes = Path('release-evidence/sitemap-inventory.json').read_bytes()
@@ -288,6 +291,7 @@ jobs:
           assert b'/SEO-Playbook/assets/' not in home
           robots = fetch(site+'robots.txt', digest=hashes['robots.txt'])
           assert ('Sitemap: '+site+'sitemap.xml').encode() in robots
+          fetch(site+'llms.txt', digest=hashes['llms.txt'], mime=('text/plain',))
           xml_mime = ('application/xml', 'text/xml')
           root = ET.fromstring(fetch(site+'sitemap.xml', digest=evidence['indexSha256'], mime=xml_mime))
           ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
