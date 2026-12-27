@@ -11,12 +11,11 @@ export function document(entries,index=false){
  if(Buffer.byteLength(xml)>52428800)throw Error('Sitemap size limit');return xml;
 }
 export function plan(rows,site){
- const groups=new Map(),seen=new Set();
+ const entries=[],seen=new Set();
  const scope=new URL(site);
  if(scope.protocol!=='https:'||scope.username||scope.password||scope.href!==site||scope.search||scope.hash||!site.endsWith('/'))throw Error('Invalid sitemap scope');
- for(const r of rows){if(r.indexable!==true||r.sitemap!==true)continue;if(!r.canonical.endsWith('/')||!r.canonical.startsWith(site)||!['root','domain','topic','support'].includes(r.type))throw Error('Invalid eligibility');if(r.type==='root'&&r.canonical!==site)throw Error('Invalid root canonical');if(r.type==='topic'&&(!r.parent||!r.canonical.startsWith(site+r.parent)||r.canonical===site+r.parent))throw Error('Invalid chapter canonical');if(seen.has(r.canonical))throw Error('Duplicate canonical URL');seen.add(r.canonical);const name=r.type==='topic'?'sitemap-'+r.parent.replace(/\/$/,'')+'.xml':r.type==='support'?'sitemap-supporting.xml':'sitemap-core.xml';if(!/^sitemap-[a-z0-9-]+\.xml$/.test(name))throw Error('Invalid partition');if(!groups.has(name))groups.set(name,[]);groups.get(name).push({loc:r.canonical,...(r.lastmod?{lastmod:r.lastmod}:{})});}
- const docs=new Map([...groups].sort(([a],[b])=>a.localeCompare(b)).map(([n,e])=>[n,document(e.sort((a,b)=>a.loc<b.loc?-1:a.loc>b.loc?1:0))]));
- docs.set('sitemap.xml',document([...docs.keys()].map(n=>({loc:site+n})),true));return docs;
+ for(const r of rows){if(r.indexable!==true||r.sitemap!==true)continue;if(!r.canonical.endsWith('/')||!r.canonical.startsWith(site)||!['root','domain','topic','support'].includes(r.type))throw Error('Invalid eligibility');if(r.type==='root'&&r.canonical!==site)throw Error('Invalid root canonical');if(r.type==='topic'&&(!r.parent||!r.canonical.startsWith(site+r.parent)||r.canonical===site+r.parent))throw Error('Invalid chapter canonical');if(seen.has(r.canonical))throw Error('Duplicate canonical URL');seen.add(r.canonical);entries.push({loc:r.canonical,...(r.lastmod?{lastmod:r.lastmod}:{})});}
+ return new Map([['sitemap.xml',document(entries.sort((a,b)=>a.loc<b.loc?-1:a.loc>b.loc?1:0))]]);
 }
 export function parse(xml,index=false){
  const $=load(xml,{xmlMode:true}),root=index?'sitemapindex':'urlset',tag=index?'sitemap':'url';
@@ -25,8 +24,8 @@ export function parse(xml,index=false){
  if(xml!==document(entries,index))throw Error('Noncanonical or malformed XML');return entries;
 }
 export function verify(docs,rows,site){
- const expected=plan(rows,site);if(docs.size!==expected.size)throw Error('File count mismatch');
- const seen=new Set(),partitions={};
- for(const e of parse(docs.get('sitemap.xml'),true)){const n=e.loc.slice(site.length);if(!e.loc.startsWith(site)||n==='sitemap.xml'||!docs.has(n)||docs.get(n)!==expected.get(n))throw Error('Child mismatch');const entries=parse(docs.get(n));partitions[n]={count:entries.length,sha256:digest(docs.get(n)),lastmodCount:entries.filter(e=>e.lastmod).length};for(const p of entries){if(seen.has(p.loc))throw Error('Duplicate URL');seen.add(p.loc);}}
- if(docs.get('sitemap.xml')!==expected.get('sitemap.xml')||seen.size!==rows.filter(r=>r.indexable&&r.sitemap).length)throw Error('Coverage mismatch');return {count:seen.size,partitions,indexSha256:digest(docs.get('sitemap.xml'))};
+ const expected=plan(rows,site),xml=docs.get('sitemap.xml');
+ if(docs.size!==1||xml!==expected.get('sitemap.xml'))throw Error('Sitemap inventory mismatch');
+ const entries=parse(xml);
+ return {count:entries.length,format:'urlset',sha256:digest(xml),lastmodCount:entries.filter(e=>e.lastmod).length};
 }

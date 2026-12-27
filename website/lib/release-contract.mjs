@@ -8,7 +8,7 @@ import {indexableSupportingPages} from './presentation.mjs';
 export function verifySitemapInventory(root,knowledge,rows,evidence,site,supporting){
  const expected=[...knowledge,...supporting].filter(r=>r.indexable===true&&r.sitemap===true).map(({canonical,type,parent,lastmod})=>({canonical,type,...(parent!==undefined?{parent}:{}),indexable:true,sitemap:true,...(lastmod?{lastmod}:{})}));
  assert.deepEqual(rows,expected);
- const docs=new Map(['sitemap.xml',...Object.keys(evidence.partitions)].map(n=>[n,fs.readFileSync(path.join(root,n),'utf8')]));
+ const docs=new Map(['sitemap.xml'].map(n=>[n,fs.readFileSync(path.join(root,n),'utf8')]));
  assert.deepEqual(verifySitemap(docs,rows,site),evidence);
 }
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');

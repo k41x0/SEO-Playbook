@@ -293,30 +293,19 @@ jobs:
           assert ('Sitemap: '+site+'sitemap.xml').encode() in robots
           llms = fetch(site+'llms.txt', digest=hashes['llms.txt'], mime=('text/plain',)).decode('utf-8')
           xml_mime = ('application/xml', 'text/xml')
-          root = ET.fromstring(fetch(site+'sitemap.xml', digest=evidence['indexSha256'], mime=xml_mime))
+          assert evidence['format'] == 'urlset'
+          root = ET.fromstring(fetch(site+'sitemap.xml', digest=evidence['sha256'], mime=xml_mime))
           ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
-          assert root.tag == ns+'sitemapindex'
+          assert root.tag == ns+'urlset'
           expected = {r['canonical'] for r in inventory if r['indexable'] and r['sitemap']}
-          seen, observed_partitions = set(), set()
-          for entry in root:
-              loc = entry.findtext(ns+'loc')
-              assert loc.startswith(site+'sitemap-') and loc.endswith('.xml')
-              name = loc.removeprefix(site)
-              assert name not in observed_partitions
-              observed_partitions.add(name)
-              child = ET.fromstring(fetch(loc, digest=evidence['partitions'][name]['sha256'], mime=xml_mime))
-              assert child.tag == ns+'urlset'
-              urls = [n.findtext(ns+'loc') for n in child]
-              assert urls and len(urls)==len(set(urls)) and not seen.intersection(urls)
-              assert all(u.startswith(site) for u in urls)
-              assert len(urls) == evidence['partitions'][name]['count'], name
-              seen.update(urls)
-              print(loc, len(urls), flush=True)
+          urls = [n.findtext(ns+'loc') for n in root]
+          seen = set(urls)
+          assert len(urls) == len(seen) and seen == expected
+          assert all(n.tag == ns+'url' for n in root)
+          assert sum(n.find(ns+'lastmod') is not None for n in root) == evidence['lastmodCount']
           import re
           llms_urls = re.findall(r'^- .*?\]\((https://[^)]+)\)', llms, re.M)
-          assert len(llms_urls) == len(set(llms_urls)) and set(llms_urls) == expected, 'LLMS live inventory mismatch'
-          assert seen == expected, {'missing': sorted(expected-seen), 'unexpected': sorted(seen-expected)}
-          assert observed_partitions == set(evidence['partitions']), {'missing_partitions': sorted(set(evidence['partitions'])-observed_partitions), 'unexpected_partitions': sorted(observed_partitions-set(evidence['partitions']))}
+          assert len(llms_urls) == len(set(llms_urls)) and set(llms_urls) == expected
           assert len(seen) == evidence['count']
           print('Live sitemap exact inventory and hashes verified:', len(seen), flush=True)
 
