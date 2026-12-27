@@ -262,6 +262,51 @@ if(r.id==='topic:08.4'){
  }
 }
 
+// Retain Chapter 08.5's prior heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:08.5'){
+ const aliases={
+  "1-definitions-and-scope": "1. What Is a Content Outline?",
+  "11-content-outlining": "1. What Is a Content Outline?",
+  "12-information-development": "1.1 What Is Information Development?",
+  "13-ownership-boundaries": "1.2 Content Brief vs. Content Outline vs. Heading Structure",
+  "2-position-in-the-editorial-workflow": "2.3 Where Outlining Fits in the Editorial Workflow",
+  "3-start-with-the-brief-not-a-blank-page": "3. Essential Inputs for a Content Outline",
+  "4-turn-user-needs-into-information-structure": "4. How to Create a Content Outline",
+  "41-group-genuinely-related-needs": "4.2 Group Related Information",
+  "42-distinguish-core-and-supporting-needs": "4.1 Identify and Prioritize Reader Needs",
+  "43-give-each-group-a-clear-function": "4.3 Define the Purpose of Each Section",
+  "5-determine-information-order": "5. Content Structure and Information Flow",
+  "51-put-the-most-important-needs-first": "5.1 Frontload the Most Important Information",
+  "52-choose-a-sequence-based-on-the-task-and-dependencies": "5.2 Choose an Information Sequence That Fits the Task",
+  "53-check-information-dependencies": "4.4 Sequence Information and Resolve Dependencies",
+  "6-build-explanations-and-arguments": "6. Developing Explanations, Arguments, and Evidence",
+  "62-separate-fact-interpretation-and-recommendation": "6.3 Distinguish Facts, Interpretations, and Recommendations",
+  "63-show-trade-offs-and-unsuitable-cases": "6.4 Explain Limitations, Exceptions, and Trade-Offs",
+  "7-develop-definitions-context-and-examples": "6.2 Develop Definitions, Context, and Examples",
+  "71-definitions-should-serve-understanding": "6.2 Develop Definitions, Context, and Examples",
+  "72-use-examples-to-explain-not-decorate": "6.2 Develop Definitions, Context, and Examples",
+  "73-place-evidence-close-to-claims": "6.1 Build a Claim–Evidence–Reasoning Chain",
+  "8-avoid-duplication-gaps-and-scope-creep": "4.5 Identify Information Gaps and Exclusions",
+  "81-give-information-one-primary-home": "4.5 Identify Information Gaps and Exclusions",
+  "82-audit-the-outline-with-three-questions": "7.2 Information Coverage and Evidence Matrix",
+  "83-do-not-include-everything-you-know": "4.5 Identify Information Gaps and Exclusions",
+  "9-choose-structures-for-different-content-formats": "5.3 Adapt the Outline to Different Content Formats",
+  "10-visuals-tables-and-supporting-components": "6.5 Plan Visuals and Supporting Components",
+  "11-review-the-outline-before-drafting": "11. Content Outline Review Checklist",
+  "12-handoff-from-outline-to-drafting": "11.2 Prepare the Outline for Drafting",
+  "13-worked-example": "8. SEO Content Outline Example",
+  "14-common-outlining-mistakes": "10. Common Content Outlining Mistakes",
+  "15-cross-domain-ownership-boundaries": "12. How Content Outlining Connects to Other SEO Disciplines",
+  "key-takeaways": "Summary",
+  "related-topics": "Related Chapters"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 08.5 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Preserve pre-SP-026 Arc 06 and Chapter 06 fragments in rendered HTML.
 // Raw Markdown anchor tags are not emitted by remark-rehype.
 if(r.id==='domain:06'){
