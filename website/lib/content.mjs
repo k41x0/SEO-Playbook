@@ -614,6 +614,33 @@ if(r.id==='topic:10.4'){
  }
 }
 
+// Preserve Chapter 10.5 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:10.5'){
+ const aliases={
+  "1-what-a-sitemap-can-and-cannot-do": "1. What Is an XML Sitemap in SEO?",
+  "2-decide-which-urls-belong-in-the-sitemap": "2. Which URLs Should Be Included in an XML Sitemap?",
+  "3-xml-sitemap-structure": "3. XML Sitemap Structure, Syntax, and Examples",
+  "4-the-meaning-of-lastmod-changefreq-and-priority": "4. Understanding Lastmod, Changefreq, and Priority",
+  "lastmod-report-real-page-changes": "4.1 How to Use Lastmod Correctly",
+  "changefreq-and-priority-protocol-fields-are-not-universal-controls": "4.3 Why Google Ignores Changefreq and Priority",
+  "5-splitting-large-inventories-and-using-sitemap-indexes": "5. Sitemap Indexes and Large Website Management",
+  "6-generate-from-a-controlled-url-source": "6. How to Create and Generate an XML Sitemap",
+  "7-publish-discover-and-submit": "7. How to Submit an XML Sitemap to Search Engines",
+  "8-validation-and-ongoing-maintenance": "8. How to Validate and Troubleshoot XML Sitemaps",
+  "file-and-protocol-validation": "8.1 XML and Protocol Validation",
+  "url-inventory-validation": "8.2 URL Inventory and Canonical Validation",
+  "search-console-diagnostics": "8.3 Understanding the Search Console Sitemaps Report",
+  "9-common-implementation-failures": "8.4 Diagnosing Common Sitemap Errors",
+  "10-practical-implementation-workflow": "9. Practical XML Sitemap Optimization Checklist",
+  "related-topics": "Related Chapters"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 10.5 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Retain Chapter 08.1's reorganized heading fragments; the Arc 08 title alias is handled above.
 // Raw Markdown HTML anchors are discarded by remark-rehype.
 if(r.id==='topic:08.1'){

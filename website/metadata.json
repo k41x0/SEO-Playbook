@@ -429,7 +429,7 @@
   },
   "topic:10.5": {
     "title": "XML Sitemaps for SEO: Creation & Validation | k41",
-    "description": "Learn how to create, generate, submit, and validate XML sitemaps, manage sitemap indexes, and support URL discovery with accurate metadata."
+    "description": "Learn how to create, submit, and validate XML sitemaps, manage sitemap indexes, use lastmod correctly, and troubleshoot URL discovery issues."
   },
   "topic:10.6": {
     "title": "Indexability, Canonical Tags & Duplicate URLs | k41",
