@@ -590,6 +590,30 @@ if(r.id==='topic:10.3'){
  }
 }
 
+// Preserve Chapter 10.4 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:10.4'){
+ const aliases={
+  "1-what-robotstxt-controlsand-what-it-does-not": "1. What Is Robots.txt in SEO?",
+  "2-file-location-origin-and-scope": "2.1 File Location and Origin Scope",
+  "3-file-structure-and-core-records": "3. Robots.txt Syntax and Directives",
+  "group-boundaries-matter": "3.1 User-Agent Groups",
+  "4-path-matching-specificity-and-wildcards": "4. How Robots.txt Rules Match URLs",
+  "query-strings-and-url-encoding": "4.4 Query Strings and URL Encoding",
+  "5-crawler-specific-rules-and-directive-support": "3.4 Supported and Unsupported Directives",
+  "6-robotstxt-retrieval-outcomes-and-operational-behavior": "7. HTTP Status Codes, File Limits, and Caching",
+  "7-file-size-encoding-and-caching": "7.3 File Size Limits",
+  "8-robotstxt-and-adjacent-technical-controls": "6. Robots.txt vs. Other Technical SEO Controls",
+  "9-deployment-and-validation-workflow": "9. Practical Robots.txt Optimization Checklist",
+  "10-common-failure-patterns": "8.5 Diagnosing Common Robots.txt Issues",
+  "related-topics": "Related Chapters"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 10.4 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Retain Chapter 08.1's reorganized heading fragments; the Arc 08 title alias is handled above.
 // Raw Markdown HTML anchors are discarded by remark-rehype.
 if(r.id==='topic:08.1'){
