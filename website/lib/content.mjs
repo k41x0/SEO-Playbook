@@ -538,6 +538,33 @@ if(r.id==='topic:10.1'){
  }
 }
 
+// Preserve Chapter 10.2 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:10.2'){
+ const aliases={
+  "1-understand-the-layers-of-website-architecture": "1. What Is Website Architecture for SEO?",
+  "11-conceptual-information-architecture": "1.1 Semantic Information Architecture",
+  "13-navigation-and-crawl-paths": "1.3 Navigation and Crawl Architecture",
+  "21-origin-and-host-boundaries": "2.1 Understanding Hosts and Origins",
+  "22-path-query-and-fragment-are-not-interchangeable": "2.2 URL Paths, Query Parameters, and Fragments",
+  "3-choose-a-host-and-directory-model-deliberately": "3. Subdomains vs. Subdirectories: Choosing a Website Architecture",
+  "4-keep-technical-path-handling-deterministic": "4. How to Design Stable, SEO-Friendly URL Structures",
+  "5-model-query-parameters-intentionally": "5. URL Parameters and Their Impact on SEO",
+  "6-control-faceted-and-combinatorial-url-spaces": "6. Faceted Navigation and Combinatorial URL Spaces",
+  "7-make-routing-deterministic-and-resource-aware": "7. Technical Routing and Resource Delivery",
+  "8-coordinate-url-changes-as-migrations": "8. URL Architecture Changes and Website Migrations",
+  "9-a-practical-architecture-and-url-review": "9. How to Audit Website Architecture and URL Structure",
+  "91-inventory-the-public-resource-space": "9.1 Inventory Public Resources",
+  "96-cross-check-search-facing-url-signals": "9.6 Cross-Check Search-Facing Signals",
+  "10-common-misconceptions": "10. Common Website Architecture and URL Structure Myths",
+  "related-topics": "Related Chapters"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 10.2 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Retain Chapter 08.1's reorganized heading fragments; the Arc 08 title alias is handled above.
 // Raw Markdown HTML anchors are discarded by remark-rehype.
 if(r.id==='topic:08.1'){
