@@ -565,6 +565,31 @@ if(r.id==='topic:10.2'){
  }
 }
 
+// Preserve Chapter 10.3 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:10.3'){
+ const aliases={
+  "1-the-crawl-lifecycle-discovery-is-not-retrieval": "1. What Is Crawlability in SEO?",
+  "2-crawl-capacity-crawl-demand-and-crawl-budget": "2. How Crawl Budget Works",
+  "3-manage-the-url-inventory-before-trying-to-increase-crawling": "3. URL Inventory Management and Crawl Efficiency",
+  "4-crawl-paths-and-technical-accessibility": "4. How to Improve Website Crawlability",
+  "link-and-route-reachability": "4.1 Maintain Crawlable Internal Links",
+  "network-and-host-availability": "5.1 DNS, TLS, CDN, and Network Availability",
+  "response-behavior-and-rate-limiting": "5.2 HTTP Status Codes and Crawl Behavior",
+  "5-rendering-and-resource-dependencies": "6.1 JavaScript and Resource Dependencies",
+  "6-http-caching-and-change-detection": "6.3 Conditional HTTP Requests",
+  "7-diagnose-crawling-problems-with-evidence": "7. How to Diagnose Crawlability Issues",
+  "8-crawl-diagnostics-and-their-limitations": "8. Measuring Crawl Efficiency and Technical Health",
+  "9-a-practical-crawl-management-workflow": "9. Practical Crawl Budget Optimization Checklist",
+  "10-common-misconceptions": "10. Common Crawlability and Crawl Budget Myths",
+  "related-topics": "Related Chapters"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 10.3 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Retain Chapter 08.1's reorganized heading fragments; the Arc 08 title alias is handled above.
 // Raw Markdown HTML anchors are discarded by remark-rehype.
 if(r.id==='topic:08.1'){
