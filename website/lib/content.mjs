@@ -401,6 +401,50 @@ if(r.id==='topic:09.8'){
  }
 }
 
+// Preserve Chapter 09.9 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:09.9'){
+ const aliases={
+  "11-the-translation-problem": "1.1 Knowledge Models, Website IA, and Implementation",
+  "12-what-makes-it-semantic": "1.2 What Makes Information Architecture Semantic?",
+  "2-start-with-people-and-information-needs": "2.1 Start with People and Information Needs",
+  "3-translate-the-model-into-website-structures": "2. How Semantic Information Architecture Works",
+  "31-concept-groups--content-groups": "2.2 Translate Knowledge into Information Structures",
+  "32-concepts-and-information-needs--page-roles": "5.1 Give Every Page an Information Responsibility",
+  "33-relationships--navigation-and-contextual-pathways": "2.3 Turn Relationships into Useful Pathways",
+  "4-choose-an-information-organization-model": "4. Types of Website Information Architecture",
+  "41-hierarchical-structure": "4.1 Hierarchical Information Architecture",
+  "42-sequential-structure": "4.2 Sequential Information Architecture",
+  "43-database-or-faceted-structure": "4.3 Faceted or Database Information Architecture",
+  "44-networked-or-cross-linked-structure": "4.4 Networked Information Architecture",
+  "5-define-page-boundaries-and-content-ownership": "5. How to Define Page Roles and Content Boundaries",
+  "51-one-concept-does-not-always-equal-one-page": "5.2 Decide Between a Separate Page and a Section",
+  "52-one-page-can-cover-multiple-concepts": "5.2 Decide Between a Separate Page and a Section",
+  "6-labels-taxonomy-and-metadata": "6. Taxonomy, Navigation, Labels, and Metadata",
+  "61-label-design": "6.1 Design Labels Around Meaning",
+  "62-taxonomy-versus-navigation": "6.2 Taxonomy vs. Navigation",
+  "63-metadata": "6.3 Define Conceptual Metadata",
+  "7-translate-architecture-into-a-page-and-content-model": "7.7 Document the Website Information Architecture",
+  "8-a-practical-semantic-ia-workflow": "7. How to Design Semantic Information Architecture",
+  "9-example-bicycle-braking-website-architecture": "8. Semantic Information Architecture: A Practical Example",
+  "10-quality-checks-for-semantic-information-architecture": "9. How to Validate Website Information Architecture",
+  "model-alignment": "9.1 Model Alignment",
+  "user-and-task-alignment": "9.2 User and Task Alignment",
+  "page-boundaries-and-ownership": "9.3 Page Boundaries and Ownership",
+  "structural-coherence": "9.4 Structural Coherence",
+  "delivery-readiness": "9.5 Delivery Readiness",
+  "11-common-mistakes": "10. Common Semantic Information Architecture Mistakes",
+  "12-boundaries-with-adjacent-topics": "11. Semantic IA vs. Technical Website Architecture",
+  "13-key-takeaways": "Summary",
+  "related-topics": "Related Chapters",
+  "key-takeaways": "Summary"
+ };
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 09.9 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Retain Chapter 08.1's reorganized heading fragments; the Arc 08 title alias is handled above.
 // Raw Markdown HTML anchors are discarded by remark-rehype.
 if(r.id==='topic:08.1'){
