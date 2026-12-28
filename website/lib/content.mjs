@@ -357,6 +357,50 @@ if(r.id==='topic:09.7'){
  }
 }
 
+// Preserve Chapter 09.8 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:09.8'){
+ const aliases={
+  "1-what-is-topical-coverage": "1. What Is Topical Coverage in SEO?",
+  "2-coverage-is-relative-to-scope": "1.2 Why Completeness Depends on Scope",
+  "3-what-must-be-covered": "2. How Topical Coverage Works",
+  "4-coverage-gaps-redundancy-and-noise": "3. Types of Topical Coverage Gaps",
+  "41-missing-concept": "3.1 Missing Concepts and Relationships",
+  "42-missing-relationship": "3.1 Missing Concepts and Relationships",
+  "43-missing-attribute-or-distinction": "3.2 Missing Attributes and Context",
+  "44-granularity-mismatch": "3.3 Redundancy and Granularity Mismatches",
+  "45-redundant-representation": "3.3 Redundancy and Granularity Mismatches",
+  "46-irrelevant-or-out-of-scope-concept": "3.4 Unsupported, Conflicting, and Irrelevant Knowledge",
+  "47-unsupported-or-uncertain-concept": "3.4 Unsupported, Conflicting, and Irrelevant Knowledge",
+  "48-contradiction-or-inconsistent-meaning": "3.4 Unsupported, Conflicting, and Irrelevant Knowledge",
+  "5-information-requirements-and-competency-questions": "6. How to Define Coverage Requirements",
+  "6-evidence-sources-for-coverage-assessment": "6.3 Evidence Sources",
+  "7-a-practical-topical-coverage-workflow": "7. How to Evaluate Topical Coverage",
+  "step-1--freeze-the-evaluation-scope": "7.1 Define the Evaluation Scope",
+  "step-2--define-representative-information-requirements": "7.2 Specify Information Requirements",
+  "step-3--build-a-coverage-matrix": "7.3 Map the Required Knowledge",
+  "step-4--inspect-each-coverage-layer": "7.4 Inspect the Existing Model",
+  "step-5--compare-with-independent-evidence": "7.4 Inspect the Existing Model",
+  "step-6--classify-every-finding": "7.5 Classify Coverage Findings",
+  "step-7--prioritize-by-relevance-and-consequence": "7.6 Prioritize Meaningful Gaps",
+  "step-8--revise-the-model-and-preserve-provenance": "7.7 Revise and Retest the Model",
+  "step-9--re-test-the-requirements": "7.7 Revise and Retest the Model",
+  "step-10--produce-a-coverage-assessment": "7.8 Document the Assessment",
+  "8-how-to-judge-coverage-without-fake-precision": "9. How to Measure Semantic Completeness",
+  "9-topical-coverage-is-not-content-or-keyword-coverage": "4. Topical Coverage vs. Keyword and Content Coverage",
+  "10-example-coverage-review-of-a-bicycle-braking-model": "8. Topical Coverage Matrix: A Practical Example",
+  "11-common-mistakes": "10. Common Topical Coverage Mistakes",
+  "12-boundaries-with-adjacent-topics": "11. From Topical Coverage to Website Architecture",
+  "13-key-takeaways": "Summary",
+  "key-takeaways": "Summary",
+  "related-topics": "Related Chapters"
+ };
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 09.8 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Retain Chapter 08.1's reorganized heading fragments; the Arc 08 title alias is handled above.
 // Raw Markdown HTML anchors are discarded by remark-rehype.
 if(r.id==='topic:08.1'){
