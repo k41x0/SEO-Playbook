@@ -445,6 +445,57 @@ if(r.id==='topic:09.9'){
  }
 }
 
+// Preserve Chapter 09.10 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:09.10'){
+ const aliases={
+   "1-what-does-semantic-model-validation-mean": "1. What Is Semantic Model Governance?",
+   "11-validation-is-not-the-same-as-truth": "1.2 Validation Is Not the Same as Truth",
+   "2-what-must-be-validated": "4. What Should a Semantic Model Validate?",
+   "21-entity-identity-and-boundaries": "4.1 Entity Identity and Attributes",
+   "22-attribute-and-relationship-integrity": "4.2 Relationship Integrity",
+   "23-schema-taxonomy-and-vocabulary-consistency": "4.3 Ontology, Taxonomy, and Vocabulary Consistency",
+   "24-provenance-evidence-and-assertion-status": "4.4 Assertion Status and Evidence",
+   "25-scope-and-model-boundaries": "4.5 Model Scope and Boundaries",
+   "26-alignment-between-semantic-model-and-website-architecture": "4.6 Model-to-Website Alignment",
+   "3-validation-methods-choose-the-right-tool-for-the-question": "5. Semantic Model Validation Methods",
+   "31-manual-and-expert-review": "5.1 Manual and Expert Review",
+   "32-rule-based-and-structural-validation": "5.2 SHACL and Rule-Based Validation",
+   "33-ontology-reasoning-and-consistency-checks": "5.3 OWL Reasoning and Consistency Checks",
+   "34-competency-questions-and-scenario-testing": "5.4 Competency Questions and Scenario Testing",
+   "35-website-architecture-review": "5.5 Website Architecture Review",
+   "4-build-a-validation-framework": "6. How to Build a Semantic Model Validation Framework",
+   "41-define-the-validation-contract": "6.1 Define the Validation Contract",
+   "42-use-severity-based-on-consequence": "6.2 Severity and Acceptance Criteria",
+   "43-record-validation-outcomes": "6.3 Validation Reports and Exceptions",
+   "5-semantic-model-governance": "7. Semantic Model Ownership and Governance",
+   "51-define-roles-and-decision-rights": "7.1 Roles and Decision Rights",
+   "52-establish-decision-policies": "7.2 Decision and Approval Policies",
+   "53-maintain-provenance-and-decision-history": "7.3 Provenance and Decision History",
+   "6-versioning-and-change-management": "8. Semantic Model Versioning and Change Management",
+   "61-what-should-trigger-a-new-version": "8.1 When Should the Model Version Change?",
+   "62-a-practical-versioning-convention": "8.2 Version Policies and Compatibility",
+   "63-change-request-workflow": "8.3 Change Requests and Release Workflow",
+   "64-deprecation-is-not-deletion": "8.4 Deprecation and Migration",
+   "7-monitor-change-and-define-review-triggers": "9. How to Maintain a Semantic Model",
+   "71-scheduled-review": "9.1 Scheduled Review",
+   "72-event-based-review-triggers": "9.2 Event-Based Review Triggers",
+   "73-maintenance-backlog": "9.3 Maintenance Backlog and Resolution",
+   "8-align-model-changes-with-website-architecture": "10. Maintaining Website Information Architecture Alignment",
+   "9-practical-end-to-end-governance-workflow": "8.3 Change Requests and Release Workflow",
+   "10-example-maintaining-a-bicycle-braking-knowledge-model": "11. Semantic Model Governance: A Practical Example",
+   "11-common-governance-failures": "12. Common Semantic Model Governance Mistakes",
+   "12-boundaries-with-adjacent-topics": "10.2 Preserve Specialist Ownership",
+   "13-key-takeaways": "Summary",
+   "related-topics": "Related Chapters",
+   "key-takeaways": "Summary"
+ };
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 09.10 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Retain Chapter 08.1's reorganized heading fragments; the Arc 08 title alias is handled above.
 // Raw Markdown HTML anchors are discarded by remark-rehype.
 if(r.id==='topic:08.1'){
