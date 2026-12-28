@@ -57,7 +57,7 @@ test('public groups cover actual domain inventory exactly, ambiguous mappings fa
  const incomplete=load('<h3>Group A — Example</h3><p><a href="'+url(children[0])+'">Only one</a></p>',null,false);
  assert.equal(groupTopics(incomplete,children)[0].label,null);assert.equal(groupTopics(incomplete,children)[0].items.length,children.length);
 });
-for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='domain:02'),rows.find(t=>t.id==='domain:03'),rows.find(t=>t.id==='domain:04'),rows.find(t=>t.id==='domain:05'),rows.find(t=>t.id==='domain:06'),rows.find(t=>t.id==='topic:01.1'),rows.find(t=>t.id==='topic:01.2'),rows.find(t=>t.id==='topic:01.3'),...rows.filter(t=>t.id.startsWith('topic:06.')),domain,...children,rows.find(t=>t.id==='domain:09')]){
+for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='domain:02'),rows.find(t=>t.id==='domain:03'),rows.find(t=>t.id==='domain:04'),rows.find(t=>t.id==='domain:05'),rows.find(t=>t.id==='domain:06'),rows.find(t=>t.id==='topic:01.1'),rows.find(t=>t.id==='topic:01.2'),rows.find(t=>t.id==='topic:01.3'),...rows.filter(t=>t.id.startsWith('topic:06.')),domain,...children,rows.find(t=>t.id==='domain:09'),rows.find(t=>t.id==='domain:10')]){
  test('presentation preserves authored nodes, anchors and metadata: '+r.id,async()=>{
   const {metadata}=loadMetadata(rows),groups=new Map([[domain.id,groupTopics(await renderContent(domain),children)]]);
   const content=await renderContent(r),original=content.html(),$=load(page(r,content,metadata[r.id].description,metadata[r.id].title,groups));
@@ -177,12 +177,12 @@ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='do
     assert.equal(panel.find('a.arc-explorer-open').attr('href'),url(arc));
    }
   }
-  if(['domain:01','domain:02','domain:03','domain:04','domain:05','domain:06','domain:07','domain:08','domain:09'].includes(r.id)){
-   const isArc01=r.id==='domain:01',isArc02=r.id==='domain:02',isArc04=r.id==='domain:04',isArc05=r.id==='domain:05',isArc06=r.id==='domain:06',isArc07=r.id==='domain:07',isArc08=r.id==='domain:08',isArc09=r.id==='domain:09',count=isArc01?5:isArc05?9:isArc06?11:(isArc07||isArc08||isArc09)?10:r.id==='domain:03'?13:12;
+  if(['domain:01','domain:02','domain:03','domain:04','domain:05','domain:06','domain:07','domain:08','domain:09','domain:10'].includes(r.id)){
+   const isArc01=r.id==='domain:01',isArc02=r.id==='domain:02',isArc04=r.id==='domain:04',isArc05=r.id==='domain:05',isArc06=r.id==='domain:06',isArc07=r.id==='domain:07',isArc08=r.id==='domain:08',isArc09=r.id==='domain:09',isArc10=r.id==='domain:10',count=isArc10?13:isArc01?5:isArc05?9:isArc06?11:(isArc07||isArc08||isArc09)?10:r.id==='domain:03'?13:12;
    assert.equal($('main h1').text(),metadata[r.id].title);
-   assert.equal(r.title,isArc01?'Arc 01 — SEO Fundamentals':isArc02?'Arc 02 — Search Engine Fundamentals':isArc04?'Arc 04 — Information Retrieval':isArc05?'Arc 05 — Keyword & Search Intent':isArc06?'Arc 06 — SERP & Search Features':isArc09?'Arc 09 — Semantic SEO':isArc08?'Arc 08 — Content SEO':isArc07?'Arc 07 — On-Page SEO':'Arc 03 — Search Engine Algorithms');
+   assert.equal(r.title,isArc01?'Arc 01 — SEO Fundamentals':isArc02?'Arc 02 — Search Engine Fundamentals':isArc04?'Arc 04 — Information Retrieval':isArc05?'Arc 05 — Keyword & Search Intent':isArc06?'Arc 06 — SERP & Search Features':isArc10?'Arc 10 — Technical SEO':isArc09?'Arc 09 — Semantic SEO':isArc08?'Arc 08 — Content SEO':isArc07?'Arc 07 — On-Page SEO':'Arc 03 — Search Engine Algorithms');
    assert.equal($('nav.breadcrumbs [aria-current=page]').text(),r.title);
-   assert.equal($('head title').text(),isArc01?'SEO Fundamentals: Understand Before You Optimize | k41':isArc02?'Search Engine Fundamentals: How Search Works | k41':isArc04?'Information Retrieval: How Information Is Found | k41':isArc05?'Keyword Research & Search Intent: Beyond Search Volume | k41':isArc06?'SERP Features: Beyond the Ten Blue Links | k41':isArc09?'Semantic SEO: Model Meaning, Not Just Keywords | k41':isArc08?'Content SEO: Beyond Keywords and Word Counts | k41':isArc07?'On-Page SEO: Beyond the Keyword Checklist | k41':'Search Engine Algorithms: How Search Ranking Works | k41');
+   assert.equal($('head title').text(),isArc01?'SEO Fundamentals: Understand Before You Optimize | k41':isArc02?'Search Engine Fundamentals: How Search Works | k41':isArc04?'Information Retrieval: How Information Is Found | k41':isArc05?'Keyword Research & Search Intent: Beyond Search Volume | k41':isArc06?'SERP Features: Beyond the Ten Blue Links | k41':isArc10?"Technical SEO: Build for Crawling, Indexing & Performance | k41":isArc09?'Semantic SEO: Model Meaning, Not Just Keywords | k41':isArc08?'Content SEO: Beyond Keywords and Word Counts | k41':isArc07?'On-Page SEO: Beyond the Keyword Checklist | k41':'Search Engine Algorithms: How Search Ranking Works | k41');
    assert.equal(authored.length,1);
    assert.equal($('[data-generated-navigation="1"]').length,0);
    assert.equal(authored.attr('id'),'knowledge-discovery');
@@ -213,6 +213,9 @@ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='do
     assert.equal($('.knowledge-content h2').map((_,e)=>$(e).text()).get().join('|'),'Understand What People Search For—and Why|Knowledge Architecture|How Keyword Research Connects|Beyond Keyword Research');
     for(const card of authored.find('.chapter-index-entry').toArray())assert.equal($(card).children('h3').length,1);
     for(const id of ['domain-purpose','scope-and-ownership','domain-structure','research-principles','development-status','related-domains'])assert.equal($('[id="'+id+'"][data-legacy-anchor="1"]').length,1);
+   }else if(isArc10){
+    assert.equal($('.knowledge-content h2').map((_,e)=>$(e).text()).get().join('|'),'Build a Website Search Engines Can Actually Process|Knowledge Architecture|How Technical SEO Connects|Beyond Technical SEO|References');
+    for(const id of ["language-and-canonical-versions","domain-purpose","scope-and-ownership","what-domain-10-owns","what-domain-10-does-not-own","canonical-boundary-rules","domain-structure","group-a--technical-seo-foundations","group-b--crawling-indexability--url-management","group-c--rendering-mobile--performance","group-d--structured-data-diagnostics--quality-control","cross-domain-integration","technical-seo-working-model","research-and-evidence-principles"])assert.equal($('[id="'+id+'"][data-legacy-anchor="1"]').length,1);
    }else if(isArc09){
     assert.equal($('.knowledge-content h2').map((_,e)=>$(e).text()).get().join('|'),'Understand the Subject Before You Optimize It|Knowledge Architecture|How Semantic SEO Connects|Beyond Semantic SEO');
     for(const card of authored.find('.chapter-index-entry').toArray())assert.equal($(card).children('h3').length,1);
@@ -283,7 +286,7 @@ test('generated discovery ID collision fails closed',()=>{
 });
 
 test('reviewed Arc Chapter discovery fails closed for missing or reordered inventory',async()=>{
- for(const id of ['domain:01','domain:02','domain:03','domain:04','domain:05','domain:06','domain:07','domain:08','domain:09']){
+ for(const id of ['domain:01','domain:02','domain:03','domain:04','domain:05','domain:06','domain:07','domain:08','domain:09','domain:10']){
   const r=rows.find(t=>t.id===id),$=await renderContent(r);
   $('h3 a').first().attr('href',url(topics(r)[1]));
   assert.throws(()=>presentContent(r,$,new Map()),/inventory mismatch/);
@@ -407,7 +410,7 @@ test('Arc hubs never render On this page while Chapters preserve their in-page T
 
 test('Arc and Chapter sidebar keeps current Arc chapters beside independent native All Arcs',async()=>{
  const {metadata}=loadMetadata(rows);
- for(const id of ['domain:01','domain:07','domain:08','domain:09','topic:07.5']){
+ for(const id of ['domain:01','domain:07','domain:08','domain:09','domain:10','topic:07.5']){
   const r=rows.find(x=>x.id===id),parent=r.type==='topic'?rows.find(x=>x.type==='domain'&&x.route===r.parent):r;
   const $=load(page(r,await renderContent(r),metadata[r.id].description,metadata[r.id].title));
   assert.equal($('nav.domain-sidebar').length,1);
@@ -468,5 +471,22 @@ test('Arc 09 Chapter title identity and compatibility',async()=>{
   assert.equal($('head title').text(),metadata[id].title);
   assert.equal($('nav.breadcrumbs [aria-current=page]').text(),r.title);
   assert.equal($('[id="'+alias+'"][data-legacy-anchor="1"]').length,1);
+ }
+});
+
+// Arc 10 Chapter metadata alignment retains canonical labels and former title fragments.
+test('Arc 10 Chapter title identity and compatibility',async()=>{
+ const {metadata}=loadMetadata(rows);
+ const arc=rows.find(r=>r.id==='domain:10');
+ assert.equal(topics(arc).length,13);
+ for(const [id,alias] of Object.entries({"topic:10.1":"101--introduction-to-technical-seo","topic:10.2":"102--website-architecture--url-structure","topic:10.3":"103--crawlability--crawl-management","topic:10.4":"104--robotstxt--crawler-access-control","topic:10.5":"105--xml-sitemaps--url-discovery-support","topic:10.6":"106--indexability-canonicalization--duplicate-url-management","topic:10.7":"107--http-status-codes-redirects--url-migration","topic:10.8":"108--javascript-seo--rendering-optimization","topic:10.9":"109--mobile-seo--responsive-technical-implementation","topic:10.10":"1010--website-performance--core-web-vitals","topic:10.11":"1011--structured-data-implementation--validation","topic:10.12":"1012--server-logs-crawl-diagnostics--technical-monitoring","topic:10.13":"1013--technical-seo-auditing--quality-assurance"})){
+  const r=rows.find(t=>t.id===id),source=await renderContent(r);
+  assert.equal(r.h1,metadata[id].title);
+  assert.match(r.title,/^10\.\d+ — /);
+  assert.equal(source('[id="'+alias+'"][data-legacy-anchor="1"]').length,1);
+  const $=load(page(r,source,metadata[id].description,metadata[id].title,new Map()));
+  assert.equal($('main h1').text(),metadata[id].title);
+  assert.equal($('head title').text(),metadata[id].title);
+  assert.equal($('nav.breadcrumbs [aria-current=page]').text(),r.title);
  }
 });

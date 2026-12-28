@@ -408,60 +408,60 @@
     "description": "Learn how to validate semantic models, check entity and relationship integrity, manage versions, preserve provenance, and maintain website alignment."
   },
   "domain:10": {
-    "title": "Technical SEO | SEO-Playbook",
-    "description": "Explore technical SEO through URL architecture, crawlability, indexing controls, rendering, mobile delivery, performance, structured data, logs, and technical audits."
+    "title": "Technical SEO: Build for Crawling, Indexing & Performance | k41",
+    "description": "Learn technical SEO through website architecture, crawling, indexing, rendering, Core Web Vitals, structured data, monitoring, and technical audits."
   },
   "topic:10.1": {
-    "title": "Introduction to Technical SEO | SEO-Playbook",
-    "description": "Understand technical SEO objectives, responsibilities, infrastructure dependencies, and boundaries with other SEO disciplines."
+    "title": "What Is Technical SEO? Scope, Goals & Workflow | k41",
+    "description": "Understand what technical SEO is, how it works, what publishers can control, and how to build an evidence-driven technical optimization workflow."
   },
   "topic:10.2": {
-    "title": "Website Architecture & URL Structure | SEO-Playbook",
-    "description": "Design stable website and URL architecture around resource identity, routing, hierarchy, and maintainability."
+    "title": "Website Architecture & URL Structure for SEO | k41",
+    "description": "Learn how to design SEO-friendly website architecture, URL structures, routing, parameters, and resource inventories for reliable technical delivery."
   },
   "topic:10.3": {
-    "title": "Crawlability & Crawl Management | SEO-Playbook",
-    "description": "Evaluate crawlability, resource discovery, crawl paths, and technical barriers to search-engine access."
+    "title": "Crawlability & Crawl Budget Optimization | k41",
+    "description": "Understand crawlability, crawl budget, URL discovery, server availability, and how to diagnose technical barriers to search engine crawling."
   },
   "topic:10.4": {
-    "title": "Robots.txt & Crawler Access Control | SEO-Playbook",
-    "description": "Understand robots.txt and robots directives, their scope, limitations, and implementation considerations."
+    "title": "Robots.txt for SEO: Rules, Examples & Validation | k41",
+    "description": "Learn how robots.txt works, configure crawler access rules, understand allow and disallow directives, and validate implementations without indexing mistakes."
   },
   "topic:10.5": {
-    "title": "XML Sitemaps & URL Discovery Support | SEO-Playbook",
-    "description": "Design and validate XML sitemaps around eligible canonical URLs, discovery, and accurate modification information."
+    "title": "XML Sitemaps for SEO: Creation & Validation | k41",
+    "description": "Learn how to create, generate, submit, and validate XML sitemaps, manage sitemap indexes, and support URL discovery with accurate metadata."
   },
   "topic:10.6": {
-    "title": "Indexability, Canonicalization & Duplicate URL Management | SEO-Playbook",
-    "description": "Evaluate indexability, canonical signals, duplicate resources, and conflicting indexing directives."
+    "title": "Indexability, Canonical Tags & Duplicate URLs | k41",
+    "description": "Learn how indexability, noindex directives, canonical tags, and duplicate URL management work, and diagnose conflicting indexing and canonical signals."
   },
   "topic:10.7": {
-    "title": "HTTP Status Codes, Redirects & URL Migration | SEO-Playbook",
-    "description": "Understand HTTP status codes, redirects, URL migrations, and technical verification of resource transitions."
+    "title": "HTTP Status Codes, SEO Redirects & URL Migration | k41",
+    "description": "Understand HTTP status codes, 301 and 302 redirects, soft 404 errors, and how to plan, implement, and validate SEO-friendly URL migrations."
   },
   "topic:10.8": {
-    "title": "JavaScript SEO & Rendering Optimization | SEO-Playbook",
-    "description": "Explore JavaScript rendering, initial HTML, resource dependencies, and search-engine access to rendered content."
+    "title": "JavaScript SEO: SSR, CSR & Rendering Optimization | k41",
+    "description": "Understand JavaScript SEO, rendering architectures, crawlable navigation, initial HTML, and how to diagnose search engine rendering problems."
   },
   "topic:10.9": {
-    "title": "Mobile SEO & Responsive Technical Implementation | SEO-Playbook",
-    "description": "Evaluate mobile delivery, responsive implementation, mobile-first indexing considerations, and content parity."
+    "title": "Mobile SEO: Mobile-First Indexing & Responsive Design | k41",
+    "description": "Learn how mobile-first indexing, responsive design, content parity, and mobile resource delivery affect website accessibility and technical SEO."
   },
   "topic:10.10": {
-    "title": "Website Performance & Core Web Vitals | SEO-Playbook",
-    "description": "Understand web performance, Core Web Vitals, measurement methods, and technical optimization trade-offs."
+    "title": "Core Web Vitals: Optimize LCP, INP & CLS | k41",
+    "description": "Learn how to measure and optimize Core Web Vitals, diagnose LCP, INP, and CLS issues, and distinguish field data from lab performance measurements."
   },
   "topic:10.11": {
-    "title": "Structured Data Implementation & Validation | SEO-Playbook",
-    "description": "Implement and validate structured data that accurately represents visible content and applicable search feature requirements."
+    "title": "Structured Data SEO: Schema Markup & Validation | k41",
+    "description": "Learn how to implement Schema.org markup using JSON-LD, Microdata, or RDFa, validate structured data, and maintain consistency with visible content."
   },
   "topic:10.12": {
-    "title": "Server Logs, Crawl Diagnostics & Technical Monitoring | SEO-Playbook",
-    "description": "Analyze server logs to investigate crawler activity, response patterns, and technical search-access issues."
+    "title": "SEO Log File Analysis & Crawl Diagnostics | k41",
+    "description": "Learn how to analyze server logs, verify crawler traffic, diagnose crawl errors, and monitor technical SEO issues using reliable request evidence."
   },
   "topic:10.13": {
-    "title": "Technical SEO Auditing & Quality Assurance | SEO-Playbook",
-    "description": "Conduct technical SEO audits using evidence, reproducible checks, prioritized remediation, and verification."
+    "title": "Technical SEO Audit: Checklist & Quality Assurance | k41",
+    "description": "Learn how to conduct a technical SEO audit, identify and prioritize issues, establish release checks, and verify fixes through evidence-driven QA."
   },
   "domain:11": {
     "title": "Internal Linking | SEO-Playbook",

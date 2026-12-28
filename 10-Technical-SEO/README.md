@@ -1,135 +1,180 @@
-# Domain 10 — Technical SEO
+# Technical SEO: Build for Crawling, Indexing & Performance | k41
 
-## Language and Canonical Versions
+## Build a Website Search Engines Can Actually Process
 
-English is the sole publication language of SEO-Playbook. Each topic has one canonical English document; parallel language editions are not maintained.
+Great content means very little if your website cannot reliably deliver it. A page can have excellent writing, perfectly optimized metadata, and a carefully designed semantic architecture—and still fail at the technical layer.
 
-## Domain Purpose
+**Technical SEO is the engineering and operational discipline of making website resources reliably accessible, retrievable, renderable, and technically understandable to users and search systems.** [Technical SEO fundamentals](10.1-Introduction-to-Technical-SEO.md) explains this working definition and its boundaries.
 
-Domain 10 documents the technical implementation and operational conditions that affect how websites are delivered, accessed, crawled, rendered, consolidated, and technically evaluated by search systems.
+It connects website architecture, URL management, crawler access, indexing controls, rendering, mobile delivery, performance, structured data, and technical quality assurance.
 
-Its canonical focus is **website-side technical delivery and validation**: site architecture, URL handling, crawler controls, indexability directives, HTTP behavior, rendering, mobile delivery, performance, structured data, technical monitoring, and quality assurance.
+A valid sitemap does not guarantee indexing. [1] A perfect Lighthouse score does not guarantee rankings. And installing an SEO plugin does not make your infrastructure technically competent.
 
-Technical SEO is not a ranking-factor checklist or a promise that a technically valid page will be indexed or rank. Technical correctness creates reliable conditions for access and processing; search systems retain independent discovery, selection, indexing, and ranking decisions.
+Technical SEO is about building reliable systems, diagnosing failures with evidence, and understanding the difference between what you can control and what search engines decide independently. [2]
 
-## Scope and Ownership
+**Build for access. Engineer for reliability. Validate with evidence.**
 
-### What Domain 10 owns
+## Knowledge Architecture
 
-- Website-side technical architecture and URL implementation.
-- Crawl accessibility, crawl management, and site-side crawl diagnostics.
-- robots.txt and crawler access-control implementation.
-- XML sitemap generation, submission, and maintenance.
-- Indexability directives, canonical implementation, and duplicate URL controls.
-- HTTP response behavior, redirects, and URL/site migrations.
-- JavaScript-dependent content delivery and rendering diagnostics.
-- Mobile delivery and responsive technical implementation.
-- Website performance diagnostics and Core Web Vitals optimization.
-- Technical structured-data implementation and validation.
-- Server-log analysis, technical monitoring, and crawl diagnostics.
-- Technical SEO audits, issue prioritization, QA, and regression testing.
+Explore thirteen connected Chapters, from technical SEO fundamentals and URL architecture to crawler access, rendering, performance, monitoring, and engineering quality assurance.
 
-### What Domain 10 does not own
+### [Chapter 10.1 — Introduction to Technical SEO](10.1-Introduction-to-Technical-SEO.md)
 
-| Related domain | Canonical ownership | Boundary with Domain 10 |
-|---|---|---|
-| [02 — Search Engine Fundamentals](../02-Search-Engine-Fundamentals/README.md) | Search-engine architecture and provider-side crawling, rendering, indexing, retrieval, and serving | Domain 02 explains search systems; Domain 10 implements and diagnoses website-side conditions. |
-| [03 — Search Engine Algorithms](../03-Search-Engine-Algorithms/README.md) | Ranking systems, signals, relevance, quality systems, and ranking evaluation | Technical recommendations are not confirmed ranking weights or guarantees. |
-| [04 — Information Retrieval](../04-Information-Retrieval/README.md) | Retrieval theory, document representation, indexing structures, and evaluation | Domain 10 covers web delivery and site controls, not retrieval models or search-index internals. |
-| [05 — Keyword & Search Intent](../05-Keyword-and-Search-Intent/README.md) | Keyword research, intent inference, clustering, prioritization, and query-to-page mapping | Domain 10 does not own query research or content targeting. |
-| [06 — SERP & Search Features](../06-SERP-and-Search-Features/README.md) | Search result presentation, rich-result formats, and feature behavior | Domain 10 implements structured data; Domain 06 owns search appearance and feature behavior. |
-| [07 — On-Page SEO](../07-On-Page-SEO/README.md) | Page-level authoring, HTML elements, titles, descriptions, headings, image context, and semantic HTML | Domain 07 owns authored page elements; Domain 10 owns site-wide delivery, resource loading, crawl controls, canonicalization, and technical performance. |
-| [08 — Content SEO](../08-Content-SEO/README.md) | Editorial strategy, production, QA, revision, and content lifecycle | Domain 10 covers technical publication and delivery, not editorial decisions or content quality. |
-| [09 — Semantic SEO](../09-Semantic-SEO/README.md) | Entity/concept models, semantic relationships, topical models, and semantic information architecture | Domain 09 defines meaning and models; Domain 10 implements technical representations such as structured data. |
-| Domain 11 — Internal Linking | Internal-link architecture, linking strategy, anchor text, and implementation | Domain 11 owns hyperlink strategy; Domain 10 may diagnose technical accessibility of links and paths. |
-| Domain 13 — International & Local SEO | International, language, regional, and local SEO strategy | Domain 13 owns market/language decisions; Domain 10 may explain bounded implementation such as locale delivery and hreflang. |
-| [Domain 14 — SEO Analytics](../14-SEO-Analytics/README.md) | Organic performance measurement, analysis, and reporting | Domain 10 owns technical diagnostics and monitoring; Domain 14 owns organic outcomes and attribution. |
+**What does technical SEO actually control?**
 
-### Canonical Boundary Rules
+Understand technical SEO, its engineering responsibilities, operational lifecycle, and the distinction between technical eligibility and search performance.
 
-1. Search-engine behavior is not website implementation.
-2. Crawlability is not indexability.
-3. robots.txt is not an indexing directive or security boundary.
-4. A sitemap is a discovery hint, not an indexing command.
-5. Canonicalization is not a substitute for coherent URL architecture.
-6. Technical rendering is not content strategy.
-7. Structured data is an implementation layer: Domain 09 owns meaning, Domain 10 owns deployment, and Domain 06 owns search appearance.
-8. Performance metrics are not ranking guarantees.
-9. Technical monitoring is not organic analytics.
-10. A passing audit is scoped; state URLs, templates, environments, tools, sampling, date, criteria, and limitations.
+You can control how your website works. You cannot control what a search engine decides to do with it.
 
-## Domain Structure
+### [Chapter 10.2 — Website Architecture & URL Structure](10.2-Website-Architecture-and-URL-Structure.md)
 
-### Group A — Technical SEO Foundations
+**Does your website have a coherent architecture or just a collection of URLs?**
 
-| Topic | Title | Canonical scope |
-|---|---|---|
-| 10.1 | [Introduction to Technical SEO](10.1-Introduction-to-Technical-SEO.md) | Technical SEO concerns the technical conditions under which a website is delivered and made available to users and automated systems. It connects web engineering decisions with search accessibility without claiming control over a search engine's independent processing or ranking decisions. |
-| 10.2 | [Website Architecture & URL Structure](10.2-Website-Architecture-and-URL-Structure.md) | Website architecture and URL structure define how resources are organized and addressed at the technical layer. They influence maintainability, consistent delivery, URL discovery, and management of large or parameterized URL inventories. |
+Learn how resource identity, hosts, routes, paths, query parameters, and URL inventories determine technical website behavior.
 
-### Group B — Crawling, Indexability & URL Management
+A clean-looking URL does not automatically mean clean architecture.
 
-| Topic | Title | Canonical scope |
-|---|---|---|
-| 10.3 | [Crawlability & Crawl Management](10.3-Crawlability-and-Crawl-Management.md) | Crawlability describes whether a crawler can discover and retrieve a resource under the site's technical configuration and the crawler's own policies, capacity, and scheduling. It does not guarantee that a URL will be crawled on a particular schedule. |
-| 10.4 | [Robots.txt & Crawler Access Control](10.4-Robots-txt-and-Crawler-Access-Control.md) | robots.txt is a plain-text file implementing the Robots Exclusion Protocol (REP). It communicates crawler access rules for matching URL paths; it is not authentication, authorization, or a reliable mechanism for keeping private resources out of public indexes. |
-| 10.5 | [XML Sitemaps & URL Discovery Support](10.5-XML-Sitemaps-and-URL-Discovery-Support.md) | An XML sitemap is a machine-readable inventory of URLs that a site makes available to search engines. It can support discovery and provide metadata, but it does not command a search engine to crawl, index, or display every listed URL. |
-| 10.6 | [Indexability, Canonicalization & Duplicate URL Management](10.6-Indexability-Canonicalization-and-Duplicate-URL-Management.md) | Indexability is the set of conditions under which a search engine can consider a resource for inclusion in its index. Site operators can provide directives and canonical hints, but search engines make their own indexing and canonical-selection decisions. |
-| 10.7 | [HTTP Status Codes, Redirects & URL Migration](10.7-HTTP-Status-Codes-Redirects-and-URL-Migration.md) | HTTP status codes communicate the outcome of a request. Redirects tell clients that further action is required, while error and success responses have distinct protocol meanings. Technical SEO depends on returning responses that accurately represent resource state. |
+### [Chapter 10.3 — Crawlability & Crawl Management](10.3-Crawlability-and-Crawl-Management.md)
 
-### Group C — Rendering, Mobile & Performance
+**Can search engines actually discover and retrieve your pages?**
 
-| Topic | Title | Canonical scope |
-|---|---|---|
-| 10.8 | [JavaScript SEO & Rendering Optimization](10.8-JavaScript-SEO-and-Rendering-Optimization.md) | JavaScript SEO examines whether important page content, metadata, and navigable links are available in the representations that browsers and search crawlers can process. It is a delivery and rendering problem, not a blanket argument for or against JavaScript frameworks. |
-| 10.9 | [Mobile SEO & Responsive Technical Implementation](10.9-Mobile-SEO-and-Responsive-Technical-Implementation.md) | Mobile technical SEO concerns whether the mobile experience exposes the content, metadata, resources, and functionality required by users and search systems. It includes responsive behavior and the technical implications of serving different representations to different devices. |
-| 10.10 | [Website Performance & Core Web Vitals](10.10-Website-Performance-and-Core-Web-Vitals.md) | Website performance work measures and improves how quickly and reliably a page responds and renders for users. Core Web Vitals are field-oriented user-experience metrics; they are not a complete performance model and should not be treated as a deterministic ranking formula. |
+Understand crawlability, crawl capacity, crawl demand, resource dependencies, server availability, and evidence-driven crawl management.
 
-### Group D — Structured Data, Diagnostics & Quality Control
+More crawling does not automatically mean better crawling.
 
-| Topic | Title | Canonical scope |
-|---|---|---|
-| 10.11 | [Structured Data Implementation & Validation](10.11-Structured-Data-Implementation-and-Validation.md) | Structured data is a machine-readable representation of information associated with a page or resource. This topic covers technical implementation and validation. Conceptual meaning and entity modeling belong to Domain 09; visible search features and behavior belong to Domain 06. |
-| 10.12 | [Server Logs, Crawl Diagnostics & Technical Monitoring](10.12-Server-Logs-Crawl-Diagnostics-and-Technical-Monitoring.md) | Server logs record requests handled by a web server or intermediary. Analysis can reveal how crawlers and other clients interact with a site, but log data must be interpreted in the context of infrastructure, caching, proxies, and logging configuration. |
-| 10.13 | [Technical SEO Auditing & Quality Assurance](10.13-Technical-SEO-Auditing-and-Quality-Assurance.md) | A technical SEO audit is a scoped assessment of website implementation and delivery against explicit technical criteria. Quality assurance extends that assessment into release checks, regression prevention, and remediation verification. |
+### [Chapter 10.4 — Robots.txt & Crawler Access Control](10.4-Robots-txt-and-Crawler-Access-Control.md)
 
-## Cross-Domain Integration
+**Are you controlling crawler access or accidentally blocking your own website?**
 
-- Domain 02 → Domain 10: search-system behavior informs publisher-side implementation and diagnostics.
-- Domain 07 ↔ Domain 10: page-level authoring and site-wide delivery are complementary.
-- Domain 09 → Domain 10: semantic models inform structured-data requirements; Domain 10 implements the technical representation.
-- Domain 10 ↔ Domain 11: crawl-path diagnostics inform internal-link work; Domain 11 owns hyperlink strategy.
-- Domain 10 ↔ Domain 13: international/local requirements may need technical implementation; strategy remains in Domain 13.
-- Domain 10 → Domain 14: technical diagnostics provide context; organic measurement and attribution remain in Domain 14.
+Understand the Robots Exclusion Protocol, user-agent groups, path matching, allow and disallow rules, and implementation validation.
 
-## Technical SEO Working Model
+Robots.txt is not authentication, and it is not an indexing directive.
 
-1. Establish the site, URL inventory, templates, environments, and intended indexable resources.
-2. Check server availability, HTTPS, response codes, redirects, and resource delivery.
-3. Check crawler access, robots directives, sitemap coverage, and crawl paths.
-4. Check canonical consistency, duplicate URL variants, and indexability directives.
-5. Inspect rendered output, JavaScript-dependent content, and mobile parity.
-6. Measure field and lab performance using appropriate metrics and representative templates.
-7. Validate structured data against syntax, schema constraints, visible content, and applicable search-feature policies.
-8. Analyze logs and monitoring data, then prioritize and validate remediation.
+### [Chapter 10.5 — XML Sitemaps & URL Discovery Support](10.5-XML-Sitemaps-and-URL-Discovery-Support.md)
 
-This is a diagnostic workflow, not a ranking formula or proof that every step is required for every site.
+**Are you helping search engines discover useful URLs or dumping your entire URL inventory into an XML file?**
 
-## Research and Evidence Principles
+Learn how to select, generate, publish, submit, and validate XML sitemaps using consistent URL policies and meaningful metadata.
 
-Use current official search-engine documentation for engine-specific behavior; standards bodies and protocol specifications for HTTP, HTML, robots exclusion, and sitemap formats; and reproducible tests for observed site behavior. Separate technical validity, accessibility, feature eligibility, indexing outcomes, and ranking outcomes. Record environment, URL sample, device, geography, time window, and measurement source where relevant.
+A sitemap is a discovery hint, not an indexing command.
+
+### [Chapter 10.6 — Indexability, Canonicalization & Duplicate URL Management](10.6-Indexability-Canonicalization-and-Duplicate-URL-Management.md)
+
+**Which URLs should search engines consider for indexing?**
+
+Understand indexing directives, canonical signals, duplicate URL clusters, preferred URL policies, and indexability diagnosis.
+
+Declaring a canonical URL does not force a search engine to select it.
+
+### [Chapter 10.7 — HTTP Status Codes, Redirects & URL Migration](10.7-HTTP-Status-Codes-Redirects-and-URL-Migration.md)
+
+**Does your server communicate what actually happened to a resource?**
+
+Understand HTTP response semantics, permanent and temporary redirects, soft 404 errors, URL migrations, and post-release verification.
+
+Returning a 200 status code does not magically make a missing page exist.
+
+### [Chapter 10.8 — JavaScript SEO & Rendering Optimization](10.8-JavaScript-SEO-and-Rendering-Optimization.md)
+
+**What does your website actually deliver before and after JavaScript executes?**
+
+Compare server-side, client-side, static, and hybrid rendering architectures. Diagnose rendering dependencies, navigation behavior, metadata, and dynamically delivered content.
+
+Your framework is not an SEO strategy. Your delivered output is what matters.
+
+### [Chapter 10.9 — Mobile SEO & Responsive Technical Implementation](10.9-Mobile-SEO-and-Responsive-Technical-Implementation.md)
+
+**Does your mobile website expose the same meaningful content?**
+
+Understand mobile-first indexing, responsive implementation, mobile content parity, resource accessibility, and device-specific technical validation.
+
+Making a desktop layout smaller is not the same as engineering a mobile experience.
+
+### [Chapter 10.10 — Website Performance & Core Web Vitals](10.10-Website-Performance-and-Core-Web-Vitals.md)
+
+**Are you improving the actual user experience or just chasing a performance score?**
+
+Learn how to measure and diagnose loading performance, responsiveness, and visual stability through LCP, INP, CLS, field data, and lab diagnostics.
+
+A green dashboard is evidence of particular measurements, not proof of a flawless website.
+
+### [Chapter 10.11 — Structured Data Implementation & Validation](10.11-Structured-Data-Implementation-and-Validation.md)
+
+**Does your structured data accurately represent what the page contains?**
+
+Understand structured-data vocabularies, JSON-LD, Microdata, RDFa, entity identifiers, implementation architecture, and layered validation.
+
+Valid schema markup does not automatically earn rich results.
+
+### [Chapter 10.12 — Server Logs, Crawl Diagnostics & Technical Monitoring](10.12-Server-Logs-Crawl-Diagnostics-and-Technical-Monitoring.md)
+
+**What can your infrastructure actually tell you about crawler behavior?**
+
+Analyze request logs, verify crawler identities, investigate response patterns, establish monitoring baselines, and diagnose technical delivery problems.
+
+Logs show observed requests—not a search engine's internal decisions.
+
+### [Chapter 10.13 — Technical SEO Auditing & Quality Assurance](10.13-Technical-SEO-Auditing-and-Quality-Assurance.md)
+
+**Can you prove that your technical implementation works—and continues to work after deployment?**
+
+Conduct scoped technical audits, prioritize findings, establish regression checks, and verify remediation in the environment that matters.
+
+An audit without verification is a list of suspicions, not proof of improvement.
+
+## How Technical SEO Connects
+
+**Define the technical foundation.** [Technical SEO fundamentals](10.1-Introduction-to-Technical-SEO.md) establish the discipline's purpose, responsibilities, and limits. [Website architecture](10.2-Website-Architecture-and-URL-Structure.md) then defines how resources are identified, addressed, routed, and delivered.
+
+**Make the intended resources accessible.** [Crawl management](10.3-Crawlability-and-Crawl-Management.md) establishes reliable discovery and retrieval conditions. [Robots.txt](10.4-Robots-txt-and-Crawler-Access-Control.md) communicates crawler access rules, while [XML sitemaps](10.5-XML-Sitemaps-and-URL-Discovery-Support.md) expose a curated URL inventory that supports discovery. [1][3]
+
+**Keep indexing signals and resource behavior coherent.** [Indexability directives and canonical declarations](10.6-Indexability-Canonicalization-and-Duplicate-URL-Management.md) communicate publisher restrictions and preferred URL signals. [4][5] [HTTP responses and redirects](10.7-HTTP-Status-Codes-Redirects-and-URL-Migration.md) must accurately represent the state and location of resources. [6]
+
+**Engineer the delivered experience.** [JavaScript rendering](10.8-JavaScript-SEO-and-Rendering-Optimization.md) determines how meaningful content becomes available. [Mobile implementation](10.9-Mobile-SEO-and-Responsive-Technical-Implementation.md) preserves access across device contexts, while [performance optimization](10.10-Website-Performance-and-Core-Web-Vitals.md) addresses loading, responsiveness, and visual stability. [7][8][9]
+
+**Represent information accurately.** [Structured data](10.11-Structured-Data-Implementation-and-Validation.md) translates supported semantic information into machine-readable markup. Implementation must remain consistent with visible content and applicable consumer requirements. [10]
+
+**Observe, diagnose, and verify.** [Server logs and technical monitoring](10.12-Server-Logs-Crawl-Diagnostics-and-Technical-Monitoring.md) provide evidence about delivery behavior. [Technical audits and quality assurance](10.13-Technical-SEO-Auditing-and-Quality-Assurance.md) convert that evidence into prioritized remediation, release checks, and regression prevention.
+
+**Technical foundation → Discovery and crawler access → Indexability and URL management → Rendering and user experience → Machine-readable representation → Diagnostics and quality assurance**
+
+This is a publisher-side diagnostic model, not a mandatory sequence or a search engine's ranking pipeline. Monitoring and QA inform every earlier stage.
+
+Technical SEO is not a universal ranking formula. It is an ongoing engineering responsibility.
+
+## Beyond Technical SEO
+
+[Search Engine Fundamentals](../02-Search-Engine-Fundamentals/README.md) explains how search engines discover, crawl, render, index, and retrieve information. Technical SEO addresses the website-side conditions that support those processes.
+
+[Search Engine Algorithms](../03-Search-Engine-Algorithms/README.md) explains ranking mechanisms and documented search systems. Technical correctness must not be mistaken for control over ranking decisions.
+
+[Information Retrieval](../04-Information-Retrieval/README.md) explains document representation, indexing structures, retrieval methods, and evaluation. Website delivery is not the same problem as search-index architecture.
+
+[Keyword & Search Intent](../05-Keyword-and-Search-Intent/README.md) establishes information needs and query-to-page research. Technical architecture must support those needs without replacing them.
+
+[SERP & Search Features](../06-SERP-and-Search-Features/README.md) explains search appearance and feature eligibility. Implementing valid structured data does not guarantee a particular search presentation.
+
+[On-Page SEO](../07-On-Page-SEO/README.md) addresses page-level elements and document structure. [Content SEO](../08-Content-SEO/README.md) owns editorial strategy, production, and content quality. Reliable delivery cannot compensate for irrelevant or inadequate information.
+
+[Semantic SEO](../09-Semantic-SEO/README.md) models entities, concepts, relationships, and knowledge architecture. Technical SEO implements relevant machine-readable representations without redefining the underlying meaning.
+
+[Internal Linking](../11-Internal-Linking/README.md) owns hyperlink architecture and linking strategy. Technical SEO diagnoses whether those links and destinations function as intended.
+
+[International & Local SEO](../13-International-and-Local-SEO/README.md) defines language, regional, and local search requirements. Technical implementation supports those requirements without determining the market strategy.
+
+[SEO Analytics](../14-SEO-Analytics/README.md) evaluates search performance and business outcomes. Technical observations provide diagnostic context, not automatic evidence of ranking causality.
+
+**Engineer the website. Understand the mechanisms. Fix what the evidence supports. Never confuse technical validity with guaranteed search performance.**
 
 ## References
 
-- Google Search Central. ([Crawling and indexing](https://developers.google.com/search/docs/crawling-indexing)).
-- Google Search Central. ([JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)).
-- Google Search Central. ([Robots meta tag and X-Robots-Tag](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag)).
-- Google Crawling Infrastructure. ([Optimize your crawl budget](https://developers.google.com/crawling/docs/crawl-budget)).
-- Google Search Central. ([What is URL canonicalization](https://developers.google.com/search/docs/crawling-indexing/canonicalization)).
-- Google Search Central. ([What is a sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview)).
-- Google Search Central. ([Mobile-first indexing best practices](https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing)).
-- Google Search Central. ([General structured data guidelines](https://developers.google.com/search/docs/appearance/structured-data/sd-policies)).
-- Google Crawling Infrastructure. ([HTTP status codes and Google crawlers](https://developers.google.com/crawling/docs/troubleshooting/http-status-codes)).
-- IETF. ([RFC 9110: HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html)).
-- IETF. ([RFC 9309: Robots Exclusion Protocol](https://www.rfc-editor.org/rfc/rfc9309.html)).
-- web.dev. ([Web Vitals](https://web.dev/articles/vitals)).
+1. Google Search Central. [What is a sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview).
+2. Google Search Central. [Crawling and indexing](https://developers.google.com/search/docs/crawling-indexing).
+3. IETF. [RFC 9309: Robots Exclusion Protocol](https://www.rfc-editor.org/rfc/rfc9309.html). September 2022.
+4. Google Search Central. [Robots meta tag and X-Robots-Tag](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag).
+5. Google Search Central. [What is URL canonicalization](https://developers.google.com/search/docs/crawling-indexing/canonicalization).
+6. IETF. [RFC 9110: HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html). June 2022.
+7. Google Search Central. [JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics).
+8. Google Search Central. [Mobile-first indexing best practices](https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing).
+9. web.dev. [Web Vitals](https://web.dev/articles/vitals).
+10. Google Search Central. [General structured data guidelines](https://developers.google.com/search/docs/appearance/structured-data/sd-policies).

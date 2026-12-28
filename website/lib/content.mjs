@@ -131,6 +131,22 @@ if(r.id?.startsWith('topic:09.')){
  $.root().prepend('<span id="'+alias+'" data-legacy-anchor="1"></span>');
 }
 
+// Preserve Arc 10 hub and Chapter-title fragments after SP-026 metadata alignment.
+if(r.id==='domain:10'){
+ const aliases={"language-and-canonical-versions":"build-a-website-search-engines-can-actually-process","domain-purpose":"build-a-website-search-engines-can-actually-process","scope-and-ownership":"beyond-technical-seo","what-domain-10-owns":"beyond-technical-seo","what-domain-10-does-not-own":"beyond-technical-seo","canonical-boundary-rules":"beyond-technical-seo","domain-structure":"knowledge-architecture","group-a--technical-seo-foundations":"knowledge-architecture","group-b--crawling-indexability--url-management":"knowledge-architecture","group-c--rendering-mobile--performance":"knowledge-architecture","group-d--structured-data-diagnostics--quality-control":"knowledge-architecture","cross-domain-integration":"beyond-technical-seo","technical-seo-working-model":"how-technical-seo-connects","research-and-evidence-principles":"how-technical-seo-connects"};
+ for(const [alias,target] of Object.entries(aliases)){
+  const heading=$('h2[id="'+target+'"]');
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Arc 10 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+if(r.id?.startsWith('topic:10.')){
+ const aliases={"topic:10.1":"101--introduction-to-technical-seo","topic:10.2":"102--website-architecture--url-structure","topic:10.3":"103--crawlability--crawl-management","topic:10.4":"104--robotstxt--crawler-access-control","topic:10.5":"105--xml-sitemaps--url-discovery-support","topic:10.6":"106--indexability-canonicalization--duplicate-url-management","topic:10.7":"107--http-status-codes-redirects--url-migration","topic:10.8":"108--javascript-seo--rendering-optimization","topic:10.9":"109--mobile-seo--responsive-technical-implementation","topic:10.10":"1010--website-performance--core-web-vitals","topic:10.11":"1011--structured-data-implementation--validation","topic:10.12":"1012--server-logs-crawl-diagnostics--technical-monitoring","topic:10.13":"1013--technical-seo-auditing--quality-assurance"};
+ const alias=aliases[r.id];
+ if(!alias||$('[id="'+alias+'"]').length)throw Error('Arc 10 Chapter compatibility anchor mismatch: '+r.id);
+ $.root().prepend('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+}
+
 // Preserve Chapter 09.1 heading fragments after SP-026 editorial restructuring.
 if(r.id==='topic:09.1'){
  const aliases={

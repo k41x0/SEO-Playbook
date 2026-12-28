@@ -102,6 +102,20 @@
     "topic:09.7": "09.7 — Topical Modeling & Knowledge Domains",
     "topic:09.8": "09.8 — Topical Coverage & Semantic Completeness",
     "topic:09.9": "09.9 — Semantic Information Architecture for Websites",
-    "topic:09.10": "09.10 — Semantic Model Validation, Maintenance & Governance"
+    "topic:09.10": "09.10 — Semantic Model Validation, Maintenance & Governance",
+    "domain:10": "Arc 10 — Technical SEO",
+    "topic:10.1": "10.1 — Introduction to Technical SEO",
+    "topic:10.2": "10.2 — Website Architecture & URL Structure",
+    "topic:10.3": "10.3 — Crawlability & Crawl Management",
+    "topic:10.4": "10.4 — Robots.txt & Crawler Access Control",
+    "topic:10.5": "10.5 — XML Sitemaps & URL Discovery Support",
+    "topic:10.6": "10.6 — Indexability, Canonicalization & Duplicate URL Management",
+    "topic:10.7": "10.7 — HTTP Status Codes, Redirects & URL Migration",
+    "topic:10.8": "10.8 — JavaScript SEO & Rendering Optimization",
+    "topic:10.9": "10.9 — Mobile SEO & Responsive Technical Implementation",
+    "topic:10.10": "10.10 — Website Performance & Core Web Vitals",
+    "topic:10.11": "10.11 — Structured Data Implementation & Validation",
+    "topic:10.12": "10.12 — Server Logs, Crawl Diagnostics & Technical Monitoring",
+    "topic:10.13": "10.13 — Technical SEO Auditing & Quality Assurance"
   }
 }
