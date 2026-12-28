@@ -512,6 +512,32 @@ if(r.id==='topic:09.10'){
  }
 }
 
+// Preserve Chapter 10.1 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:10.1'){
+ const aliases={
+  "1-the-technical-delivery-model": "2. How Technical SEO Works: The Technical Delivery Model",
+  "2-what-technical-seo-covers": "3. What Does Technical SEO Cover?",
+  "3-technical-eligibility-is-not-search-performance": "4. Technical Eligibility Is Not Search Performance",
+  "4-technical-seo-as-an-engineering-responsibility": "5. Technical SEO as an Engineering Responsibility",
+  "5-a-practical-technical-seo-lifecycle": "6. How to Build a Technical SEO Workflow",
+  "51-establish-intended-behavior": "6.1 Define Intended Behavior",
+  "52-inspect-delivery-and-access": "6.2 Inspect Technical Delivery",
+  "53-inspect-rendered-representations": "6.3 Inspect Rendered Content",
+  "54-validate-search-facing-signals": "6.4 Validate Search-Facing Signals",
+  "55-monitor-and-diagnose": "6.5 Monitor and Diagnose",
+  "56-remediate-and-verify": "6.6 Remediate and Verify",
+  "6-evidence-led-diagnosis": "7. How to Diagnose Technical SEO Problems",
+  "7-boundaries-with-adjacent-seo-disciplines": "8. Technical SEO vs Other SEO Disciplines",
+  "8-common-misconceptions": "9. Common Technical SEO Misconceptions",
+  "related-topics": "Related Chapters"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 10.1 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Retain Chapter 08.1's reorganized heading fragments; the Arc 08 title alias is handled above.
 // Raw Markdown HTML anchors are discarded by remark-rehype.
 if(r.id==='topic:08.1'){
