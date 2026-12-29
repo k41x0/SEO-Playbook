@@ -848,6 +848,39 @@ if(r.id==='topic:10.10'){
  }
 }
 
+// Preserve Chapter 10.11 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:10.11'){
+ const aliases={
+  "1-vocabulary-syntax-and-search-features-are-separate-layers": "1.3 Vocabulary, Syntax, and Search Features",
+  "11-json-ld": "3.1 JSON-LD",
+  "12-microdata-and-rdfa": "3.2 Microdata",
+  "2-select-types-and-properties-responsibly": "4. How to Choose the Right Schema Markup",
+  "21-required-and-recommended-properties": "4.2 Required and Recommended Properties",
+  "22-stable-identifiers-and-entity-relationships": "4.3 Stable Entity Identifiers and @id",
+  "23-multiple-entities-on-one-page": "4.4 Multiple Entities and Graph Relationships",
+  "4-implementation-architecture-and-data-governance": "5. How to Implement Structured Data",
+  "41-establish-one-authoritative-data-source": "5.1 Establish an Authoritative Data Source",
+  "42-generate-markup-in-templates-or-application-code": "5.2 Generate Markup from Templates and Application Data",
+  "43-prevent-duplication-and-conflicts": "5.5 Prevent Duplicate and Conflicting Markup",
+  "44-treat-markup-as-production-data": "5.6 Treat Markup as Production Data",
+  "3-match-markup-to-visible-content-and-page-identity": "6. Structured Data and Visible Content Consistency",
+  "5-validation-is-a-layered-process": "7. How to Validate Structured Data",
+  "51-validate-code-and-rendered-urls": "7.4 URL Inspection and Search Console",
+  "52-interpret-errors-and-warnings": "7.5 Errors vs. Warnings",
+  "53-verify-after-deployment": "7.6 Post-Deployment Validation",
+  "6-google-search-support-and-feature-lifecycle": "8. Google Structured Data Support and Feature Changes",
+  "7-common-implementation-failures": "9. Common Structured Data Errors and SEO Myths",
+  "8-implementation-and-maintenance-workflow": "10. Structured Data Implementation and Maintenance Workflow",
+  "9-reporting-and-interpretation-limits": "12. Summary and Limitations",
+  "related-topics": "Related Chapters"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 10.11 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Retain Chapter 08.1's reorganized heading fragments; the Arc 08 title alias is handled above.
 // Raw Markdown HTML anchors are discarded by remark-rehype.
 if(r.id==='topic:08.1'){
