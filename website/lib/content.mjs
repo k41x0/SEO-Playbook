@@ -820,6 +820,34 @@ if(r.id==='topic:10.9'){
  }
 }
 
+// Preserve Chapter 10.10 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:10.10'){
+ const aliases={
+  "1-current-core-web-vitals": "1. What Are Core Web Vitals?",
+  "11-largest-contentful-paint-lcp": "4. Largest Contentful Paint (LCP): Loading Performance",
+  "12-interaction-to-next-paint-inp": "5. Interaction to Next Paint (INP): Responsiveness",
+  "13-cumulative-layout-shift-cls": "6. Cumulative Layout Shift (CLS): Visual Stability",
+  "2-field-data-lab-data-and-real-user-monitoring": "3. How to Measure Core Web Vitals",
+  "21-field-data": "3.1 Field Data and Chrome UX Report (CrUX)",
+  "22-lab-data": "3.2 Lab Data and Lighthouse",
+  "23-real-user-monitoring-rum": "3.3 Real User Monitoring (RUM)",
+  "24-interpreting-data-responsibly": "3.5 How to Interpret the 75th Percentile",
+  "3-diagnose-and-optimize-lcp": "4.4 How to Improve LCP",
+  "4-diagnose-and-optimize-inp": "5.4 How to Improve INP",
+  "5-diagnose-and-optimize-cls": "6.4 How to Improve CLS",
+  "6-performance-beyond-core-web-vitals": "7. Website Performance Beyond Core Web Vitals",
+  "7-performance-and-google-search": "2. Why Core Web Vitals Matter for SEO",
+  "8-monitoring-prioritization-and-validation-workflow": "9. How to Audit and Optimize Core Web Vitals",
+  "9-reporting-and-interpretation-limits": "11. Summary and Limitations",
+  "related-topics": "Related Chapters"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 10.10 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Retain Chapter 08.1's reorganized heading fragments; the Arc 08 title alias is handled above.
 // Raw Markdown HTML anchors are discarded by remark-rehype.
 if(r.id==='topic:08.1'){
