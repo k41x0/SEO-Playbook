@@ -679,6 +679,57 @@ if(r.id==='topic:10.6'){
  }
 }
 
+
+// Preserve Chapter 10.7 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:10.7'){
+ const aliases={
+  "1-http-response-fundamentals": "1. What Are HTTP Status Codes in SEO?",
+  "status-code-headers-and-body-must-agree": "1.3 Status Codes, Headers, and Response Bodies",
+  "2-status-codes-that-commonly-matter": "2. HTTP Status Codes and Their SEO Implications",
+  "404-versus-410": "5.1 When to Return 404 or 410",
+  "401-and-403-are-not-crawl-controls": "5.4 Handling Restricted and Temporarily Unavailable Resources",
+  "3-how-google-documents-crawler-handling-of-status-codes": "2.5 How Google Processes HTTP Responses",
+  "4-redirect-semantics-and-selection": "3. What Are SEO Redirects?",
+  "permanent-redirects-301-and-308": "3.1 Permanent Redirects: 301 and 308",
+  "temporary-redirects-302-and-307": "3.2 Temporary Redirects: 302 and 307",
+  "303-see-other": "3.4 Why 303 and 304 Serve Different Purposes",
+  "304-not-modified-is-not-a-redirect": "3.4 Why 303 and 304 Serve Different Purposes",
+  "5-redirect-implementation": "4. How to Implement SEO-Friendly Redirects",
+  "prefer-server-side-http-redirects": "4.1 Server-Side, Meta Refresh, and JavaScript Redirects",
+  "example-inspect-a-response": "4.4 How to Check Redirects Using cURL",
+  "redirect-rules-should-be-deterministic": "4.2 Deterministic Redirect Rules",
+  "redirect-chains-and-loops": "4.3 Redirect Chains and Redirect Loops",
+  "6-match-the-response-to-the-resources-real-state": "5.3 Redirect, Canonicalize, or Remove?",
+  "soft-404s": "5.2 What Is a Soft 404?",
+  "7-url-migration-define-the-change-before-choosing-the-redirect": "6. What Is URL Migration in SEO?",
+  "8-prepare-an-old-to-new-url-mapping": "7.2 Create an Old-to-New URL Mapping",
+  "build-the-source-inventory": "7.1 Build a Complete URL Inventory",
+  "map-each-source-to-the-correct-outcome": "7.2 Create an Old-to-New URL Mapping",
+  "do-not-force-every-old-url-to-the-homepage": "5.3 Redirect, Canonicalize, or Remove?",
+  "9-migration-preparation-and-launch": "7. How to Plan and Execute an SEO-Friendly URL Migration",
+  "before-launch": "7.3 Prepare the Destination and Redirect Rules",
+  "during-launch": "7.4 Execute the Migration",
+  "after-launch": "7.5 Monitor and Validate Post-Migration Behavior",
+  "10-domain-protocol-path-and-hosting-migrations-are-not-identical": "6.1 Types of Website and URL Migrations",
+  "11-monitor-migration-outcomes-without-over-interpreting-signals": "9. How to Diagnose HTTP and Redirect Issues",
+  "http-and-infrastructure-evidence": "9.2 Search Console and Server Log Evidence",
+  "search-engine-evidence": "9.2 Search Console and Server Log Evidence",
+  "define-migration-success-criteria-in-advance": "9.3 Migration Success Criteria",
+  "12-common-migration-and-redirect-failure-patterns": "9.1 HTTP Response Diagnostics",
+  "13-practical-http-and-migration-qa-checklist": "10. HTTP, Redirect, and URL Migration Checklist",
+  "response-correctness": "10.1 Response Correctness",
+  "redirect-integrity": "10.2 Redirect Integrity",
+  "migration-consistency": "10.3 Migration Consistency",
+  "monitoring-and-closure": "10.4 Monitoring and Closure",
+  "related-topics": "Related Chapters"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 10.7 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Retain Chapter 08.1's reorganized heading fragments; the Arc 08 title alias is handled above.
 // Raw Markdown HTML anchors are discarded by remark-rehype.
 if(r.id==='topic:08.1'){
