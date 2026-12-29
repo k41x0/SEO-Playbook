@@ -873,7 +873,44 @@ if(r.id==='topic:10.11'){
   "8-implementation-and-maintenance-workflow": "10. Structured Data Implementation and Maintenance Workflow",
   "9-reporting-and-interpretation-limits": "12. Summary and Limitations",
   "related-topics": "Related Chapters"
+}
+
+// Preserve Chapter 10.12 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:10.12'){
+ const aliases={
+  "1-logging-layers-and-the-evidence-they-capture": "3.2 CDN, WAF, Proxy, and Origin Logs",
+  "11-identify-the-source-before-interpreting-the-record": "5.1 Define the Investigation Scope",
+  "12-access-logs-and-application-logs-answer-different-questions": "3.1 Access Logs, Error Logs, and Application Logs",
+  "2-design-a-useful-and-safe-access-log-schema": "3.3 Essential Server Log Fields",
+  "21-forwarded-client-addresses-and-proxy-trust": "4.5 Trusted Proxies and Crawler Identity",
+  "22-preserve-useful-detail-without-logging-everything": "3.5 Log Collection, Privacy, and Security",
+  "3-classify-and-verify-crawler-traffic": "4. How to Identify and Verify Googlebot",
+  "31-separate-crawler-categories": "4.2 Googlebot, Special-Case Crawlers, and Fetchers",
+  "32-verify-google-requests": "4.3 Googlebot Verification Using Reverse DNS",
+  "33-maintain-classification-provenance": "4.4 Automated Verification Using IP Ranges",
+  "4-analyze-requests-to-answer-specific-diagnostic-questions": "5. How to Perform SEO Log File Analysis",
+  "41-build-a-reliable-analysis-dataset": "5.2 Normalize and Validate Log Data",
+  "42-investigate-url-and-response-patterns": "5.3 Analyze Crawl Frequency and URL Patterns",
+  "43-compare-logs-with-the-intended-url-inventory": "5.5 Compare Crawler Requests with the Intended URL Inventory",
+  "5-crawl-diagnostics-and-google-search-console": "6. Google Search Console and Crawl Diagnostics",
+  "51-crawl-stats-report": "6.1 Understanding the Crawl Stats Report",
+  "52-host-availability-and-response-patterns": "6.3 Host Availability and Crawl Errors",
+  "53-crawl-demand-is-not-the-same-as-observed-request-count": "7.1 Crawl Capacity, Crawl Demand, and Request Volume",
+  "6-technical-monitoring-and-alert-design": "9. Technical SEO Monitoring and Alerting",
+  "61-establish-baselines-before-alert-thresholds": "9.2 Establishing Baselines and Alert Thresholds",
+  "62-monitor-the-monitoring-system": "9.4 Monitoring Log Pipeline Health",
+  "7-common-diagnostic-mistakes": "8.6 Common Log File Analysis Myths",
+  "8-repeatable-investigation-workflow": "10. SEO Log File Analysis Workflow",
+  "9-privacy-security-and-operational-limitations": "3.5 Log Collection, Privacy, and Security",
+  "related-topics": "Related Chapters"
 };
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 10.12 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+;
  for(const [alias,targetTitle] of Object.entries(aliases)){
   const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
   if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 10.11 compatibility anchor mismatch: '+alias);
