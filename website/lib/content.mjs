@@ -789,6 +789,37 @@ if(r.id==='topic:10.8'){
  }
 }
 
+// Preserve Chapter 10.9 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:10.9'){
+ const aliases={
+  "1-mobile-first-indexing-and-its-technical-implications": "2. How Google Mobile-First Indexing Works",
+  "2-mobile-delivery-architectures": "3. Responsive Design vs. Dynamic Serving vs. Separate Mobile URLs",
+  "21-responsive-web-design": "3.1 Responsive Web Design",
+  "22-dynamic-serving": "3.2 Dynamic Serving",
+  "23-separate-mobile-urls": "3.3 Separate Mobile URLs",
+  "3-responsive-implementation-fundamentals": "4. How to Implement Responsive Web Design for SEO",
+  "31-viewport-configuration": "4.1 Viewport Configuration",
+  "32-flexible-layouts-and-content-driven-breakpoints": "4.2 Flexible Layouts and Responsive Breakpoints",
+  "33-responsive-images-and-media": "4.3 Responsive Images and Media",
+  "34-interaction-and-input-behavior": "4.4 Navigation, Interaction, and Input Behavior",
+  "4-mobile-and-desktop-content-parity": "5. Mobile and Desktop Content Parity",
+  "41-primary-content-and-headings": "5.1 Primary Content, Headings, and Internal Links",
+  "42-metadata-and-indexing-directives": "5.2 Metadata and Indexing Directives",
+  "43-structured-data-and-media": "5.3 Structured Data and Media",
+  "5-resource-access-rendering-and-lazy-loading": "6. Mobile SEO: Resource Access, Rendering, and Lazy Loading",
+  "6-mobile-usability-accessibility-and-performance-boundaries": "7. Mobile Usability, Accessibility, and Performance",
+  "7-common-mobile-technical-failure-modes": "8. Common Mobile SEO Problems and Solutions",
+  "8-validation-workflow": "9. How to Audit and Test Mobile SEO",
+  "9-interpretation-and-limitations": "11. Summary and Limitations",
+  "related-topics": "Related Chapters"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 10.9 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Retain Chapter 08.1's reorganized heading fragments; the Arc 08 title alias is handled above.
 // Raw Markdown HTML anchors are discarded by remark-rehype.
 if(r.id==='topic:08.1'){
