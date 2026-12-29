@@ -730,6 +730,65 @@ if(r.id==='topic:10.7'){
  }
 }
 
+// Preserve Chapter 10.8 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:10.8'){
+ const aliases={
+  "1-rendering-is-a-delivery-process-not-a-framework-label": "1. What Is JavaScript SEO?",
+  "2-rendering-architectures-and-their-trade-offs": "2. SSR vs. CSR vs. Static Rendering",
+  "server-side-rendering-ssr": "2.1 Server-Side Rendering (SSR)",
+  "static-rendering-and-static-site-generation": "2.2 Static Rendering and Static Site Generation (SSG)",
+  "client-side-rendering-csr": "2.3 Client-Side Rendering (CSR)",
+  "hybrid-and-incremental-rendering": "2.4 Hybrid and Incremental Rendering",
+  "prerendering-hydration-and-rehydration": "2.5 Prerendering, Hydration, and Rehydration",
+  "architecture-comparison": "2.6 Rendering Architecture Comparison",
+  "3-how-google-documents-javascript-processing": "3. How Google Crawls, Renders, and Indexes JavaScript",
+  "4-make-the-initial-response-useful-and-the-rendered-result-coherent": "4. Initial HTML vs. Rendered HTML",
+  "5-content-apis-and-resource-dependencies": "5. JavaScript Content and Resource Dependencies",
+  "do-not-make-essential-content-depend-on-user-only-state": "5.1 User State and Public Content",
+  "use-supported-network-paths-and-graceful-fallbacks": "5.2 Network Dependencies and Graceful Fallbacks",
+  "resource-access-and-failure-handling": "5.3 Resource Access and Failure Handling",
+  "6-crawlable-navigation-and-client-side-routing": "6. SPA SEO: Crawlable Links and Client-Side Routing",
+  "use-the-history-api-for-distinct-views": "6.1 History API and Addressable Routes",
+  "handle-missing-routes-and-soft-404s": "6.2 Missing Routes and Soft 404 Errors",
+  "7-metadata-canonical-signals-and-robots-directives-in-javascript": "7. JavaScript SEO Metadata and Indexing Directives",
+  "titles-and-descriptions": "7.1 Titles and Meta Descriptions",
+  "canonical-declarations": "7.2 Canonical Tags",
+  "robots-directives-and-noindex": "7.3 Robots Directives and Noindex",
+  "8-lazy-loaded-content-infinite-scroll-and-dynamic-components": "8. Lazy Loading and Infinite Scroll SEO",
+  "infinite-scroll-needs-addressable-chunks": "8.2 Infinite Scroll and Paginated URLs",
+  "test-the-actual-rendered-output": "8.3 Testing Lazy-Loaded Content",
+  "9-structured-data-and-web-components": "9. JavaScript-Generated Structured Data and Web Components",
+  "web-components-and-shadow-dom": "9.2 Web Components and Shadow DOM",
+  "10-rendering-reliability-caching-and-security-considerations": "10. JavaScript Rendering Reliability and Optimization",
+  "cache-versioning-and-stale-resources": "10.1 Cache Versioning and Stale Resources",
+  "feature-detection-and-progressive-fallback": "10.2 Feature Detection and Progressive Fallback",
+  "permission-dependent-interfaces": "10.3 Permission-Dependent Interfaces",
+  "security-boundaries-remain-real": "10.4 Security and Access Control",
+  "11-dynamic-rendering-is-a-workaround-not-the-default-architecture": "11. Dynamic Rendering: A Workaround, Not a Strategy",
+  "12-a-practical-javascript-seo-diagnosis-workflow": "12. How to Audit and Diagnose JavaScript SEO Issues",
+  "step-1--identify-the-route-and-expected-result": "12.1 Define the Route and Expected Output",
+  "step-2--inspect-the-original-http-response": "12.2 Inspect the Initial HTTP Response",
+  "step-3--render-in-a-browser": "12.3 Inspect the Browser-Rendered DOM",
+  "step-4--test-failure-and-constrained-conditions": "12.4 Investigate Dependencies and Failure States",
+  "step-5--inspect-crawler-facing-rendering": "12.5 Inspect Crawler-Facing Rendering",
+  "step-6--validate-route-and-template-coverage": "12.6 Isolate the Cause and Validate the Fix",
+  "step-7--re-test-after-release": "12.7 Verify After Deployment",
+  "13-common-javascript-rendering-failure-patterns": "13. Common JavaScript SEO Problems and Solutions",
+  "14-practical-javascript-seo-and-rendering-qa-checklist": "14. JavaScript SEO Best Practices and QA Checklist",
+  "initial-response-and-rendering": "14.1 HTTP and Rendering",
+  "navigation-and-url-behavior": "14.2 Navigation and URL Behavior",
+  "metadata-and-directives": "14.3 Metadata and Indexing Directives",
+  "resources-and-dynamic-content": "14.4 Resources and Dynamic Content",
+  "release-verification": "14.5 Release Verification",
+  "related-topics": "Related Chapters"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 10.8 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Retain Chapter 08.1's reorganized heading fragments; the Arc 08 title alias is handled above.
 // Raw Markdown HTML anchors are discarded by remark-rehype.
 if(r.id==='topic:08.1'){
