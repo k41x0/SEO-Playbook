@@ -641,6 +641,44 @@ if(r.id==='topic:10.5'){
  }
 }
 
+// Preserve Chapter 10.6 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:10.6'){
+ const aliases={
+  "1-crawlability-indexability-and-indexing-are-different-states": "1. What Is Indexability in SEO?",
+  "2-indexing-directives-robots-meta-and-x-robots-tag": "2. How to Control Page Indexability",
+  "robots-meta-element": "2.1 Robots Meta Tags",
+  "x-robots-tag-response-header": "2.2 X-Robots-Tag HTTP Headers",
+  "the-crawler-must-be-able-to-see-the-directive": "2.3 Directive Conflicts and Crawler Accessibility",
+  "3-canonicalization-and-duplicate-url-clusters": "3. What Is a Canonical URL?",
+  "4-how-canonical-signals-work": "4. How to Implement Canonical Tags",
+  "html-relcanonical": "4.1 HTML Canonical Tags",
+  "http-canonical-link-header": "4.2 HTTP Canonical Headers",
+  "canonical-targets-must-make-sense": "4.3 Self-Referencing Canonicals and Valid Targets",
+  "5-choose-the-correct-control-for-the-actual-goal": "6. Noindex vs. Canonical vs. Redirect",
+  "6-build-a-coherent-url-and-canonical-policy": "5. How to Manage Duplicate URLs",
+  "establish-the-preferred-url-form": "5.1 Protocol, Hostname, and Route Variants",
+  "align-the-publishers-signals": "4.4 Canonical Signal Strength and Consistency",
+  "handle-parameters-and-faceted-urls-deliberately": "5.3 Faceted Navigation and Pagination",
+  "7-localization-device-variants-and-cross-domain-duplicates": "7. Canonicalization in Complex Website Architectures",
+  "language-and-regional-versions": "7.1 International and Multilingual Websites",
+  "device-specific-versions": "7.2 Mobile and Desktop URL Variants",
+  "cross-domain-canonicalization-and-syndication": "7.3 Cross-Domain Canonicals and Syndication",
+  "8-canonicalization-with-javascript-rendered-pages": "7.4 JavaScript-Rendered Canonical Tags and Directives",
+  "9-diagnose-indexability-and-canonical-selection": "8. How to Diagnose Indexability and Canonical Issues",
+  "inspect-the-actual-response": "8.1 Inspecting HTTP Responses and HTML",
+  "use-search-console-as-provider-specific-evidence": "8.2 Google Search Console URL Inspection",
+  "interpret-outcomes-carefully": "8.3 Common Page Indexing Statuses",
+  "10-common-failure-patterns": "8.4 Diagnosing Common Implementation Failures",
+  "11-practical-implementation-workflow": "9. Indexability and Canonical Optimization Checklist",
+  "related-topics": "Related Chapters"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 10.6 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Retain Chapter 08.1's reorganized heading fragments; the Arc 08 title alias is handled above.
 // Raw Markdown HTML anchors are discarded by remark-rehype.
 if(r.id==='topic:08.1'){
