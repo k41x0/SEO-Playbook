@@ -873,6 +873,12 @@ if(r.id==='topic:10.11'){
   "8-implementation-and-maintenance-workflow": "10. Structured Data Implementation and Maintenance Workflow",
   "9-reporting-and-interpretation-limits": "12. Summary and Limitations",
   "related-topics": "Related Chapters"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 10.11 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
 }
 
 // Preserve Chapter 10.12 heading fragments after SP-026 editorial restructuring.
@@ -910,10 +916,31 @@ if(r.id==='topic:10.12'){
   heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
  }
 }
-;
+
+// Preserve Chapter 10.13 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:10.13'){
+ const aliases={
+  "1-define-the-audit-objective-and-scope": "3. How to Define Technical SEO Audit Scope",
+  "11-choose-the-appropriate-audit-model": "3.1 Choose the Audit Model",
+  "2-build-a-representative-url-and-template-inventory": "4. Building a Representative URL Inventory",
+  "3-audit-technical-dimensions-against-explicit-criteria": "5. Technical SEO Audit Checklist",
+  "31-separate-automated-checks-from-human-review": "7.2 Automated Checks vs. Human Review",
+  "4-record-findings-and-assess-risk": "7.3 Record Reproducible Findings",
+  "41-prioritize-by-impact-reach-and-confidence": "8.1 Impact, Reach, and Confidence",
+  "5-convert-recurring-findings-into-quality-controls": "9. Technical SEO Quality Assurance and Regression Testing",
+  "51-use-a-layered-qa-approach": "9.1 Layers of Technical SEO QA",
+  "52-make-release-checks-actionable": "9.3 Release Gates and Accepted Risks",
+  "6-verify-remediation-in-the-environment-that-matters": "10. How to Verify Technical SEO Fixes",
+  "61-interpret-search-console-evidence-correctly": "10.2 Production Verification vs. Search Console Evidence",
+  "7-reporting-and-audit-traceability": "11. Technical SEO Audit Reporting",
+  "8-accessibility-and-other-adjacent-quality-disciplines": "5.8 Accessibility and Adjacent Quality Disciplines",
+  "9-common-audit-and-qa-failure-modes": "13. Common Technical SEO Audit Mistakes",
+  "10-repeatable-technical-seo-audit-workflow": "12.1 Repeatable Technical SEO Audit Workflow",
+  "related-topics": "Related Chapters"
+};
  for(const [alias,targetTitle] of Object.entries(aliases)){
   const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
-  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 10.11 compatibility anchor mismatch: '+alias);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 10.13 compatibility anchor mismatch: '+alias);
   heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
  }
 }
