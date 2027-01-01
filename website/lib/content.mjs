@@ -147,6 +147,22 @@ if(r.id?.startsWith('topic:10.')){
  $.root().prepend('<span id="'+alias+'" data-legacy-anchor="1"></span>');
 }
 
+// Preserve Arc 11 hub and Chapter-title fragments after SP-026 metadata alignment.
+if(r.id==='domain:11'){
+ const aliases={"language-and-canonical-versions":"a-website-is-a-network-not-a-collection-of-pages","domain-purpose":"a-website-is-a-network-not-a-collection-of-pages","scope-and-ownership":"beyond-internal-linking","what-domain-11-owns":"beyond-internal-linking","what-domain-11-does-not-own":"beyond-internal-linking","canonical-boundary-rules":"beyond-internal-linking","domain-structure":"knowledge-architecture","group-a--foundations-and-structural-design":"knowledge-architecture","group-b--navigation-and-contextual-linking":"knowledge-architecture","group-c--strategy-and-evaluation":"knowledge-architecture","group-d--maintenance":"knowledge-architecture","cross-domain-relationships":"beyond-internal-linking","development-status":"beyond-internal-linking","related-topics":"beyond-internal-linking"};
+ for(const [alias,target] of Object.entries(aliases)){
+  const heading=$('h2[id="'+target+'"]');
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Arc 11 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+if(r.id?.startsWith('topic:11.')){
+ const aliases={"topic:11.1":"111--internal-linking-fundamentals-and-principles","topic:11.2":"112--internal-link-architecture-and-structural-design","topic:11.3":"113--navigation-links-menus-and-breadcrumbs","topic:11.4":"114--contextual-internal-linking-and-anchor-text","topic:11.5":"115--internal-link-strategy-and-page-prioritization","topic:11.6":"116--orphan-pages-link-depth-and-link-coverage","topic:11.7":"117--internal-link-auditing-and-analysis","topic:11.8":"118--internal-link-maintenance-and-governance"};
+ const alias=aliases[r.id];
+ if(!alias||$('[id="'+alias+'"]').length)throw Error('Arc 11 Chapter compatibility anchor mismatch: '+r.id);
+ $.root().prepend('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+}
+
 // Preserve Chapter 09.1 heading fragments after SP-026 editorial restructuring.
 if(r.id==='topic:09.1'){
  const aliases={

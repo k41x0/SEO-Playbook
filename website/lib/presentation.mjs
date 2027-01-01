@@ -1,7 +1,7 @@
 import {load} from 'cheerio';
 import {rows,base,esc,url,link} from './inventory.mjs';
 import {loadMetadata} from './metadata.mjs';
-const authoredChapterEnds=new Map([['domain:01','how-the-fundamentals-connect'],['domain:02','how-search-engine-components-connect'],['domain:03','how-ranking-systems-connect'],['domain:04','how-information-retrieval-methods-connect'],['domain:05','how-keyword-research-connects'],['domain:06','how-serp-features-connect'],['domain:07','how-on-page-seo-connects'],['domain:08','how-content-seo-connects'],['domain:09','how-semantic-seo-connects'],['domain:10','how-technical-seo-connects']]);
+const authoredChapterEnds=new Map([['domain:01','how-the-fundamentals-connect'],['domain:02','how-search-engine-components-connect'],['domain:03','how-ranking-systems-connect'],['domain:04','how-information-retrieval-methods-connect'],['domain:05','how-keyword-research-connects'],['domain:06','how-serp-features-connect'],['domain:07','how-on-page-seo-connects'],['domain:08','how-content-seo-connects'],['domain:09','how-semantic-seo-connects'],['domain:10','how-technical-seo-connects'],['domain:11','how-internal-linking-connects']]);
 const sort=(a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true});
 const domains=()=>rows.filter(r=>r.type==='domain').sort(sort);
 export const topics=domain=>rows.filter(r=>r.type==='topic'&&r.parent===domain.route).sort(sort);
@@ -167,7 +167,7 @@ export function presentContent(r,$,groups){
     '<p class="arc-explorer-count">'+chapters.length+' '+(chapters.length===1?'Chapter':'Chapters')+'</p><ol class="arc-explorer-chapters" role="list">'+chapterLinks+'</ol><a class="arc-explorer-open" href="'+esc(url(arc))+'">'+esc('Explore '+label)+'</a></section>');
   });
  }else if(authoredChapterEnds.has(r.id)){
-  // Use the same authored Chapter navigation contract for reviewed Arcs 01–10.
+  // Use the same authored Chapter navigation contract for reviewed Arcs 01–11.
   if(body('[id="knowledge-discovery"]').length)throw Error('Generated discovery ID conflicts with authored content: '+r.id);
   const heading=body.root().children('h2#knowledge-architecture'),endHeading=body.root().children('h2#'+authoredChapterEnds.get(r.id));
   if(heading.length!==1||endHeading.length!==1)throw Error('Authored Chapter section missing: '+r.id);

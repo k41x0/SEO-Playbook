@@ -464,40 +464,40 @@
     "description": "Learn how to conduct a technical SEO audit, identify and prioritize issues, establish release checks, and verify fixes through evidence-driven QA."
   },
   "domain:11": {
-    "title": "Internal Linking | SEO-Playbook",
-    "description": "Explore internal linking architecture, navigation, contextual links, prioritization, orphan pages, link audits, and ongoing maintenance."
+    "title": "Internal Linking SEO: Build a Connected Website | k41",
+    "description": "Learn internal linking for SEO through link architecture, navigation, anchor text, page prioritization, orphan pages, link audits, and maintenance."
   },
   "topic:11.1": {
-    "title": "Internal Linking Fundamentals and Principles | SEO-Playbook",
-    "description": "Understand internal linking fundamentals, reader navigation, resource discovery, and the role of links within website architecture."
+    "title": "What Is Internal Linking? SEO Fundamentals | k41",
+    "description": "Understand what internal links are, why they matter for navigation and SEO, how they support page discovery, and what internal linking cannot guarantee."
   },
   "topic:11.2": {
-    "title": "Internal-Link Architecture and Structural Design | SEO-Playbook",
-    "description": "Design internal link architecture around hierarchical navigation, contextual relationships, and coherent resource connections."
+    "title": "Internal Linking Structure: Website Link Architecture | k41",
+    "description": "Learn how to design an internal linking structure using link graphs, hierarchical navigation, hub-and-spoke models, and meaningful connections between pages."
   },
   "topic:11.3": {
-    "title": "Navigation Links, Menus, and Breadcrumbs | SEO-Playbook",
-    "description": "Understand navigation links, breadcrumbs, and structural pathways that help readers locate and explore website content."
+    "title": "Website Navigation SEO: Menus & Breadcrumbs | k41",
+    "description": "Design website navigation with menus, breadcrumbs, and accessible internal links that help users find content and support search engine discovery."
   },
   "topic:11.4": {
-    "title": "Contextual Internal Linking and Anchor Text | SEO-Playbook",
-    "description": "Develop contextual internal links and descriptive anchor text based on relevant reader needs and destination content."
+    "title": "Contextual Internal Linking & Anchor Text SEO | k41",
+    "description": "Learn how to create relevant contextual internal links, write descriptive anchor text, and choose link placements that serve readers and support SEO."
   },
   "topic:11.5": {
-    "title": "Internal-Link Strategy and Page Prioritization | SEO-Playbook",
-    "description": "Prioritize internal linking opportunities using page responsibilities, reader journeys, existing coverage, and evidence."
+    "title": "Internal Linking Strategy: How to Prioritize Pages | k41",
+    "description": "Build an internal linking strategy by selecting important pages, identifying relevant link opportunities, prioritizing changes, and evaluating results."
   },
   "topic:11.6": {
-    "title": "Orphan Pages, Link Depth, and Link Coverage | SEO-Playbook",
-    "description": "Identify orphan pages, excessive link depth, and gaps in internal link coverage using website link inventories."
+    "title": "Orphan Pages in SEO: Link Depth & Coverage | k41",
+    "description": "Learn how to identify orphan pages, evaluate internal link depth, diagnose coverage gaps, and determine which pages need meaningful internal links."
   },
   "topic:11.7": {
-    "title": "Internal-Link Auditing and Analysis | SEO-Playbook",
-    "description": "Audit internal links for broken destinations, structural gaps, anchor quality, and prioritized remediation."
+    "title": "Internal Link Audit: How to Analyze Internal Links | k41",
+    "description": "Conduct an internal link audit using crawl data, link inventories, anchor text analysis, structural findings, and evidence-based remediation priorities."
   },
   "topic:11.8": {
-    "title": "Internal-Link Maintenance and Governance | SEO-Playbook",
-    "description": "Maintain internal linking through content changes, resource migrations, ownership, and recurring quality checks."
+    "title": "Internal Link Maintenance: Keep Your Links Healthy | k41",
+    "description": "Maintain internal links through content updates, URL changes, page retirement, ownership, recurring reviews, and link quality assurance."
   },
   "domain:12": {
     "title": "Off-Page SEO | SEO-Playbook",

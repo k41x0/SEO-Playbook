@@ -116,6 +116,15 @@
     "topic:10.10": "10.10 — Website Performance & Core Web Vitals",
     "topic:10.11": "10.11 — Structured Data Implementation & Validation",
     "topic:10.12": "10.12 — Server Logs, Crawl Diagnostics & Technical Monitoring",
-    "topic:10.13": "10.13 — Technical SEO Auditing & Quality Assurance"
+    "topic:10.13": "10.13 — Technical SEO Auditing & Quality Assurance",
+    "domain:11": "Arc 11 — Internal Linking",
+    "topic:11.1": "11.1 — Internal Linking Fundamentals and Principles",
+    "topic:11.2": "11.2 — Internal-Link Architecture and Structural Design",
+    "topic:11.3": "11.3 — Navigation Links, Menus, and Breadcrumbs",
+    "topic:11.4": "11.4 — Contextual Internal Linking and Anchor Text",
+    "topic:11.5": "11.5 — Internal-Link Strategy and Page Prioritization",
+    "topic:11.6": "11.6 — Orphan Pages, Link Depth, and Link Coverage",
+    "topic:11.7": "11.7 — Internal-Link Auditing and Analysis",
+    "topic:11.8": "11.8 — Internal-Link Maintenance and Governance"
   }
 }
