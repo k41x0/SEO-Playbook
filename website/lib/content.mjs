@@ -1221,6 +1221,38 @@ if(r.id==='topic:11.7'){
  }
 }
 
+// Preserve Chapter 11.8 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:11.8'){
+ const aliases={
+  "1-what-internal-link-maintenance-owns": "1. What Is Internal Link Maintenance?",
+  "11-maintenance-is-not-automatic-link-preservation": "1.1 What Internal Link Maintenance Includes",
+  "2-maintenance-triggers-across-the-page-lifecycle": "3. When Should You Update Internal Links?",
+  "3-decide-what-to-do-with-an-affected-link": "5. How to Decide What to Do With an Internal Link",
+  "31-update-the-destination": "5.1 Update the Destination",
+  "32-replace-the-relationship": "5.2 Replace the Link",
+  "33-remove-the-link": "5.3 Remove the Link",
+  "34-retain-an-intentional-exception": "5.4 Retain an Intentional Exception",
+  "35-escalate-technical-url-behavior": "5.5 Escalate Technical Problems",
+  "4-ownership-and-governance": "7. Internal Link Governance and Ownership",
+  "41-minimum-governance-record": "7.2 Documenting Maintenance Decisions",
+  "42-exceptions-should-be-explicit": "7.3 Managing Intentional Exceptions",
+  "5-build-maintenance-into-publishing-and-change-workflows": "8. Internal Link Maintenance Workflow",
+  "51-before-publishing-or-changing-a-page": "8.1 Before Publishing or Updating Content",
+  "52-during-implementation": "8.2 During Implementation",
+  "53-after-implementation": "8.3 After Implementation",
+  "6-review-cadence-and-risk-based-maintenance": "9. How Often Should You Review Internal Links?",
+  "7-coordinate-maintenance-with-auditing-and-strategy": "8. Internal Link Maintenance Workflow",
+  "8-common-maintenance-failures": "14. Common Internal Link Maintenance Mistakes",
+  "9-scope-boundaries-and-handoffs": "Summary",
+  "related-topics": "Related Chapters"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 11.8 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Retain Chapter 08.1's reorganized heading fragments; the Arc 08 title alias is handled above.
 // Raw Markdown HTML anchors are discarded by remark-rehype.
 if(r.id==='topic:08.1'){
