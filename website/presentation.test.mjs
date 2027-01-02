@@ -57,7 +57,7 @@ test('public groups cover actual domain inventory exactly, ambiguous mappings fa
  const incomplete=load('<h3>Group A — Example</h3><p><a href="'+url(children[0])+'">Only one</a></p>',null,false);
  assert.equal(groupTopics(incomplete,children)[0].label,null);assert.equal(groupTopics(incomplete,children)[0].items.length,children.length);
 });
-for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='domain:02'),rows.find(t=>t.id==='domain:03'),rows.find(t=>t.id==='domain:04'),rows.find(t=>t.id==='domain:05'),rows.find(t=>t.id==='domain:06'),rows.find(t=>t.id==='topic:01.1'),rows.find(t=>t.id==='topic:01.2'),rows.find(t=>t.id==='topic:01.3'),...rows.filter(t=>t.id.startsWith('topic:06.')),domain,...children,rows.find(t=>t.id==='domain:09'),rows.find(t=>t.id==='domain:10'),rows.find(t=>t.id==='domain:11')]){
+for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='domain:02'),rows.find(t=>t.id==='domain:03'),rows.find(t=>t.id==='domain:04'),rows.find(t=>t.id==='domain:05'),rows.find(t=>t.id==='domain:06'),rows.find(t=>t.id==='topic:01.1'),rows.find(t=>t.id==='topic:01.2'),rows.find(t=>t.id==='topic:01.3'),...rows.filter(t=>t.id.startsWith('topic:06.')),domain,...children,rows.find(t=>t.id==='domain:09'),rows.find(t=>t.id==='domain:10'),rows.find(t=>t.id==='domain:11'),rows.find(t=>t.id==='domain:12'),...rows.filter(t=>t.id.startsWith('topic:12.'))]){
  test('presentation preserves authored nodes, anchors and metadata: '+r.id,async()=>{
   const {metadata}=loadMetadata(rows),groups=new Map([[domain.id,groupTopics(await renderContent(domain),children)]]);
   const content=await renderContent(r),original=content.html(),$=load(page(r,content,metadata[r.id].description,metadata[r.id].title,groups));
@@ -177,12 +177,12 @@ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='do
     assert.equal(panel.find('a.arc-explorer-open').attr('href'),url(arc));
    }
   }
-  if(['domain:01','domain:02','domain:03','domain:04','domain:05','domain:06','domain:07','domain:08','domain:09','domain:10','domain:11'].includes(r.id)){
-   const isArc01=r.id==='domain:01',isArc02=r.id==='domain:02',isArc04=r.id==='domain:04',isArc05=r.id==='domain:05',isArc06=r.id==='domain:06',isArc07=r.id==='domain:07',isArc08=r.id==='domain:08',isArc09=r.id==='domain:09',isArc10=r.id==='domain:10',isArc11=r.id==='domain:11',count=isArc11?8:isArc10?13:isArc01?5:isArc05?9:isArc06?11:(isArc07||isArc08||isArc09)?10:r.id==='domain:03'?13:12;
+  if(['domain:01','domain:02','domain:03','domain:04','domain:05','domain:06','domain:07','domain:08','domain:09','domain:10','domain:11','domain:12'].includes(r.id)){
+   const isArc01=r.id==='domain:01',isArc02=r.id==='domain:02',isArc04=r.id==='domain:04',isArc05=r.id==='domain:05',isArc06=r.id==='domain:06',isArc07=r.id==='domain:07',isArc08=r.id==='domain:08',isArc09=r.id==='domain:09',isArc10=r.id==='domain:10',isArc11=r.id==='domain:11',isArc12=r.id==='domain:12',count=isArc12?7:isArc11?8:isArc10?13:isArc01?5:isArc05?9:isArc06?11:(isArc07||isArc08||isArc09)?10:r.id==='domain:03'?13:12;
    assert.equal($('main h1').text(),metadata[r.id].title);
-   assert.equal(r.title,isArc01?'Arc 01 — SEO Fundamentals':isArc02?'Arc 02 — Search Engine Fundamentals':isArc04?'Arc 04 — Information Retrieval':isArc05?'Arc 05 — Keyword & Search Intent':isArc06?'Arc 06 — SERP & Search Features':isArc11?'Arc 11 — Internal Linking':isArc10?'Arc 10 — Technical SEO':isArc09?'Arc 09 — Semantic SEO':isArc08?'Arc 08 — Content SEO':isArc07?'Arc 07 — On-Page SEO':'Arc 03 — Search Engine Algorithms');
+   assert.equal(r.title,isArc01?'Arc 01 — SEO Fundamentals':isArc02?'Arc 02 — Search Engine Fundamentals':isArc04?'Arc 04 — Information Retrieval':isArc05?'Arc 05 — Keyword & Search Intent':isArc06?'Arc 06 — SERP & Search Features':isArc12?'Arc 12 — Off-Page SEO':isArc11?'Arc 11 — Internal Linking':isArc10?'Arc 10 — Technical SEO':isArc09?'Arc 09 — Semantic SEO':isArc08?'Arc 08 — Content SEO':isArc07?'Arc 07 — On-Page SEO':'Arc 03 — Search Engine Algorithms');
    assert.equal($('nav.breadcrumbs [aria-current=page]').text(),r.title);
-   assert.equal($('head title').text(),isArc01?'SEO Fundamentals: Understand Before You Optimize | k41':isArc02?'Search Engine Fundamentals: How Search Works | k41':isArc04?'Information Retrieval: How Information Is Found | k41':isArc05?'Keyword Research & Search Intent: Beyond Search Volume | k41':isArc06?'SERP Features: Beyond the Ten Blue Links | k41':isArc11?"Internal Linking SEO: Build a Connected Website | k41":isArc10?"Technical SEO: Build for Crawling, Indexing & Performance | k41":isArc09?'Semantic SEO: Model Meaning, Not Just Keywords | k41':isArc08?'Content SEO: Beyond Keywords and Word Counts | k41':isArc07?'On-Page SEO: Beyond the Keyword Checklist | k41':'Search Engine Algorithms: How Search Ranking Works | k41');
+   assert.equal($('head title').text(),isArc01?'SEO Fundamentals: Understand Before You Optimize | k41':isArc02?'Search Engine Fundamentals: How Search Works | k41':isArc04?'Information Retrieval: How Information Is Found | k41':isArc05?'Keyword Research & Search Intent: Beyond Search Volume | k41':isArc06?'SERP Features: Beyond the Ten Blue Links | k41':isArc12?"Off-Page SEO: Backlinks, Digital PR & Reputation | k41":isArc11?"Internal Linking SEO: Build a Connected Website | k41":isArc10?"Technical SEO: Build for Crawling, Indexing & Performance | k41":isArc09?'Semantic SEO: Model Meaning, Not Just Keywords | k41':isArc08?'Content SEO: Beyond Keywords and Word Counts | k41':isArc07?'On-Page SEO: Beyond the Keyword Checklist | k41':'Search Engine Algorithms: How Search Ranking Works | k41');
    assert.equal(authored.length,1);
    assert.equal($('[data-generated-navigation="1"]').length,0);
    assert.equal(authored.attr('id'),'knowledge-discovery');
@@ -213,6 +213,10 @@ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='do
     assert.equal($('.knowledge-content h2').map((_,e)=>$(e).text()).get().join('|'),'Understand What People Search For—and Why|Knowledge Architecture|How Keyword Research Connects|Beyond Keyword Research');
     for(const card of authored.find('.chapter-index-entry').toArray())assert.equal($(card).children('h3').length,1);
     for(const id of ['domain-purpose','scope-and-ownership','domain-structure','research-principles','development-status','related-domains'])assert.equal($('[id="'+id+'"][data-legacy-anchor="1"]').length,1);
+   }else if(isArc12){
+    assert.equal($('.knowledge-content h2').map((_,e)=>$(e).text()).get().join('|'),'Authority Is Earned, Not Manufactured|Knowledge Architecture|How Off-Page SEO Connects|Beyond Off-Page SEO|References');
+    for(const card of authored.find('.chapter-index-entry').toArray())assert.equal($(card).children('h3').length,1);
+    for(const id of ["language-and-canonical-versions","domain-purpose","scope-and-ownership","what-domain-12-owns","what-domain-12-does-not-own","canonical-boundary-rules","domain-structure","group-a--foundations-and-acquisition","group-b--earned-media-and-evaluation","group-c--risk-and-reputation","cross-domain-relationships","development-status","related-domains"])assert.equal($('[id="'+id+'"][data-legacy-anchor="1"]').length,1);
    }else if(isArc11){
     assert.equal($('.knowledge-content h2').map((_,e)=>$(e).text()).get().join('|'),'A Website Is a Network, Not a Collection of Pages|Knowledge Architecture|How Internal Linking Connects|Beyond Internal Linking|References');
     for(const id of ["language-and-canonical-versions","domain-purpose","scope-and-ownership","what-domain-11-owns","what-domain-11-does-not-own","canonical-boundary-rules","domain-structure","group-a--foundations-and-structural-design","group-b--navigation-and-contextual-linking","group-c--strategy-and-evaluation","group-d--maintenance","cross-domain-relationships","development-status","related-topics"])assert.equal($('[id="'+id+'"][data-legacy-anchor="1"]').length,1);
@@ -246,6 +250,14 @@ for(const r of [rows[0],rows.find(t=>t.id==='domain:01'),rows.find(t=>t.id==='do
    assert.deepEqual(index.find('a[href]').map((_,e)=>$(e).attr('href')).get().sort(),topics(r).map(url).sort());
    for(const chapter of topics(r))assert.equal(index.find('a[href="'+url(chapter)+'"]').text(),chapter.title);
    assert.equal($('nav.toc').length,0);
+  }
+  if(r.id.startsWith('topic:12.')){
+   assert.equal($('main h1').text(),metadata[r.id].title);
+   assert.equal($('head title').text(),metadata[r.id].title);
+   assert.match(r.title,/^12\.\d+ — /);
+   assert.equal($('nav.breadcrumbs [aria-current=page]').text(),r.title);
+   const aliases={"topic:12.1":"121--off-page-seo-fundamentals-and-external-signals","topic:12.2":"122--link-earning-and-ethical-link-acquisition","topic:12.3":"123--link-prospecting-outreach-and-relationship-development","topic:12.4":"124--digital-pr-and-earned-media","topic:12.5":"125--backlink-profile-analysis-and-link-evaluation","topic:12.6":"126--link-spam-policies-risk-and-remediation","topic:12.7":"127--brand-mentions-and-off-site-reputation"};
+   assert.equal($('[id="'+aliases[r.id]+'"][data-legacy-anchor="1"]').length,1);
   }
   if(r.id.startsWith('topic:06.')){
    assert.match(r.title,/^06\.\d+ — /);

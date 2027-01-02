@@ -1,117 +1,142 @@
-# Domain 12 — Off-Page SEO
+# Off-Page SEO: Backlinks, Digital PR & Reputation | k41
 
-## Language and Canonical Versions
+## Authority Is Earned, Not Manufactured
 
-English is the sole publication language of SEO-Playbook. Each published topic has one canonical English document; parallel language editions are not maintained.
+You can optimize every page on your website, publish genuinely useful content, and build an impressive technical foundation.
 
-## Domain Purpose
+But what happens outside your website?
 
-Domain 12 explains how websites establish, earn, evaluate, and manage their presence and relationships beyond their own properties, with particular attention to external links, earned media, backlink evaluation, and off-site reputation.
+Who references your work? Who talks about your brand? Who considers your research worth citing? And more importantly, why?
 
-Its canonical focus is **practitioner-side external presence and reference management**. It covers why external references occur, how legitimate link opportunities are identified and evaluated, how outreach and digital PR should be conducted, how backlink evidence should be interpreted, and how link-related policy risks should be addressed.
+**Off-page SEO is the practice of developing, earning, evaluating, and managing a website's external presence through backlinks, editorial references, digital PR, outreach, and off-site reputation.**
 
-Off-page SEO is not synonymous with link quantity, a third-party authority score, or a guaranteed ranking mechanism. External activity can support referral, awareness, relationships, and reputation even when no ranking effect is established. Claims about search-engine behavior must remain bounded by the evidence.
+Unlike on-page SEO and internal linking, off-page SEO deals primarily with relationships and references beyond the website owner's direct control.
 
-## Scope and Ownership
+Google uses links to help discover pages and assess their relevance. Link analysis is also part of its documented search systems. [1][2]
 
-### What Domain 12 owns
+But that does not mean every backlink has the same value, every brand mention influences rankings, or every website with an impressive authority score deserves to rank.
 
-- Foundations and interpretation of off-page SEO and external references.
-- Link earning and ethical external-link acquisition principles.
-- Link prospecting, opportunity qualification, outreach, and relationship development.
-- Digital PR, media relations, and earned-media activity where it intersects with external visibility.
-- Practitioner-side backlink profile analysis and link evaluation.
-- Link-spam policy interpretation, risk assessment, and remediation workflows.
-- General brand mentions, off-site visibility, and reputation interpretation.
+A backlink is an observable relationship between resources. Its existence alone does not establish its editorial value, ranking contribution, or business impact.
 
-### What Domain 12 does not own
+And buying hundreds of links to manufacture the appearance of authority? Google explicitly identifies links created primarily to manipulate search rankings as link spam. [3]
 
-| Related domain | Canonical ownership | Boundary with Domain 12 |
-|---|---|---|
-| [01 — SEO Fundamentals](../01-SEO-Fundamentals/README.md) | SEO discipline overview and foundational context | Domain 01.5 introduces Off-Page SEO; Domain 12 owns the specialist explanations and practitioner methods. |
-| [03 — Search Engine Algorithms](../03-Search-Engine-Algorithms/README.md) | Search-engine ranking, link-analysis, and spam-detection mechanisms | Domain 03.5 owns link analysis and PageRank; 03.7 owns provider-side spam detection and treatment. Domain 12 owns practitioner-side external activity, evaluation, compliance, and response. |
-| [06 — SERP & Search Features](../06-SERP-and-Search-Features/README.md) | Search-result presentation, knowledge panels, and search features | Domain 12 may discuss external references as inputs to reputation work, but does not own SERP feature mechanics or presentation. |
-| [08 — Content SEO](../08-Content-SEO/README.md) | Content strategy, research, production, editorial QA, and content lifecycle | Domain 08 owns the creation and governance of content assets. Domain 12 owns their external promotion, citation opportunities, and earned-media relationships. |
-| [09 — Semantic SEO](../09-Semantic-SEO/README.md) | Entity understanding, semantic relationships, knowledge representation, and semantic information architecture | A brand mention can be an observed external reference; Domain 09 owns entity modeling and semantic interpretation. |
-| [10 — Technical SEO](../10-Technical-SEO/README.md) | Technical website delivery, URL behavior, crawling/indexability controls, and diagnostics | Domain 12 does not own technical implementation or URL remediation on the publisher's site. |
-| [11 — Internal Linking](../11-Internal-Linking/README.md) | Website-side internal hyperlink architecture, strategy, auditing, and maintenance | Domain 11 owns links within a website. Domain 12 owns external references from other properties. |
-| Domain 13 — International & Local SEO | Geographic, language, regional, and local-search implementation | Local business listings, local citations, and local review operations belong primarily to Domain 13, not this general off-page domain. |
-| [Domain 14 — SEO Analytics](../14-SEO-Analytics/README.md) | General organic-search measurement, analysis, and reporting | Domain 12 may evaluate backlink datasets and activity-specific outcomes; Domain 14 owns the broader SEO measurement framework. |
-| Domain 17 — k41-version | Experimental strategies and original investigations | Unverified off-page tactics remain experiments until evidence supports promotion into this canonical domain. |
+Off-page SEO is not a competition to collect the largest number of backlinks. It is about creating legitimate reasons for other people, publishers, and organizations to reference your work.
 
-### Canonical Boundary Rules
+**Create something worth referencing. Earn the attention. Evaluate the evidence.**
 
-1. **Practitioner activity is not provider mechanism.** Domain 12 owns what site owners and practitioners do; Domain 03 owns search-engine link-analysis and spam systems.
-2. **External links are not internal links.** Domain 11 owns links between pages within a website; Domain 12 owns references originating outside it.
-3. **A mention is not automatically a backlink or ranking factor.** Unlinked mentions, editorial citations, reviews, and hyperlinks are distinct observations.
-4. **Content production is not external promotion.** Domain 08 owns creating and maintaining content; Domain 12 owns external distribution, reference opportunities, and earned-media practice.
-5. **Local reputation has a specialist home.** Local listings, citations, and review operations belong primarily to Domain 13.
-6. **Backlink evaluation is not general SEO analytics.** Domain 12 owns link-specific dataset interpretation; Domain 14 owns broader organic performance measurement.
-7. **Vendor metrics are not search-engine scores.** Third-party authority metrics must be identified as provider-defined models, with their data and methodological limitations.
-8. **No ranking guarantees.** Link acquisition, media coverage, and brand mentions must not be presented as guaranteed ranking improvements.
-9. **Policy compliance is contextual.** Paid and sponsored links, user-generated links, and other commercial relationships must be interpreted under current platform guidance and applicable law.
+## Knowledge Architecture
 
-## Domain Structure
+Explore seven connected Chapters covering off-page SEO fundamentals, ethical link building, backlink outreach, digital PR, backlink analysis, link spam management, and off-site reputation.
 
-The approved initial scope contains seven topics.
+### [Chapter 12.1 — Off-Page SEO Fundamentals and External Signals](12.1-Off-Page-SEO-Fundamentals-and-External-Signals.md)
 
-### Group A — Foundations and Acquisition
+**What is off-page SEO, and what actually matters beyond your website?**
 
-| Topic | Title | Topic scope |
-|---|---|---|
-| [12.1 — Off-Page SEO Fundamentals and External Signals](12.1-Off-Page-SEO-Fundamentals-and-External-Signals.md) | Off-Page SEO Fundamentals and External Signals | Defines off-page SEO, distinguishes external reference types, explains external presence and evidence boundaries, and establishes domain ownership. |
-| [12.2 — Link Earning and Ethical Link Acquisition](12.2-Link-Earning-and-Ethical-Link-Acquisition.md) | Link Earning and Ethical Link Acquisition | Explains editorial link earning, legitimate acquisition principles, commercial-link distinctions, and responsible practices. |
-| [12.3 — Link Prospecting, Outreach, and Relationship Development](12.3-Link-Prospecting-Outreach-and-Relationship-Development.md) | Link Prospecting, Outreach, and Relationship Development | Covers prospect discovery and qualification, ethical outreach, relationship development, and operational records. |
+Understand backlinks, editorial references, external visibility, brand mentions, and the differences between observable external activity and documented search-engine behavior.
 
-### Group B — Earned Media and Evaluation
+Not everything that happens outside your website is automatically a ranking signal.
 
-| Topic | Title | Topic scope |
-|---|---|---|
-| [12.4 — Digital PR and Earned Media](12.4-Digital-PR-and-Earned-Media.md) | Digital PR and Earned Media | Covers PR principles, digital media relations, campaign planning, earned coverage, and evaluation beyond backlink counts. |
-| [12.5 — Backlink Profile Analysis and Link Evaluation](12.5-Backlink-Profile-Analysis-and-Link-Evaluation.md) | Backlink Profile Analysis and Link Evaluation | Covers backlink datasets, referring pages/domains, contextual link evaluation, vendor metrics, profile patterns, and evidence limitations. |
+### [Chapter 12.2 — Link Earning and Ethical Link Acquisition](12.2-Link-Earning-and-Ethical-Link-Acquisition.md)
 
-### Group C — Risk and Reputation
+**How do you earn backlinks without manufacturing artificial endorsements?**
 
-| Topic | Title | Topic scope |
-|---|---|---|
-| [12.6 — Link Spam Policies, Risk, and Remediation](12.6-Link-Spam-Policies-Risk-and-Remediation.md) | Link Spam Policies, Risk, and Remediation | Covers practitioner-side policy interpretation, risk investigation, manual-action response, remediation, and disavow limitations. |
-| [12.7 — Brand Mentions and Off-Site Reputation](12.7-Brand-Mentions-and-Off-Site-Reputation.md) | Brand Mentions and Off-Site Reputation | Covers linked and unlinked mentions, external visibility, reputation interpretation, monitoring, and boundaries with local SEO and semantic SEO. |
+Explore ethical link building, editorial link earning, link-worthy resources, legitimate acquisition opportunities, and the distinction between earned, commercial, and manipulative links.
 
-## Cross-Domain Relationships
+A backlink should exist because someone has a legitimate reason to reference your content—not because a spreadsheet says you need another fifty links.
 
-- **01.5 → Domain 12:** the SEO discipline overview introduces Off-Page SEO; Domain 12 supplies the specialist knowledge.
-- **03.5 → Domain 12:** search-engine link-analysis concepts provide context; Domain 12 evaluates practitioner-side external references without reproducing PageRank mechanisms.
-- **03.7 → Domain 12:** provider-side spam detection and treatment inform practitioner policy compliance and remediation.
-- **08 → Domain 12:** useful content assets may create legitimate reasons for external citation; Domain 08 owns asset creation and Domain 12 owns external promotion and reference acquisition.
-- **09 → Domain 12:** semantic entity context may help interpret mentions; Domain 09 owns semantic modeling while Domain 12 owns monitoring and reputation practice.
-- **11 ↔ Domain 12:** both concern hyperlinks but have distinct scopes: internal website relationships versus external references.
-- **Domain 12 → Domain 13:** local listings, citations, and review operations are handed off to the local-search specialist domain.
-- **Domain 12 → Domain 14:** link-specific evidence and campaign outcomes can feed broader measurement; Domain 14 owns general SEO analytics.
-- **Domain 12 → Domain 17:** novel tactics without adequate evidence remain experimental rather than being presented as established guidance.
+### [Chapter 12.3 — Link Prospecting, Outreach, and Relationship Development](12.3-Link-Prospecting-Outreach-and-Relationship-Development.md)
 
-## Development Status
+**How do you find relevant backlink opportunities and approach the right publishers?**
 
-| Area | Status |
-|---|---|
-| Domain scope and ownership | Approved by project owner on 2026-11-24; implemented in this index. |
-| Seven-topic architecture | Approved and documented. |
-| Topic documents | Seven researched initial drafts are integrated. Citation bookkeeping and focused material-claim/source review across all seven topics are recorded; source-precision corrections were merged in PR #23. All 21 intra-domain topic pairs received paragraph-level screening, with targeted deduplication corrections in PRs #19–#20 and #25. Full external-URL health checking remains open. |
-| Cross-domain integration | Root navigation and reciprocal ownership handoffs are implemented. Relative links in all seven topic documents were validated; 56 selected cross-domain candidate pairs were screened, with targeted provider/practitioner and internal/external boundary corrections in PRs #21 and #24. Exhaustive corpus-wide cross-domain semantic review remains open. |
-| Global concept mapping | Managed in the private k41-core Global SEO Concept Registry. |
-| Comprehensive domain audit | Not yet completed. |
+Learn how to discover link prospects, qualify opportunities, develop relevant outreach pitches, and build relationships around genuine editorial and audience value.
 
-## Related Domains
+Sending the same email to a thousand strangers does not automatically make it a thousand qualified opportunities.
 
-- [01 — SEO Fundamentals](../01-SEO-Fundamentals/README.md)
-- [03 — Search Engine Algorithms](../03-Search-Engine-Algorithms/README.md)
-- [06 — SERP & Search Features](../06-SERP-and-Search-Features/README.md)
-- [08 — Content SEO](../08-Content-SEO/README.md)
-- [09 — Semantic SEO](../09-Semantic-SEO/README.md)
-- [10 — Technical SEO](../10-Technical-SEO/README.md)
-- [11 — Internal Linking](../11-Internal-Linking/README.md)
+### [Chapter 12.4 — Digital PR and Earned Media](12.4-Digital-PR-and-Earned-Media.md)
+
+**How can digital PR turn useful information into meaningful external coverage?**
+
+Explore newsworthy stories, research-led campaigns, media relations, earned coverage, editorial backlinks, and campaign evaluation beyond link counts.
+
+Digital PR is not just link building wearing a press-release template.
+
+### [Chapter 12.5 — Backlink Profile Analysis and Link Evaluation](12.5-Backlink-Profile-Analysis-and-Link-Evaluation.md)
+
+**What does your backlink profile actually tell you about your website?**
+
+Understand backlink datasets, referring domains, source relevance, anchor text, link attributes, third-party authority metrics, and evidence-based link evaluation.
+
+A backlink report is a dataset. An authority score is a model. Neither gives you unrestricted access to Google's ranking calculations.
+
+### [Chapter 12.6 — Link Spam Policies, Risk, and Remediation](12.6-Link-Spam-Policies-Risk-and-Remediation.md)
+
+**When does link building become link spam—and what should you do about it?**
+
+Learn how to interpret link spam policies, investigate suspicious acquisition practices, evaluate actual policy risks, respond to manual actions, and determine when link removal or disavow may be justified.
+
+An unfamiliar backlink is not automatically a threat. And a toxic-link score is not a Google penalty notification.
+
+### [Chapter 12.7 — Brand Mentions and Off-Site Reputation](12.7-Brand-Mentions-and-Off-Site-Reputation.md)
+
+**What does the internet actually say about your brand?**
+
+Explore linked and unlinked brand mentions, reputation monitoring, external visibility, source credibility, audience perception, and evidence-based response strategies.
+
+Being mentioned, being trusted, and ranking higher are three different outcomes. Stop treating them as interchangeable.
+
+## How Off-Page SEO Connects
+
+**Understand the foundations.** [Off-page SEO fundamentals](12.1-Off-Page-SEO-Fundamentals-and-External-Signals.md) establish what external references are, why they can matter, and what their existence cannot prove.
+
+**Create legitimate reasons to earn links.** [Ethical link earning](12.2-Link-Earning-and-Ethical-Link-Acquisition.md) focuses on useful resources and independent editorial decisions. Commercial links require appropriate qualification rather than being disguised as organic endorsements. [3][4]
+
+**Discover relevant opportunities.** [Link prospecting and outreach](12.3-Link-Prospecting-Outreach-and-Relationship-Development.md) connect useful resources with publishers and audiences that may have a legitimate reason to reference them.
+
+**Earn external attention.** [Digital PR and earned media](12.4-Digital-PR-and-Earned-Media.md) develop campaign-led opportunities for external coverage, relationships, awareness, and editorial references.
+
+**Evaluate the evidence.** [Backlink profile analysis](12.5-Backlink-Profile-Analysis-and-Link-Evaluation.md) examines observed links and their context without confusing third-party datasets with a search engine's complete internal link graph. Even Google's Search Console Links report provides an incomplete view of known links. [5]
+
+**Manage actual risks.** [Link spam risk and remediation](12.6-Link-Spam-Policies-Risk-and-Remediation.md) addresses manipulative practices, policy compliance, and proportionate corrective action. Google's disavow tool is an advanced measure intended for specific circumstances, not routine backlink maintenance. [6]
+
+**Understand external reputation.** [Brand mentions and off-site reputation](12.7-Brand-Mentions-and-Off-Site-Reputation.md) examine how a brand is discussed, represented, and perceived beyond its own website.
+
+**Foundations → Link earning → Prospecting and outreach → Digital PR → Backlink analysis → Risk management → Reputation monitoring**
+
+This is an interconnected practitioner framework, not a mandatory campaign sequence or a search engine's ranking pipeline.
+
+Backlink analysis can inform new acquisition opportunities. Reputation monitoring can reveal communication needs. Policy risks can change acquisition decisions. Digital PR can create external visibility without generating a backlink.
+
+The objective is not to manufacture a particular backlink profile. It is to develop a credible external presence while understanding what the available evidence actually establishes.
+
+## Beyond Off-Page SEO
+
+[SEO Fundamentals](../01-SEO-Fundamentals/README.md) establishes the broader purpose of SEO, its disciplines, and the distinction between practitioner activities and search outcomes.
+
+[Search Engine Algorithms](../03-Search-Engine-Algorithms/README.md) explains search-engine-side ranking systems, PageRank, link analysis, and spam detection. Off-page SEO concerns practitioner-side activities rather than direct control over those systems.
+
+[SERP & Search Features](../06-SERP-and-Search-Features/README.md) explains how search engines present information. External visibility and brand references must not be confused with control over search-result features.
+
+[On-Page SEO](../07-On-Page-SEO/README.md) addresses elements within individual pages. Off-page SEO develops and evaluates relationships that extend beyond those pages and their website.
+
+[Content SEO](../08-Content-SEO/README.md) addresses the research, creation, and maintenance of useful content. Off-page SEO creates opportunities for that content to earn external attention and references.
+
+[Semantic SEO](../09-Semantic-SEO/README.md) explains entities, concepts, and semantic relationships. An observed brand mention is not automatic evidence of a search engine's entity interpretation.
+
+[Technical SEO](../10-Technical-SEO/README.md) addresses website delivery, URL behavior, redirects, and technical implementation. External links cannot be assumed to resolve technical problems on their destination pages.
+
+[Internal Linking](../11-Internal-Linking/README.md) establishes meaningful hyperlink relationships within a website. Off-page SEO concerns external references and relationships beyond that website's boundary.
+
+[International & Local SEO](../13-International-and-Local-SEO/README.md) addresses international search contexts and specialist local visibility, including local citations, business listings, and reviews.
+
+[SEO Analytics](../14-SEO-Analytics/README.md) explains performance measurement, attribution, and evidence-based evaluation. Backlinks, media coverage, and brand mentions provide observations—not automatic proof of ranking causality.
+
+**Earn references, not just backlinks. Build reputation, not artificial authority. And never confuse a metric with the reality it attempts to measure.**
 
 ## References
 
-- Google Search Central. ([Spam Policies for Google Web Search](https://developers.google.com/search/docs/essentials/spam-policies)). Accessed 2026-11-24.
-- Google Search Central. ([Link Best Practices for Google](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)). Accessed 2026-11-24.
-- Google Search Central. ([Qualify Your Outbound Links](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links)). Accessed 2026-11-24.
+1. Google Search Central. [Link best practices for Google](https://developers.google.com/search/docs/crawling-indexing/links-crawlable). Accessed 2027-01-02.
+2. Google Search Central. [A guide to Google Search ranking systems](https://developers.google.com/search/docs/ranking/ranking-systems-guide). Accessed 2027-01-02.
+3. Google Search Central. [Spam policies for Google web search](https://developers.google.com/search/docs/essentials/spam-policies). Accessed 2027-01-02.
+4. Google Search Central. [Qualify your outbound links to Google](https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links). Accessed 2027-01-02.
+5. Google Search Console Help. [Links report](https://support.google.com/webmasters/answer/9049606). Accessed 2027-01-02.
+6. Google Search Console Help. [Disavow links to your site](https://support.google.com/webmasters/answer/2648487). Accessed 2027-01-02.

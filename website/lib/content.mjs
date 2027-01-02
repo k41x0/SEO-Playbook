@@ -163,6 +163,22 @@ if(r.id?.startsWith('topic:11.')){
  $.root().prepend('<span id="'+alias+'" data-legacy-anchor="1"></span>');
 }
 
+// Preserve Arc 12 hub and Chapter-title fragments after SP-026 metadata alignment.
+if(r.id==='domain:12'){
+ const aliases={"language-and-canonical-versions":"authority-is-earned-not-manufactured","domain-purpose":"authority-is-earned-not-manufactured","scope-and-ownership":"beyond-off-page-seo","what-domain-12-owns":"beyond-off-page-seo","what-domain-12-does-not-own":"beyond-off-page-seo","canonical-boundary-rules":"beyond-off-page-seo","domain-structure":"knowledge-architecture","group-a--foundations-and-acquisition":"knowledge-architecture","group-b--earned-media-and-evaluation":"knowledge-architecture","group-c--risk-and-reputation":"knowledge-architecture","cross-domain-relationships":"how-off-page-seo-connects","development-status":"beyond-off-page-seo","related-domains":"beyond-off-page-seo"};
+ for(const [alias,target] of Object.entries(aliases)){
+  const heading=$('h2[id="'+target+'"]');
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Arc 12 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+if(r.id?.startsWith('topic:12.')){
+ const aliases={"topic:12.1":"121--off-page-seo-fundamentals-and-external-signals","topic:12.2":"122--link-earning-and-ethical-link-acquisition","topic:12.3":"123--link-prospecting-outreach-and-relationship-development","topic:12.4":"124--digital-pr-and-earned-media","topic:12.5":"125--backlink-profile-analysis-and-link-evaluation","topic:12.6":"126--link-spam-policies-risk-and-remediation","topic:12.7":"127--brand-mentions-and-off-site-reputation"};
+ const alias=aliases[r.id];
+ if(!alias||$('[id="'+alias+'"]').length)throw Error('Arc 12 Chapter compatibility anchor mismatch: '+r.id);
+ $.root().prepend('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+}
+
 // Preserve Chapter 09.1 heading fragments after SP-026 editorial restructuring.
 if(r.id==='topic:09.1'){
  const aliases={
