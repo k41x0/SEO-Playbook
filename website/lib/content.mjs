@@ -260,6 +260,27 @@ if(r.id==='topic:12.4'){
  }
 }
 
+// Preserve Chapter 12.5 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:12.5'){
+ const aliases={
+  "1-core-backlink-terms": "1.1 Understanding Backlinks and Backlink Profiles",
+  "2-collect-data-with-provenance": "2. Backlink Data Sources and Analysis Tools",
+  "3-evaluate-links-in-context": "4. How to Evaluate Backlink Quality",
+  "4-interpret-anchor-text-carefully": "6. Anchor Text Analysis",
+  "5-third-party-authority-metrics": "5. Domain Rating, Domain Authority, and URL-Level Metrics",
+  "6-backlink-profile-patterns": "10. Backlink Profile Patterns and Risk Indicators",
+  "7-competitor-analysis": "9. Competitor Backlink Analysis",
+  "8-a-reproducible-review-record": "12.1 Building a Reproducible Analysis Record",
+  "scope-boundaries": "14. Summary and Limitations",
+  "related-topics": "Related Chapters"
+ };
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 12.5 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Preserve Chapter 09.1 heading fragments after SP-026 editorial restructuring.
 if(r.id==='topic:09.1'){
  const aliases={
