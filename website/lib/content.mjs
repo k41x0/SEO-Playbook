@@ -199,6 +199,26 @@ if(r.id==='topic:12.1'){
  }
 }
 
+// Preserve Chapter 12.2 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:12.2'){
+ const aliases={
+  "1-link-earning-and-link-acquisition": "1. What Is Link Building in SEO?",
+  "2-build-something-worth-referencing": "4. What Makes a Resource Link-Worthy?",
+  "3-evaluate-the-reason-for-the-link": "6. How to Evaluate Link Building Opportunities",
+  "4-paid-sponsored-gifted-and-other-commercial-links": "7. Natural, Paid, Sponsored, and Commercial Backlinks",
+  "5-why-link-quantity-is-a-weak-objective": "10. How to Measure Link Building Success",
+  "6-a-responsible-link-earning-workflow": "9. How to Earn Backlinks: A Practical Workflow",
+  "7-ethical-decision-guardrails": "8. Ethical Link Building vs. Link Spam",
+  "scope-boundaries": "13. Summary and Limitations",
+  "related-topics": "Related Chapters"
+ };
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 12.2 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Preserve Chapter 09.1 heading fragments after SP-026 editorial restructuring.
 if(r.id==='topic:09.1'){
  const aliases={
