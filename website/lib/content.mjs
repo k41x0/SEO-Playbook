@@ -961,6 +961,38 @@ if(r.id==='topic:10.13'){
  }
 }
 
+// Preserve Chapter 11.1 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:11.1'){
+ const aliases={
+  "1-what-internal-linking-means": "1. What Is Internal Linking?",
+  "2-why-websites-use-internal-links": "2. Why Is Internal Linking Important for SEO?",
+  "21-help-people-move-between-resources": "2.1 Help Readers Navigate and Find Resources",
+  "22-establish-navigational-relationships": "4.1 Navigational Links",
+  "23-provide-context-and-a-route-to-supporting-information": "2.2 Communicate Context and Destination Expectations",
+  "24-give-search-systems-link-based-discovery-paths": "2.3 Support Search-Engine Discovery",
+  "3-basic-internal-link-terminology": "1.1 Anatomy of an Internal Link",
+  "4-common-forms-of-internal-links": "4. Types of Internal Links",
+  "5-foundational-principles": "8. Internal Linking Best Practices",
+  "51-link-because-the-destination-is-useful": "8.1 Link With a Purpose and Support Important Pages",
+  "52-make-the-destination-understandable": "8.2 Use Descriptive, Natural Anchor Text",
+  "53-keep-link-text-natural-and-relevant": "8.2 Use Descriptive, Natural Anchor Text",
+  "54-treat-the-link-as-a-relationship-between-two-resources": "8.3 Evaluate Both Ends of the Relationship",
+  "55-do-not-confuse-internal-links-with-semantic-relationships": "5.2 Conceptual Relationships Are Not Automatically Hyperlinks",
+  "56-do-not-confuse-link-strategy-with-technical-architecture": "5.3 Link Relationships vs. Technical Implementation",
+  "57-do-not-promise-search-outcomes": "3.2 From a Hyperlink to Search Visibility",
+  "58-maintain-links-as-the-site-changes": "8.4 Maintain Links as Content Changes",
+  "6-what-internal-linking-does-not-guarantee": "10. Common Internal Linking Mistakes",
+  "7-a-simple-decision-test": "9. How to Evaluate an Internal Link",
+  "8-scope-boundary-and-further-development": "12. Summary and Limitations",
+  "related-topics": "Related Chapters"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 11.1 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Retain Chapter 08.1's reorganized heading fragments; the Arc 08 title alias is handled above.
 // Raw Markdown HTML anchors are discarded by remark-rehype.
 if(r.id==='topic:08.1'){
