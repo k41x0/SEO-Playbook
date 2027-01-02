@@ -1183,6 +1183,44 @@ if(r.id==='topic:11.6'){
  }
 }
 
+// Preserve Chapter 11.7 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:11.7'){
+ const aliases={
+  "1-audit-objectives-and-scope": "3. How to Define Your Internal Link Audit Scope",
+  "2-understand-the-audit-data-model": "5. Understanding Internal Link Audit Data",
+  "21-page-records": "5.1 Page Records and Link Records",
+  "22-link-records": "5.2 Raw Link Records",
+  "23-distinguish-link-instances-unique-source-pages-and-page-relationships": "5.3 Link Instances vs. Unique Linking Pages",
+  "3-collect-internal-link-evidence": "4. How to Collect Internal Link Data",
+  "31-use-a-crawler-as-an-observation-instrument": "4.1 Internal Link Audit Tools and Data Sources",
+  "32-select-the-collection-approach": "4.2 Website Crawls vs. URL-List Crawls",
+  "33-reconcile-separate-inventories": "4.4 Building a Comparison Inventory",
+  "4-validate-the-collected-dataset": "6. How to Validate Internal Link Audit Data",
+  "41-check-crawl-coverage": "6.1 Validate Crawl Coverage",
+  "42-validate-link-extraction": "6.2 Validate Link Extraction",
+  "43-normalize-urls-carefully": "6.3 Normalize URLs Without Losing Evidence",
+  "44-preserve-provenance": "6.4 Preserve Data Provenance",
+  "5-analyse-internal-link-relationships": "7. How to Analyze Internal Links for SEO",
+  "51-inlinks-and-outlinks": "7.1 Analyze Inlinks and Outlinks",
+  "52-anchor-text-and-link-placement": "7.2 Analyze Anchor Text and Link Placement",
+  "53-link-distribution-and-page-groups": "7.5 Compare Link Distribution Across Page Groups",
+  "54-depth-orphan-candidates-and-coverage-findings": "7.4 Evaluate Orphan Candidates, Link Depth, and Coverage",
+  "55-relationship-status-and-destination-outcomes": "7.3 Identify Broken and Redirected Internal Links",
+  "6-classify-findings-and-prioritize-review": "10. How to Prioritize Internal Linking Issues",
+  "61-prioritize-with-explicit-criteria": "10.2 Prioritize by Impact, Scope, and Confidence",
+  "7-a-repeatable-internal-link-audit-workflow": "9. How to Perform an Internal Link Audit: Step-by-Step Guide",
+  "8-reporting-and-comparing-audit-results": "12. How to Create an Internal Link Audit Report",
+  "9-common-audit-failures-and-misinterpretations": "14. Common Internal Link Audit Mistakes",
+  "10-scope-boundaries-and-handoffs": "Summary",
+  "related-topics": "Related Chapters"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 11.7 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Retain Chapter 08.1's reorganized heading fragments; the Arc 08 title alias is handled above.
 // Raw Markdown HTML anchors are discarded by remark-rehype.
 if(r.id==='topic:08.1'){
