@@ -1113,6 +1113,50 @@ if(r.id==='topic:11.4'){
  }
 }
 
+// Preserve Chapter 11.5 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:11.5'){
+ const aliases={
+  "1-what-internal-link-strategy-is": "1. What Is an Internal Linking Strategy?",
+  "11-strategy-is-not-the-same-as-a-link-inventory": "1.1 Strategy vs. Link Inventory",
+  "12-strategy-is-conditional-on-the-website": "1.2 The Core Decisions Behind an Internal Linking Strategy",
+  "2-define-objectives-before-selecting-pages": "6.1 Define Objectives and Scope",
+  "21-separate-user-objectives-from-search-system-considerations": "2.2 User Journeys and Website Objectives",
+  "3-identify-page-roles-and-strategic-importance": "3. How to Identify Your Most Important Pages",
+  "31-common-page-roles": "3.1 Understanding Page Roles",
+  "32-importance-is-not-a-single-metric": "3.2 Strategic Importance vs. Search Demand",
+  "33-distinguish-page-importance-from-link-opportunity": "5.1 Page Priority vs. Link Opportunity Priority",
+  "4-select-destination-pages": "4.1 Selecting Destination Pages",
+  "41-existing-page-improved-page-or-new-page": "3.3 Destination Readiness",
+  "5-select-source-pages-and-linking-opportunities": "4. How to Find Internal Linking Opportunities",
+  "51-opportunity-patterns": "4.3 Common Source-to-Destination Relationships",
+  "52-a-practical-source-selection-test": "4.2 Finding Relevant Source Pages",
+  "53-do-not-manufacture-link-opportunities": "9. Common Internal Linking Strategy Mistakes",
+  "6-prioritize-pages-and-link-opportunities": "5. How to Prioritize Internal Links",
+  "61-priority-dimensions": "5.2 Prioritization Criteria",
+  "62-priority-classes": "5.3 Priority Classes and Decision Confidence",
+  "63-prioritize-the-opportunity-not-only-the-destination": "5.1 Page Priority vs. Link Opportunity Priority",
+  "64-balance-strategic-support-with-editorial-independence": "9.2 Over-Prioritizing Money Pages",
+  "7-build-an-internal-link-opportunity-plan": "7.3 Internal Linking Opportunity Plan",
+  "71-minimum-planning-fields": "7.3 Internal Linking Opportunity Plan",
+  "72-example-opportunity-records": "7.3 Internal Linking Opportunity Plan",
+  "73-approval-and-implementation-handoff": "6.4 Plan, Implement, and Validate Changes",
+  "8-evaluate-strategy-without-inventing-seo-metrics": "8. How to Measure Internal Linking Performance",
+  "81-implementation-checks": "8.1 Implementation and Structural Validation",
+  "82-user-and-task-measures": "8.2 User Behavior and Task Completion",
+  "83-search-related-observations": "8.3 Organic Search Observations and Causality",
+  "84-no-universal-link-count-or-equity-distribution-formula": "9.1 Link-Count Targets and Artificial Authority Scores",
+  "9-common-strategy-and-prioritization-failures": "9. Common Internal Linking Strategy Mistakes",
+  "10-a-practical-internal-link-strategy-workflow": "6. How to Build an Internal Linking Strategy",
+  "11-scope-boundaries-and-handoffs": "11. Summary and Limitations",
+  "related-topics": "Related Chapters"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 11.5 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Retain Chapter 08.1's reorganized heading fragments; the Arc 08 title alias is handled above.
 // Raw Markdown HTML anchors are discarded by remark-rehype.
 if(r.id==='topic:08.1'){
