@@ -179,6 +179,26 @@ if(r.id?.startsWith('topic:12.')){
  $.root().prepend('<span id="'+alias+'" data-legacy-anchor="1"></span>');
 }
 
+// Preserve Chapter 12.1 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:12.1'){
+ const aliases={
+  "1-what-off-page-seo-includes": "1.2 What Off-Page SEO Includes",
+  "2-external-signals-are-not-one-unified-ranking-factor": "8. External Signals and Google Ranking Factors",
+  "3-why-external-presence-can-matter": "2. Why Is Off-Page SEO Important?",
+  "4-distinguish-external-links-mentions-citations-and-reviews": "4. Types of External SEO Signals",
+  "5-off-page-seo-is-not-search-engine-link-analysis": "5.1 How Search Engines Use Links",
+  "6-what-off-page-seo-does-not-guarantee": "1.3 What Off-Page SEO Does Not Control",
+  "7-a-practical-evaluation-model": "10. How to Evaluate Off-Page SEO Opportunities",
+  "scope-boundaries": "15. Summary and Limitations",
+  "related-topics": "Related Chapters"
+ };
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 12.1 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Preserve Chapter 09.1 heading fragments after SP-026 editorial restructuring.
 if(r.id==='topic:09.1'){
  const aliases={
