@@ -240,6 +240,26 @@ if(r.id==='topic:12.3'){
  }
 }
 
+// Preserve Chapter 12.4 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:12.4'){
+ const aliases={
+  "1-digital-pr-earned-media-and-seo": "1. What Is Digital PR in SEO?",
+  "2-what-makes-a-story-worth-covering": "5.1 Newsworthiness and Editorial Angles",
+  "3-plan-around-audiences-and-relationships": "6. How to Create a Digital PR Strategy",
+  "4-media-relations-and-campaign-execution": "7. Digital PR Outreach and Media Relations",
+  "5-earned-paid-shared-and-owned-are-different": "4. Earned, Paid, Shared, and Owned Media",
+  "6-measure-pr-beyond-backlinks": "9. How to Measure Digital PR Success",
+  "7-risks-and-editorial-integrity": "10. Digital PR Mistakes and Link Spam Risks",
+  "scope-boundaries": "12. Summary and Limitations",
+  "related-topics": "Related Chapters"
+ };
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 12.4 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Preserve Chapter 09.1 heading fragments after SP-026 editorial restructuring.
 if(r.id==='topic:09.1'){
  const aliases={
