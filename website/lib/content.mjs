@@ -1157,6 +1157,32 @@ if(r.id==='topic:11.5'){
  }
 }
 
+// Preserve Chapter 11.6 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:11.6'){
+ const aliases={
+  "1-why-orphan-pages-depth-and-coverage-matter": "2. Why Orphan Pages Matter for SEO",
+  "2-define-the-page-and-link-population-before-diagnosing-it": "4.1 Define the Page and Link Population",
+  "3-orphan-pages-and-missing-inbound-links": "1. What Are Orphan Pages in SEO?",
+  "31-what-qualifies-as-an-orphan-page": "1.1 What Qualifies as an Orphan Page?",
+  "32-orphan-does-not-automatically-mean-defective": "2.3 Why Not Every Orphan Page Is a Problem",
+  "33-evaluate-the-page-before-adding-a-link": "5.1 Determine Whether the Page Should Exist",
+  "4-link-depth-and-structural-reachability": "6. What Is Internal Link Depth in SEO?",
+  "41-define-link-depth-precisely": "6.1 How Link Depth Is Calculated",
+  "42-depth-is-not-the-same-as-other-kinds-of-nesting": "6.2 Link Depth vs. URL Depth and Crawl Depth",
+  "43-interpret-depth-in-context-not-as-a-universal-score": "6.3 Is the Three-Click Rule a Real SEO Requirement?",
+  "5-link-coverage-and-structural-gaps": "7. Internal Link Coverage and Structural Gaps",
+  "6-a-practical-structural-diagnosis-workflow": "8. How to Diagnose Internal Linking Problems",
+  "7-common-misinterpretations": "10. Common Orphan Page and Link Depth SEO Mistakes",
+  "8-scope-boundaries-and-handoffs": "Summary",
+  "related-topics": "Related Chapters"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 11.6 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Retain Chapter 08.1's reorganized heading fragments; the Arc 08 title alias is handled above.
 // Raw Markdown HTML anchors are discarded by remark-rehype.
 if(r.id==='topic:08.1'){
