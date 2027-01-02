@@ -219,6 +219,27 @@ if(r.id==='topic:12.2'){
  }
 }
 
+// Preserve Chapter 12.3 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:12.3'){
+ const aliases={
+  "1-start-with-a-resource-and-a-reason": "2.1 Resource and Audience Fit",
+  "2-discover-potential-prospects": "3. How to Find Backlink Opportunities",
+  "3-qualify-prospects-contextually": "4. How to Qualify Link Building Prospects",
+  "4-prepare-outreach-around-editorial-utility": "6. How to Write a Link Building Outreach Email",
+  "5-relationship-development-is-not-a-link-exchange-scheme": "8. Building Long-Term Publisher Relationships",
+  "6-maintain-a-prospecting-record": "9. How to Manage a Link Prospecting Pipeline",
+  "7-evaluate-results-without-overclaiming": "10. How to Measure Link Building Outreach Success",
+  "8-common-prospecting-errors": "11. Common Link Building Outreach Mistakes",
+  "scope-boundaries": "13. Summary and Limitations",
+  "related-topics": "Related Chapters"
+ };
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 12.3 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Preserve Chapter 09.1 heading fragments after SP-026 editorial restructuring.
 if(r.id==='topic:09.1'){
  const aliases={
