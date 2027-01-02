@@ -1069,6 +1069,50 @@ if(r.id==='topic:11.3'){
  }
 }
 
+// Preserve Chapter 11.4 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:11.4'){
+ const aliases={
+  "11-contextual-links-and-other-internal-link-types": "1.2 Contextual Links vs. Navigational Links",
+  "12-contextual-linking-is-a-deliberate-relationship-not-a-keyword-match": "3.3 Evaluating Destination Relevance",
+  "2-the-sourcelinkdestination-relationship": "3. The Source–Anchor–Destination Relationship",
+  "21-source-context": "3.1 Understanding Source Context",
+  "22-destination-context": "3.3 Evaluating Destination Relevance",
+  "23-the-readers-expectation": "5.2 Match the Reader's Expectations",
+  "3-anchor-text-meaning-and-responsibilities": "4. What Is Anchor Text in SEO?",
+  "31-characteristics-of-useful-anchor-text": "5. How to Write Effective Internal Link Anchor Text",
+  "32-generic-descriptive-and-overlong-anchors": "4.2 Descriptive vs. Generic Anchor Text",
+  "33-exact-match-and-partial-match-wording": "4.3 Exact-Match and Partial-Match Anchors",
+  "34-anchor-text-should-represent-the-destination-not-manipulate-it": "5.1 Describe the Destination",
+  "35-image-links-and-non-text-link-content": "4.4 Image Links and Alternative Text",
+  "4-link-placement-and-surrounding-context": "6. Internal Link Placement and Surrounding Context",
+  "41-place-links-where-the-information-need-occurs": "6.1 Where to Place Contextual Internal Links",
+  "42-the-surrounding-sentence-and-paragraph-matter": "6.2 Why Surrounding Text Matters",
+  "43-avoid-link-clusters-that-disrupt-reading": "6.3 Link Clustering and Reading Flow",
+  "44-do-not-impose-a-universal-position-or-density-rule": "6.4 Link Frequency and Repetition",
+  "5-relevance-when-should-one-page-link-to-another": "3. The Source–Anchor–Destination Relationship",
+  "51-useful-relationship-patterns": "3.2 Identifying Reader Needs",
+  "52-relevance-is-not-merely-topical-similarity": "3.3 Evaluating Destination Relevance",
+  "53-avoid-redundant-and-circular-linking": "6.4 Link Frequency and Repetition",
+  "6-contextual-linking-in-the-editorial-workflow": "7. How to Create Contextual Internal Links",
+  "61-during-content-planning-and-outlining": "7.1 Identify a Genuine Information Need",
+  "62-during-drafting": "7.3 Write and Place the Anchor Text",
+  "63-during-editorial-review": "9.1 Editorial Quality Checklist",
+  "7-search-engine-and-technical-considerations": "2. Why Contextual Internal Links Matter for SEO",
+  "71-use-actual-destination-links": "7.4 Validate the Link and Its Context",
+  "72-anchor-text-is-one-signal-of-context-not-a-complete-page-description": "2.1 Page Discovery and Link Context",
+  "73-link-quantity-is-not-a-substitute-for-editorial-judgement": "6.4 Link Frequency and Repetition",
+  "8-common-contextual-linking-mistakes": "10. Common Contextual Internal Linking Mistakes",
+  "9-a-practical-contextual-link-review-checklist": "9.1 Editorial Quality Checklist",
+  "10-scope-boundaries-and-handoffs": "12. Summary and Limitations",
+  "related-topics": "Related Chapters"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 11.4 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Retain Chapter 08.1's reorganized heading fragments; the Arc 08 title alias is handled above.
 // Raw Markdown HTML anchors are discarded by remark-rehype.
 if(r.id==='topic:08.1'){
