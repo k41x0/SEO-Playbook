@@ -993,6 +993,39 @@ if(r.id==='topic:11.1'){
  }
 }
 
+// Preserve Chapter 11.2 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:11.2'){
+ const aliases={
+  "1-what-internal-link-architecture-means": "1. What Is an Internal Linking Structure?",
+  "2-representing-a-website-as-an-internal-link-graph": "2. How Internal-Link Architecture Works",
+  "21-basic-structural-properties": "3. Internal-Link Graph Metrics",
+  "3-structural-patterns": "4. Types of Internal Linking Structures",
+  "31-hierarchical-linking": "4.1 Hierarchical Linking",
+  "32-hub-and-spoke-linking": "4.2 Hub-and-Spoke Linking",
+  "33-sequential-linking": "4.3 Sequential Linking",
+  "34-networked-and-contextual-linking": "4.4 Networked and Contextual Linking",
+  "35-hybrid-structures": "4.5 Hybrid Structures",
+  "4-design-principles-for-a-coherent-link-structure": "9. Internal-Link Architecture Best Practices",
+  "41-start-from-user-tasks-and-page-roles": "6. How to Choose an Internal Linking Structure",
+  "42-give-important-destinations-meaningful-routes": "9.1 Give Important Destinations Meaningful Routes",
+  "43-provide-more-than-one-route-when-it-serves-a-real-purpose": "9.2 Make Alternative Pathways Purposeful",
+  "44-keep-pathways-understandable": "9.3 Keep Pathways Understandable",
+  "45-avoid-unnecessary-structural-depth": "9.4 Evaluate Depth and Connectivity in Context",
+  "46-keep-the-graph-selective-not-maximally-dense": "9.5 Keep the Graph Selective",
+  "47-separate-link-structure-from-search-engine-outcomes": "5. Why Internal Linking Structure Matters for SEO",
+  "5-a-practical-architecture-design-workflow": "7. How to Design an Internal Linking Structure",
+  "6-illustrative-example": "8. Internal Linking Structure Examples",
+  "7-common-architecture-mistakes": "10. Common Internal Linking Structure Mistakes",
+  "8-scope-boundaries": "12. Summary and Limitations",
+  "related-topics": "Related Chapters"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 11.2 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Retain Chapter 08.1's reorganized heading fragments; the Arc 08 title alias is handled above.
 // Raw Markdown HTML anchors are discarded by remark-rehype.
 if(r.id==='topic:08.1'){
