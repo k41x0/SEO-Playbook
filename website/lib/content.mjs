@@ -1026,6 +1026,49 @@ if(r.id==='topic:11.2'){
  }
 }
 
+// Preserve Chapter 11.3 heading fragments after SP-026 editorial restructuring.
+if(r.id==='topic:11.3'){
+ const aliases={
+  "1-scope-navigation-as-an-implemented-link-system": "1. What Is Website Navigation?",
+  "11-navigation-information-architecture-and-link-architecture": "1.2 Navigation vs. Information and Link Architecture",
+  "12-navigation-is-not-the-whole-internal-link-graph": "1.2 Navigation vs. Information and Link Architecture",
+  "2-purposes-and-layers-of-website-navigation": "2. Why Website Navigation Matters for SEO",
+  "21-orientation": "2.3 User Orientation and Findability",
+  "22-findability-and-destination-selection": "2.3 User Orientation and Findability",
+  "23-task-progression": "3.6 Sequential and Task Navigation",
+  "24-search-engine-discovery-context": "2.1 Content Discovery and Crawlable Pathways",
+  "3-navigation-components-and-their-roles": "3. Types of Website Navigation",
+  "31-global-or-primary-navigation": "3.1 Global Navigation",
+  "32-section-or-local-navigation": "3.2 Local and Section Navigation",
+  "4-navigation-menu-patterns": "4. Website Navigation Menu Patterns",
+  "41-static-menus": "4.1 Static Navigation Menus",
+  "45-website-navigation-menus-are-not-application-menus": "6.1 Links vs. Interface Controls",
+  "51-common-breadcrumb-models": "5.2 Hierarchical, Attribute-Based, and History-Based Trails",
+  "52-breadcrumb-design-principles": "5.5 Breadcrumb Design Best Practices",
+  "53-breadcrumbs-and-page-hierarchy": "5.3 Breadcrumbs vs. URL Structure",
+  "6-current-page-and-current-location-indicators": "6.3 Current-Page and Current-Section Indicators",
+  "7-consistency-and-multiple-navigation-methods": "6.4 Consistent Navigation and Multiple Discovery Methods",
+  "71-consistent-navigation-across-pages": "6.4 Consistent Navigation and Multiple Discovery Methods",
+  "72-multiple-ways-to-locate-pages": "6.4 Consistent Navigation and Multiple Discovery Methods",
+  "73-navigation-and-repeated-content": "6.4 Consistent Navigation and Multiple Discovery Methods",
+  "8-responsive-navigation-and-interaction-trade-offs": "6.2 Keyboard, Touch, and Focus Behavior",
+  "9-navigation-and-search-engine-considerations": "2. Why Website Navigation Matters for SEO",
+  "91-use-actual-links-for-destinations": "6.1 Links vs. Interface Controls",
+  "92-do-not-rely-on-search-boxes-as-the-only-route-to-important-pages": "2.1 Content Discovery and Crawlable Pathways",
+  "93-menu-inclusion-is-not-a-ranking-formula": "2.2 Website Structure and Page Relationships",
+  "94-navigation-labels-and-anchor-text-ownership": "3.5 Related and In-Page Navigation",
+  "10-a-practical-navigation-design-workflow": "7. How to Design SEO-Friendly Website Navigation",
+  "11-common-navigation-design-mistakes": "10. Common Website Navigation SEO Mistakes",
+  "12-scope-boundaries-and-handoffs": "12. Summary and Limitations",
+  "related-topics": "Related Chapters"
+};
+ for(const [alias,targetTitle] of Object.entries(aliases)){
+  const heading=$('h2,h3').filter((_,el)=>$(el).text().trim()===targetTitle);
+  if(heading.length!==1||$('[id="'+alias+'"]').length)throw Error('Chapter 11.3 compatibility anchor mismatch: '+alias);
+  heading.before('<span id="'+alias+'" data-legacy-anchor="1"></span>');
+ }
+}
+
 // Retain Chapter 08.1's reorganized heading fragments; the Arc 08 title alias is handled above.
 // Raw Markdown HTML anchors are discarded by remark-rehype.
 if(r.id==='topic:08.1'){
